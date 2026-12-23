@@ -1,0 +1,25 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_T6LV8J in circuit ls_hv2lv_3v3_1v8 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_KWF89R in circuit ls_hv2lv_3v3_1v8 (0)(2 instances)
+
+Subcircuit summary:
+Circuit 1: ls_hv2lv_3v3_1v8                |Circuit 2: ls_hv2lv_3v3_1v8                
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (2)           |sky130_fd_pr__pfet_g5v0d10v5 (2)           
+sky130_fd_pr__nfet_g5v0d10v5 (2)           |sky130_fd_pr__nfet_g5v0d10v5 (2)           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 5                          |Number of nets: 5                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: ls_hv2lv_3v3_1v8                |Circuit 2: ls_hv2lv_3v3_1v8                
+-------------------------------------------|-------------------------------------------
+in_3v3                                     |in_3v3                                     
+out_1v8                                    |out_1v8                                    
+vccd                                       |vccd                                       
+vssa                                       |vssa                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ls_hv2lv_3v3_1v8 and ls_hv2lv_3v3_1v8 are equivalent.
+Circuits match uniquely.

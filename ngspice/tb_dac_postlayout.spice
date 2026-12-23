@@ -1,0 +1,18 @@
+* Post-layout ngspice transient testbench for Magic-extracted dac_1b_3v3_mag.spice
+.lib /home/PDKs/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /home/dishan0701/ADC_DAC/build/dac_1b_3v3_mag.spice
+
+Vvssa vssa 0 0
+Vvdda vdda 0 3.3
+* 160 MHz 50%-duty bitstream (period=6.25ns) -> LPF averages to ~1.65V
+Vsig dac_bs_1v8 0 PULSE(0 1.8 0 0.1n 0.1n 3.025n 6.25n)
+Xdac vssa vdda dac_bs_1v8 dac_vout_3v3 dac_1b_3v3
+
+.control
+tran 50p 500n
+meas tran vout_avg AVG v(dac_vout_3v3) from=350n to=500n
+meas tran vout_pp PP v(dac_vout_3v3) from=350n to=500n
+print vout_avg vout_pp
+quit
+.endc
+.end

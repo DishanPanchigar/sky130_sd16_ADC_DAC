@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solid-fill publication/screenshot layer theme for SKY130A in KLayout -->
+<layer-properties>
+ <properties>
+  <frame-color>#1e3a5f</frame-color>
+  <fill-color>#1e3a5f</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>nwell.drawing - 64/20</name>
+  <source>64/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#2ecc71</frame-color>
+  <fill-color>#2ecc71</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>diff.drawing - 65/20</name>
+  <source>65/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#16a085</frame-color>
+  <fill-color>#16a085</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>tap.drawing - 65/44</name>
+  <source>65/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#e74c3c</frame-color>
+  <fill-color>#e74c3c</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>poly.drawing - 66/20</name>
+  <source>66/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#f1c40f</frame-color>
+  <fill-color>#f1c40f</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>licon1.drawing - 66/44</name>
+  <source>66/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#9b59b6</frame-color>
+  <fill-color>#9b59b6</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>li1.drawing - 67/20</name>
+  <source>67/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#ecf0f1</frame-color>
+  <fill-color>#ecf0f1</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>mcon.drawing - 67/44</name>
+  <source>67/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#2563eb</frame-color>
+  <fill-color>#3b82f6</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>met1.drawing - 68/20</name>
+  <source>68/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#fde047</frame-color>
+  <fill-color>#fde047</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>via.drawing - 68/44</name>
+  <source>68/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#be185d</frame-color>
+  <fill-color>#ec4899</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>met2.drawing - 69/20</name>
+  <source>69/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#ffffff</frame-color>
+  <fill-color>#ffffff</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>via2.drawing - 69/44</name>
+  <source>69/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#047857</frame-color>
+  <fill-color>#10b981</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>met3.drawing - 70/20</name>
+  <source>70/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#fef08a</frame-color>
+  <fill-color>#fef08a</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>via3.drawing - 70/44</name>
+  <source>70/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#b45309</frame-color>
+  <fill-color>#f59e0b</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>met4.drawing - 71/20</name>
+  <source>71/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#ffffff</frame-color>
+  <fill-color>#ffffff</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>via4.drawing - 71/44</name>
+  <source>71/44@1</source>
+ </properties>
+ <properties>
+  <frame-color>#0e7490</frame-color>
+  <fill-color>#06b6d4</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>met5.drawing - 72/20</name>
+  <source>72/20@1</source>
+ </properties>
+ <properties>
+  <frame-color>#f97316</frame-color>
+  <fill-color>#f97316</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I0</dither-pattern>
+  <line-style>I0</line-style>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>true</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>capm.drawing (MiM) - 89/44</name>
+  <source>89/44@1</source>
+ </properties>
+ <!-- Hidden implant / marker / label layers to keep solid chip view clean -->
+ <properties><name>nsdm.drawing - 93/44</name><source>93/44@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>psdm.drawing - 94/20</name><source>94/20@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>hvtp.drawing - 78/44</name><source>78/44@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>hvi.drawing - 75/20</name><source>75/20@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>npc.drawing - 95/20</name><source>95/20@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>areaid - 81/4</name><source>81/4@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>text - 83/44</name><source>83/44@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>met3.pin - 70/16</name><source>70/16@1</source><frame-color>#34d399</frame-color><fill-color>#34d399</fill-color><dither-pattern>I0</dither-pattern><visible>true</visible><valid>true</valid></properties>
+ <properties><name>met4.pin - 71/16</name><source>71/16@1</source><frame-color>#fbbf24</frame-color><fill-color>#fbbf24</fill-color><dither-pattern>I0</dither-pattern><visible>true</visible><valid>true</valid></properties>
+ <properties><name>met3.label - 70/5</name><source>70/5@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>met4.label - 71/5</name><source>71/5@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>met2.label - 69/5</name><source>69/5@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>met1.label - 68/5</name><source>68/5@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>li1.label - 67/5</name><source>67/5@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>nwell.label - 64/5</name><source>64/5@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>nwell.pin - 64/16</name><source>64/16@1</source><visible>false</visible><valid>true</valid></properties>
+ <properties><name>nwell.boundary - 64/59</name><source>64/59@1</source><visible>false</visible><valid>true</valid></properties>
+</layer-properties>

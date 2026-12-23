@@ -1,0 +1,176 @@
+* SKY130A 3.3V Analog & Mixed-Signal Subcircuits for 160 MHz 16-bit ADC+DAC
+* Uses 5V/3.3V thick-oxide devices (g5v0d10v5) + MiM caps + xhigh_po resistors
+
+* -----------------------------------------------------------------------------
+* 1.8V -> 3.3V Level Shifter (Cross-Coupled)
+* -----------------------------------------------------------------------------
+.subckt ls_lv2hv_1v8_3v3 in_1v8 out_3v3 vccd vdda vssa
+* Input inverter on 1.8V domain
+XM_invp in_b in_1v8 vccd vccd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_invn in_b in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.0 nf=1 m=1
+* Cross-coupled 3.3V stage
+XM_n1 n_l in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6.0 nf=2 m=1
+XM_n2 n_r in_b   vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6.0 nf=2 m=1
+XM_p1 n_l n_r    vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1.5 nf=1 m=1
+XM_p2 n_r n_l    vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1.5 nf=1 m=1
+* Output 3.3V buffer
+XM_op n_buf n_r vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=4.0 nf=1 m=1
+XM_on n_buf n_r vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_op2 out_3v3 n_buf vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=4.0 nf=1 m=1
+XM_on2 out_3v3 n_buf vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+.ends ls_lv2hv_1v8_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V -> 1.8V Level Shifter (Thick-oxide gate on 1.8V supply)
+* -----------------------------------------------------------------------------
+.subckt ls_hv2lv_3v3_1v8 in_3v3 out_1v8 vccd vssa
+XM_p1 n1 in_3v3 vccd vccd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+XM_n1 n1 in_3v3 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.5 nf=1 m=1
+XM_p2 out_1v8 n1 vccd vccd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+XM_n2 out_1v8 n1 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.5 nf=1 m=1
+.ends ls_hv2lv_3v3_1v8
+
+* -----------------------------------------------------------------------------
+* 3.3V Inverter & NAND2 helpers
+* -----------------------------------------------------------------------------
+.subckt inv_3v3 a y vdda vssa
+XM_p y a vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+XM_n y a vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.5 nf=1 m=1
+.ends inv_3v3
+
+.subckt nand2_3v3 a b y vdda vssa
+XM_p1 y a vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+XM_p2 y b vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+XM_n1 y a nmid vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.5 nf=1 m=1
+XM_n2 nmid b vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.5 nf=1 m=1
+.ends nand2_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V Non-Overlapping Two-Phase Clock Generator @ 160 MHz
+* -----------------------------------------------------------------------------
+.subckt nonov_clk_3v3 clk phi1 phi2 phi1b phi2b vdda vssa
+X_inv_clk clk clkb vdda vssa inv_3v3
+X_nd1 clk  fb2 n1 vdda vssa nand2_3v3
+X_nd2 clkb fb1 n2 vdda vssa nand2_3v3
+X_d1a n1 d1a vdda vssa inv_3v3
+X_d1b d1a fb1 vdda vssa inv_3v3
+X_d2a n2 d2a vdda vssa inv_3v3
+X_d2b d2a fb2 vdda vssa inv_3v3
+X_o1  fb1 phi1b vdda vssa inv_3v3
+X_o1b phi1b phi1 vdda vssa inv_3v3
+X_o2  fb2 phi2b vdda vssa inv_3v3
+X_o2b phi2b phi2 vdda vssa inv_3v3
+.ends nonov_clk_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V CMOS Transmission Gate Switch
+* -----------------------------------------------------------------------------
+.subckt tgate_3v3 a b phi phib vdda vssa
+XM_n a phi  b vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=1 m=1
+XM_p a phib b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=8.0 nf=1 m=1
+.ends tgate_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V High-Speed 5T OTA (GBW > 800 MHz for 160 MHz SC settling)
+* -----------------------------------------------------------------------------
+.subckt ota_3v3 inp inn out vbias vdda vssa
+XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+XM_in1  n_d1   inn   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+XM_in2  out    inp   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+XM_ld2  out    n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+.ends ota_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V Clocked StrongARM Dynamic Comparator + SR Latch
+* -----------------------------------------------------------------------------
+.subckt comp_3v3 inp inn clk q qb vdda vssa
+* Precharge PMOS
+XM_pr1 n_dp clk vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_pr2 n_dn clk vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_pr3 n_op clk vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_pr4 n_on clk vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+* Tail + Diff pair
+XM_ct  n_ct clk vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=1 m=1
+XM_ip  n_dp inp n_ct vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=1 m=1
+XM_in  n_dn inn n_ct vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=1 m=1
+* Cross-coupled latch
+XM_ln1 n_op n_on n_dp vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_ln2 n_on n_op n_dn vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
+XM_lp1 n_op n_on vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+XM_lp2 n_on n_op vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
+* NAND SR latch to hold decision across full 6.25 ns cycle
+X_sr1 n_on qb q  vdda vssa nand2_3v3
+X_sr2 n_op q  qb vdda vssa nand2_3v3
+.ends comp_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V 2nd-Order Switched-Capacitor Sigma-Delta ADC Modulator
+* -----------------------------------------------------------------------------
+.subckt adc_dsm2_3v3 vin vcm vrefp vrefn clk_1v8 adc_bs_1v8 vccd vdda vssa
+* Level shift 160 MHz clock 1.8V -> 3.3V
+X_ls_clk clk_1v8 clk_3v3 vccd vdda vssa ls_lv2hv_1v8_3v3
+X_nonov clk_3v3 phi1 phi2 phi1b phi2b vdda vssa nonov_clk_3v3
+
+* Bias generator for OTAs (diode-connected NMOS with 20k xhigh_po)
+XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po W=1.0 L=10.0 mult=1 m=1
+XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+
+* Integrator 1: Cs1 = 100fF (W=7, L=7), Cf1 = 200fF (W=10, L=10)
+X_sw_in1  vin   n_s1a phi1 phi1b vdda vssa tgate_3v3
+X_sw_fb1p vrefp n_s1a phi2_y1 phi2_y1b vdda vssa tgate_3v3
+X_sw_fb1n vrefn n_s1a phi2_y0 phi2_y0b vdda vssa tgate_3v3
+X_sw_cm1  vcm   n_s1b phi1 phi1b vdda vssa tgate_3v3
+X_sw_int1 n_s1b n_sum1 phi2 phi2b vdda vssa tgate_3v3
+XC_s1 n_s1a n_s1b sky130_fd_pr__cap_mim_m3_1 W=7.0 L=7.0 MF=1 m=1
+XC_f1 n_sum1 int1_out sky130_fd_pr__cap_mim_m3_1 W=10.0 L=10.0 MF=1 m=1
+X_ota1 vcm n_sum1 int1_out vbias vdda vssa ota_3v3
+
+* Integrator 2: Cs2 = 50fF (W=5, L=5), Cf2 = 100fF (W=7, L=7), Cfb2 = 100fF
+X_sw_in2  int1_out n_s2a phi1 phi1b vdda vssa tgate_3v3
+X_sw_cm2a vcm      n_s2a phi2 phi2b vdda vssa tgate_3v3
+X_sw_cm2b vcm      n_s2b phi1 phi1b vdda vssa tgate_3v3
+X_sw_int2 n_s2b    n_sum2 phi2 phi2b vdda vssa tgate_3v3
+XC_s2 n_s2a n_s2b sky130_fd_pr__cap_mim_m3_1 W=5.0 L=5.0 MF=1 m=1
+
+X_sw_fb2cm vcm   n_f2a phi1 phi1b vdda vssa tgate_3v3
+X_sw_fb2p  vrefp n_f2a phi2_y1 phi2_y1b vdda vssa tgate_3v3
+X_sw_fb2n  vrefn n_f2a phi2_y0 phi2_y0b vdda vssa tgate_3v3
+X_sw_fb2b  vcm   n_f2b phi1 phi1b vdda vssa tgate_3v3
+X_sw_fb2i  n_f2b n_sum2 phi2 phi2b vdda vssa tgate_3v3
+XC_fb2 n_f2a n_f2b sky130_fd_pr__cap_mim_m3_1 W=7.0 L=7.0 MF=1 m=1
+
+XC_f2 n_sum2 int2_out sky130_fd_pr__cap_mim_m3_1 W=7.0 L=7.0 MF=1 m=1
+X_ota2 vcm n_sum2 int2_out vbias vdda vssa ota_3v3
+
+* Quantizer (Comparator latched on phi1)
+X_comp int2_out vcm phi1 y_3v3 yb_3v3 vdda vssa comp_3v3
+
+* Feedback gating (phi2 & y_3v3, phi2 & yb_3v3)
+X_g1n phi2 y_3v3  phi2_y1b vdda vssa nand2_3v3
+X_g1p phi2_y1b phi2_y1 vdda vssa inv_3v3
+X_g0n phi2 yb_3v3 phi2_y0b vdda vssa nand2_3v3
+X_g0p phi2_y0b phi2_y0 vdda vssa inv_3v3
+
+* Level shift 3.3V -> 1.8V for digital core
+X_ls_out y_3v3 adc_bs_1v8 vccd vssa ls_hv2lv_3v3_1v8
+.ends adc_dsm2_3v3
+
+* -----------------------------------------------------------------------------
+* 3.3V 1-bit Sigma-Delta DAC Analog Output Stage + 2nd-Order RC LPF
+* -----------------------------------------------------------------------------
+.subckt dac_1b_3v3 dac_bs_1v8 dac_vout_3v3 vccd vdda vssa
+* Level shift 1.8V -> 3.3V
+X_ls_dac dac_bs_1v8 bs_3v3 vccd vdda vssa ls_lv2hv_1v8_3v3
+* Symmetric 3.3V reference driver
+XM_dp n_drv bs_3v3 vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=10.0 nf=2 m=1
+XM_dn n_drv bs_3v3 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=2 m=1
+* Invert back so non-inverting
+XM_dp2 n_drv2 n_drv vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=10.0 nf=2 m=1
+XM_dn2 n_drv2 n_drv vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=2 m=1
+* 2nd-order compact on-chip RC reconstruction filter (fc ~ 1.5 MHz)
+XR_lpf1 n_drv2 n_rc1 vssa sky130_fd_pr__res_xhigh_po W=1.0 L=25.0 mult=1 m=1
+XC_lpf1 n_rc1  vssa  sky130_fd_pr__cap_mim_m3_1 W=20.0 L=20.0 MF=1 m=1
+XR_lpf2 n_rc1  dac_vout_3v3 vssa sky130_fd_pr__res_xhigh_po W=1.0 L=25.0 mult=1 m=1
+XC_lpf2 dac_vout_3v3 vssa sky130_fd_pr__cap_mim_m3_1 W=20.0 L=20.0 MF=1 m=1
+.ends dac_1b_3v3

@@ -1,0 +1,43 @@
+* NGSPICE file created from dac_1b_3v3.ext - technology: sky130A
+
+.subckt sky130_fd_pr__cap_mim_m3_1_TPVD7H C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=20 w=20
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_HX9GUR G B D0 S1 a_129_n300#
+X0 a_129_n300# G S1 B sky130_fd_pr__pfet_g5v0d10v5 ad=0.87 pd=6.58 as=0.435 ps=3.29 w=3 l=0.5
+X1 S1 G D0 B sky130_fd_pr__pfet_g5v0d10v5 ad=0.435 pd=3.29 as=0.87 ps=6.58 w=3 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_4PDZR8 B D0 G S1 a_129_n400#
+X0 S1 G D0 B sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=0.5
+X1 a_129_n400# G S1 B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_WBG9SE G B D0 S1 a_129_n600#
+X0 a_129_n600# G S1 B sky130_fd_pr__nfet_g5v0d10v5 ad=1.74 pd=12.58 as=0.87 ps=6.29 w=6 l=0.5
+X1 S1 G D0 B sky130_fd_pr__nfet_g5v0d10v5 ad=0.87 pd=6.29 as=1.74 ps=12.58 w=6 l=0.5
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_0p69_XG4NHY B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_0p69 l=20
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_Y3K4NL B D0 G S1 a_129_n1000#
+X0 S1 G D0 B sky130_fd_pr__pfet_g5v0d10v5 ad=1.45 pd=10.29 as=2.9 ps=20.58 w=10 l=0.5
+X1 a_129_n1000# G S1 B sky130_fd_pr__pfet_g5v0d10v5 ad=2.9 pd=20.58 as=1.45 ps=10.29 w=10 l=0.5
+.ends
+
+.subckt dac_1b_3v3 vssa vdda dac_bs_1v8 dac_vout_3v3
+XC_lpf1 vssa R_lpf2/R1 sky130_fd_pr__cap_mim_m3_1_TPVD7H
+XC_lpf2 vssa dac_vout_3v3 sky130_fd_pr__cap_mim_m3_1_TPVD7H
+XM_p1 vssa vdda M_p2/G vdda M_p2/G sky130_fd_pr__pfet_g5v0d10v5_HX9GUR
+XM_p2 M_p2/G vdda M_dp/G vdda M_dp/G sky130_fd_pr__pfet_g5v0d10v5_HX9GUR
+XM_dn vssa M_dp/D0 M_dp/G vssa M_dp/D0 sky130_fd_pr__nfet_g5v0d10v5_4PDZR8
+XM_n1 dac_bs_1v8 vssa M_p2/G vssa M_p2/G sky130_fd_pr__nfet_g5v0d10v5_WBG9SE
+XR_lpf1 vssa R_lpf2/R1 M_dp/D0 sky130_fd_pr__res_xhigh_po_0p69_XG4NHY
+XM_dp vdda M_dp/D0 M_dp/G vdda M_dp/D0 sky130_fd_pr__pfet_g5v0d10v5_Y3K4NL
+XM_n2 M_p2/G vssa M_dp/G vssa M_dp/G sky130_fd_pr__nfet_g5v0d10v5_WBG9SE
+XR_lpf2 vssa R_lpf2/R1 dac_vout_3v3 sky130_fd_pr__res_xhigh_po_0p69_XG4NHY
+.ends
+

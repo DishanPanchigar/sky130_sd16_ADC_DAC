@@ -1,0 +1,68 @@
+** sch_path: /home/dishan0701/ADC_DAC/xschem/dac_1b_3v3.sch
+**.subckt dac_1b_3v3 dac_bs_1v8 dac_vout_3v3 vccd vdda vssa
+*.ipin dac_bs_1v8
+*.opin dac_vout_3v3
+*.iopin vccd
+*.iopin vdda
+*.iopin vssa
+X_ls dac_bs_1v8 bs_3v3 vccd vdda vssa ls_lv2hv_1v8_3v3
+XM_dp n_drv bs_3v3 vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=10.0 nf=2 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_dn n_drv bs_3v3 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=2 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_dp2 n_drv2 n_drv vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=10.0 nf=2 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_dn2 n_drv2 n_drv vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=2 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XR_lpf1 n_rc1 n_drv2 vssa sky130_fd_pr__res_xhigh_po W=1.0 L=25.0 mult=1 m=1
+XC_lpf1 n_rc1 vssa sky130_fd_pr__cap_mim_m3_1 W=20.0 L=20.0 MF=1 m=1
+XR_lpf2 dac_vout_3v3 n_rc1 vssa sky130_fd_pr__res_xhigh_po W=1.0 L=25.0 mult=1 m=1
+XC_lpf2 dac_vout_3v3 vssa sky130_fd_pr__cap_mim_m3_1 W=20.0 L=20.0 MF=1 m=1
+**.ends
+
+* expanding   symbol:  ls_lv2hv_1v8_3v3.sym # of pins=5
+** sym_path: /home/dishan0701/ADC_DAC/xschem/ls_lv2hv_1v8_3v3.sym
+** sch_path: /home/dishan0701/ADC_DAC/xschem/ls_lv2hv_1v8_3v3.sch
+.subckt ls_lv2hv_1v8_3v3 in_1v8 out_3v3 vccd vdda vssa
+*.ipin in_1v8
+*.opin out_3v3
+*.iopin vccd
+*.iopin vdda
+*.iopin vssa
+XM_invp in_b in_1v8 vccd vccd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_invn in_b in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.0 nf=1 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_n1 n_l in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6.0 nf=2 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_n2 n_r in_b vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6.0 nf=2 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_p1 n_l n_r vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1.5 nf=1 ad=int((nf+1)/2) * W/nf * 0.29
++ as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf + 0.29) nrd=0.29 / W
++ nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_p2 n_r n_l vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1.5 nf=1 ad=int((nf+1)/2) * W/nf * 0.29
++ as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf + 0.29) nrd=0.29 / W
++ nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_op n_buf n_r vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=4.0 nf=1 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_on n_buf n_r vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_op2 out_3v3 n_buf vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=4.0 nf=1 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_on2 out_3v3 n_buf vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 ad=int((nf+1)/2) * W/nf
++ * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+.end

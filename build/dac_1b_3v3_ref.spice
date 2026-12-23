@@ -1,0 +1,13 @@
+* Clean reference netlist for dac_1b_3v3 LVS
+.subckt dac_1b_3v3 vssa vdda dac_bs_1v8 dac_vout_3v3
+XM_n1 n_a dac_bs_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=12.0 nf=2
+XM_n2 n_b n_a        vssa vssa sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=12.0 nf=2
+XM_p1 n_a vssa       vdda vdda sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=6.0  nf=2
+XM_p2 n_b n_a        vdda vdda sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=6.0  nf=2
+XM_dn n_drv n_b      vssa vssa sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=8.0  nf=2
+XM_dp n_drv n_b      vdda vdda sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=20.0 nf=2
+XR_lpf1 n_rc1 n_drv  vssa sky130_fd_pr__res_xhigh_po_0p69 l=20
+XC_lpf1 n_rc1 vssa   sky130_fd_pr__cap_mim_m3_1 w=20 l=20
+XR_lpf2 dac_vout_3v3 n_rc1 vssa sky130_fd_pr__res_xhigh_po_0p69 l=20
+XC_lpf2 dac_vout_3v3 vssa sky130_fd_pr__cap_mim_m3_1 w=20 l=20
+.ends

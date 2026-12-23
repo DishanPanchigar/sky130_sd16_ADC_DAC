@@ -1,0 +1,17 @@
+read_verilog /home/dishan0701/ADC_DAC/rtl/adc_decim_sinc3.v
+read_verilog /home/dishan0701/ADC_DAC/rtl/dac_dsm2.v
+read_verilog /home/dishan0701/ADC_DAC/rtl/adc_dac_dig_core.v
+hierarchy -check -top adc_dac_dig_core
+
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+
+dfflibmap -liberty /home/PDKs/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/PDKs/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -D 4000
+
+setundef -zero
+splitnets
+opt_clean -purge
+
+stat -liberty /home/PDKs/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr /home/dishan0701/ADC_DAC/build/adc_dac_dig_core_synth.v
