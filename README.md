@@ -64,6 +64,8 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Xschem Post-Layout DAC Analog Output](docs/images/xschem_dac_tran.png)
 
+![Xschem Post-Layout OTA AC Response](docs/images/xschem_ota_ac.png)
+
 ---
 
 ## Repository Structure
