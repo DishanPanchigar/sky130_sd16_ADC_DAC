@@ -6,15 +6,7 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ## Architecture Overview
 
-```text
-                    1.8V Digital Domain (sky130_fd_sc_hd)     |  18 um Isolation Moat  |   3.3V Analog Domain (g5v0d10v5)
-                                                              |   p+ | nwell | p+    |
-  dac_data[15:0] ---> [ dac_dsm2 (20b EFM2) ] --- dac_bs ---->|------(met5)--------->|--> [ dac_1b_3v3 (LS + 2nd-order LPF) ] ---> dac_vout_3v3
-                                                              |                      |
-  adc_data[15:0] <--- [ adc_decim_sinc3 (25b) ] <-- adc_bs ---|<-----(met5)----------|--- [ adc_dsm2_3v3 (2nd-order SC DSM) ] <--- vin, vcm, vrefp/n
-                                                              |                      |       ^
-  clk (160 MHz) --------------------------------------------->|---(bottom chan met5)-|-------+ (coplanar vssa shield)
-```
+![sky130_sd16_adcdac Architecture Block Diagram](docs/images/architecture_block_diagram.svg)
 
 - **ADC Path**:
   - `adc_dsm2_3v3` (3.3V Analog): 2nd-order switched-capacitor $\Delta\Sigma$ modulator (`2x ota_3v3`, `5x cap_mim_m3_1`, StrongARM `comp_3v3`, `nonov_clk_3v3`, `1.8V -> 3.3V` and `3.3V -> 1.8V` level shifters, bias generator).
@@ -132,3 +124,9 @@ make macro
 This design is published under a **Source-Available Non-Commercial IP License** ([`LICENSE`](LICENSE)):
 - **Allowed**: Public viewing, cloning, simulation, and non-commercial academic/educational evaluation with attribution.
 - **Reserved**: Commercial silicon fabrication, ASIC tapeout, and commercial redistribution require a separate written license from the author (`dishanpanchigar@gmail.com`).
+
+---
+
+## Acknowledgments / Disclosure
+
+This design, including its physical layout automation, verification scripts, and documentation, is **AI-assisted** (developed with the assistance of AI EDA/coding tools and verified against open-source SKY130A toolchains).
