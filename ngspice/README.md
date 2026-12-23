@@ -8,3 +8,5 @@ Schematic-level and Magic-extracted post-layout `ngspice` testbenches (SKY130A `
 - [`tb_dac_postlayout.spice`](tb_dac_postlayout.spice): Post-layout 160 MHz transient testbench for `build/dac_1b_3v3_mag.spice` (`vout_avg = 1.856 V`, `vout_pp = 74.5 mV`).
 - [`tb_adc_postlayout.spice`](tb_adc_postlayout.spice): Post-layout 160 MHz 9-port transient testbench for `build/adc_dsm2_3v3_mag.spice` (`adc_bs_1v8` `0V <-> 1.8V`). Run all post-layout sims with `make sim-postlayout`.
 - [`analyze_fft.py`](analyze_fft.py): Coherent FFT / SNDR / SFDR / ENOB analysis helper.
+
+See [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](../docs/OUTPUT_CHARACTERISTICS_REPORT.md) for measured schematic and post-layout results.

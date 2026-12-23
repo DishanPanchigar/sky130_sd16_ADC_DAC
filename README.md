@@ -40,6 +40,29 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 | **ADC Post-Layout (`ngspice`)** | `adc_bs_1v8` toggles `0V <-> 1.8V` (`bs_min = -0.072 V`, `bs_max = 1.885 V`) | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
 | **Analog LVS (`Netgen`)** | All 7 subcells + `ota_3v3` + `dac_1b_3v3` pass uniquely; `adc_dsm2_3v3` matches 31/31 devices & nets topologically | [`build/adc_dsm2_3v3_lvs.rpt`](build/adc_dsm2_3v3_lvs.rpt) |
 | **Top-Level Die & KLayout DRC** | `401.03 um x 161.24 um` (`0.06466 mm^2`), **0** `sky130A_mr.drc` violations | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
+| **Hard Macro & BEOL Check** | `46 / 46` perimeter pins (`5.30 um` top pitch), **0** shorts, **0** DRC | [`macro/adc_dac_combo/README.md`](macro/adc_dac_combo/README.md) |
+
+---
+
+## Physical Layout & Output Characteristics
+
+### Full Macro Layout (`401.030 um x 161.240 um`)
+*1.8V digital core (left), 18 um 3-stripe isolation moat (center), 3.3V DAC & ADC analog macros (right), outer double guard rings, and 46 perimeter-exposed pins:*
+
+![Full Macro Physical Layout](docs/images/macro_layout.png)
+
+### Analog Domain, Guard Rings & Isolation Moat (Zoom)
+*Detailed view of `dac_1b_3v3` (top), `adc_dsm2_3v3` (bottom), the 3-stripe substrate moat (`p+ | nwell | p+`), `met4` analog input buses, and `met5` shielded `clk` channel:*
+
+![Analog Domain and Isolation Moat Zoom](docs/images/analog_moat_zoom.png)
+
+### Digital Loopback FFT (`160 MHz`, `OSR = 256`, `Fs = 625 kS/s`)
+
+![Digital Loopback FFT Spectrum](docs/images/loopback_fft.svg)
+
+### Post-Layout Analog Characteristics (`ngspice`, SKY130A `tt`, `25°C`)
+
+![Post-Layout Analog Characteristics](docs/images/analog_postlayout_plots.svg)
 
 ---
 
@@ -65,7 +88,7 @@ ADC_DAC/
 
 ## Quick Start
 
-Ensure `sky130A` PDK is installed at `/home/PDKs/sky130A` (or pass `PDK_ROOT=/path/to/sky130A` to `make`).
+Ensure `sky130A` PDK is installed at `/home/PDKs/sky130A` (or pass `SKY130_PDK=/path/to/sky130A` to `make`).
 
 ```bash
 # 1. Run RTL behavioral loopback simulation
@@ -100,4 +123,4 @@ make macro
 - [`docs/DESIGN_SUMMARY.md`](docs/DESIGN_SUMMARY.md) — Concise specification and measured results sheet.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Circuit-level architecture, mixed-signal floorplan, and noise-isolation strategy.
 - [`docs/FLOW_AND_VERIFICATION.md`](docs/FLOW_AND_VERIFICATION.md) — Full EDA flow, LVS/DRC methodology, and tapeout readiness notes.
-- Module guides: [`rtl/README.md`](rtl/README.md), [`openroad/README.md`](openroad/README.md), [`ngspice/README.md`](ngspice/README.md), [`magic/README.md`](magic/README.md), [`klayout/README.md`](klayout/README.md), [`xschem/README.md`](xschem/README.md).
+- Module guides: [`rtl/README.md`](rtl/README.md), [`openroad/README.md`](openroad/README.md), [`ngspice/README.md`](ngspice/README.md), [`magic/README.md`](magic/README.md), [`klayout/README.md`](klayout/README.md), [`xschem/README.md`](xschem/README.md), [`macro/adc_dac_combo/README.md`](macro/adc_dac_combo/README.md).
