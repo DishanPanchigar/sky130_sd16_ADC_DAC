@@ -46,14 +46,14 @@ def snap5(v):
 
 def main():
     repo_root = "/home/dishan0701/ADC_DAC"
-    macro_dir = os.path.join(repo_root, "macro", "adc_dac_combo")
+    macro_dir = os.path.join(repo_root, "macro", "sky130_sd16_adcdac")
     os.makedirs(os.path.join(macro_dir, "gds"), exist_ok=True)
     os.makedirs(os.path.join(macro_dir, "lef"), exist_ok=True)
 
-    in_gds = os.path.join(repo_root, "build", "adc_dac_combo_top.gds")
+    in_gds = os.path.join(repo_root, "build", "sky130_sd16_adcdac.gds")
     def_path = os.path.join(repo_root, "build", "adc_dac_dig_core.def")
-    out_gds = os.path.join(macro_dir, "gds", "adc_dac_combo_top.gds")
-    out_lef = os.path.join(macro_dir, "lef", "adc_dac_combo_top.lef")
+    out_gds = os.path.join(macro_dir, "gds", "sky130_sd16_adcdac.gds")
+    out_lef = os.path.join(macro_dir, "lef", "sky130_sd16_adcdac.lef")
 
     layout = pya.Layout()
     layout.dbu = 0.001
@@ -242,9 +242,9 @@ def main():
         "BUSBITCHARS \"[]\" ;",
         "DIVIDERCHAR \"/\" ;",
         "",
-        "MACRO adc_dac_combo_top",
+        "MACRO sky130_sd16_adcdac",
         "  CLASS BLOCK ;",
-        "  FOREIGN adc_dac_combo_top 0.000 0.000 ;",
+        "  FOREIGN sky130_sd16_adcdac 0.000 0.000 ;",
         "  ORIGIN 0.000 0.000 ;",
         f"  SIZE {w_um:.3f} BY {h_um:.3f} ;",
         "  SYMMETRY X Y R90 ;",
@@ -271,7 +271,7 @@ def main():
         lef_lines.append(f"    LAYER {lay} ;")
         lef_lines.append(f"      RECT 1.600 1.600 {w_um - 1.600:.3f} {h_um - 1.600:.3f} ;")
     lef_lines.append("  END")
-    lef_lines.append("END adc_dac_combo_top")
+    lef_lines.append("END sky130_sd16_adcdac")
     lef_lines.append("")
     lef_lines.append("END LIBRARY")
 

@@ -37,14 +37,14 @@ assemble:
 
 drc:
 	klayout -b -r $(KLAYOUT_DRC) \
-		-rd input=$(CURDIR)/build/adc_dac_combo_top.gds \
+		-rd input=$(CURDIR)/build/sky130_sd16_adcdac.gds \
 		-rd report=$(CURDIR)/build/klayout_drc_final.lyrdb
 
 macro:
-	klayout -b -r macro/adc_dac_combo/scripts/export_macro.py
+	klayout -b -r macro/sky130_sd16_adcdac/scripts/export_macro.py
 	klayout -b -r $(KLAYOUT_DRC) \
-		-rd input=$(CURDIR)/macro/adc_dac_combo/gds/adc_dac_combo_top.gds \
-		-rd report=$(CURDIR)/macro/adc_dac_combo/macro_drc.lyrdb
+		-rd input=$(CURDIR)/macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds \
+		-rd report=$(CURDIR)/macro/sky130_sd16_adcdac/macro_drc.lyrdb
 
 clean:
 	rm -f *.ext bsim4v5.out build/*.vvp

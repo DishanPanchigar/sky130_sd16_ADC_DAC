@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-This report documents the circuit architecture, physical implementation, mixed-signal isolation strategy, and reusable hard-macro packaging of the `adc_dac_combo_top` IP block in SkyWater 130 nm (`sky130A`). The design was implemented end-to-end using open-source EDA tools (`iverilog`, `Yosys`, `OpenROAD`, `Magic`, `Netgen`, `ngspice`, and `KLayout`).
+This report documents the circuit architecture, physical implementation, mixed-signal isolation strategy, and reusable hard-macro packaging of the `sky130_sd16_adcdac` IP block in SkyWater 130 nm (`sky130A`). The design was implemented end-to-end using open-source EDA tools (`iverilog`, `Yosys`, `OpenROAD`, `Magic`, `Netgen`, `ngspice`, and `KLayout`).
 
 ---
 
@@ -55,10 +55,10 @@ To prevent `160 MHz` digital switching transients from disturbing the `3.3 V` sw
 
 ---
 
-## 5. Reusable Hard Macro Packaging (`macro/adc_dac_combo/`)
+## 5. Reusable Hard Macro Packaging (`macro/sky130_sd16_adcdac/`)
 
-[`export_macro.py`](../macro/adc_dac_combo/scripts/export_macro.py) shifts the die to `(0.000, 0.000)`, extends all `46` external pins outside the guard rings (with 36 top digital I/O pins fanned out to a uniform `5.30 um` pitch across `x = 13.35..198.92 um`), and writes:
-- `gds/adc_dac_combo_top.gds`
-- `lef/adc_dac_combo_top.lef` (`CLASS BLOCK`, `SIZE 401.030 BY 161.240`)
-- `verilog/adc_dac_combo_top_stub.v` (`(* blackbox *)`)
-- `lib/adc_dac_combo_top.lib`
+[`export_macro.py`](../macro/sky130_sd16_adcdac/scripts/export_macro.py) shifts the die to `(0.000, 0.000)`, extends all `46` external pins outside the guard rings (with 36 top digital I/O pins fanned out to a uniform `5.30 um` pitch across `x = 13.35..198.92 um`), and writes:
+- `gds/sky130_sd16_adcdac.gds`
+- `lef/sky130_sd16_adcdac.lef` (`CLASS BLOCK`, `SIZE 401.030 BY 161.240`)
+- `verilog/sky130_sd16_adcdac_stub.v` (`(* blackbox *)`)
+- `lib/sky130_sd16_adcdac.lib`

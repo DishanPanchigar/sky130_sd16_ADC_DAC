@@ -1,4 +1,4 @@
-# Datasheet: `adc_dac_combo_top`
+# Datasheet: `sky130_sd16_adcdac`
 ## 16-Bit 160 MHz Mixed-Signal Sigma-Delta ADC + DAC Hard Macro (SKY130A)
 
 **Document Version**: 1.0  
@@ -9,7 +9,7 @@
 
 ## 1. General Description
 
-`adc_dac_combo_top` is a mixed-signal, dual-supply (`1.8 V` digital / `3.3 V` analog) 16-bit Sigma-Delta ($\Delta\Sigma$) Analog-to-Digital and Digital-to-Analog Converter hard macro in SkyWater 130 nm (`sky130A`). Operating from a single `160 MHz` master clock with an oversampling ratio (`OSR`) of `256`, it delivers a `625 kS/s` 16-bit PCM data rate (`~312.5 kHz` Nyquist signal bandwidth).
+`sky130_sd16_adcdac` is a mixed-signal, dual-supply (`1.8 V` digital / `3.3 V` analog) 16-bit Sigma-Delta ($\Delta\Sigma$) Analog-to-Digital and Digital-to-Analog Converter hard macro in SkyWater 130 nm (`sky130A`). Operating from a single `160 MHz` master clock with an oversampling ratio (`OSR`) of `256`, it delivers a `625 kS/s` 16-bit PCM data rate (`~312.5 kHz` Nyquist signal bandwidth).
 
 The macro integrates a 2nd-order `3.3 V` switched-capacitor $\Delta\Sigma$ ADC modulator (`adc_dsm2_3v3`), a 25-bit `Sinc3` decimation filter (`adc_decim_sinc3`), a 20-bit 2nd-order error-feedback $\Delta\Sigma$ DAC modulator (`dac_dsm2`), and a `3.3 V` 1-bit DAC driver with an on-chip 2nd-order RC reconstruction filter (`dac_1b_3v3`), isolated by outer double guard rings and an `18 um` 3-stripe substrate moat.
 
@@ -23,7 +23,7 @@ The macro integrates a 2nd-order `3.3 V` switched-capacitor $\Delta\Sigma$ ADC m
   - `1.8 V` digital core (`vccd`/`vssd`) separated from `3.3 V` analog (`vdda`/`vssa`) by an `18 um` 3-stripe substrate moat.
   - `1.50 um` outer `p+` tap ring + `2.60 um` outer `nwell`/`n+` guard ring around the full perimeter.
   - `10 um` dedicated bottom `clk` routing channel with coplanar `met5` `vssa` ground shield.
-- **SoC-Ready Hard Macro (`macro/adc_dac_combo/`)**:
+- **SoC-Ready Hard Macro (`macro/sky130_sd16_adcdac/`)**:
   - `46` perimeter-exposed pins outside guard rings (`5.30 um` top digital I/O pitch).
   - Provided with GDSII, abstract LEF (`CLASS BLOCK`), Liberty (`.lib`), and Verilog `(* blackbox *)` stub.
   - `0` KLayout `sky130A_mr.drc` violations and `46/46` distinct external pin nets (`0` shorts).
@@ -89,7 +89,7 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 
 | Property | Value |
 |---|---|
-| **Macro Name** | `adc_dac_combo_top` |
+| **Macro Name** | `sky130_sd16_adcdac` |
 | **LEF Class / Symmetry** | `CLASS BLOCK` / `SYMMETRY X Y R90` |
 | **Origin & Outline** | `(0.000, 0.000)` to `(401.030, 161.240) um` |
 | **Digital Core Footprint** | `192.27 um x 107.55 um` (`16,525 um^2` cell area, `87%` util.) |

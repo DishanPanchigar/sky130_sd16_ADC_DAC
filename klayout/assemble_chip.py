@@ -35,7 +35,7 @@ def snap5(val):
 def main():
     layout = pya.Layout()
     layout.dbu = 0.001  # 1 nm database unit
-    top = layout.create_cell("adc_dac_combo_top")
+    top = layout.create_cell("sky130_sd16_adcdac")
 
     def load_gds_top(path):
         l_in = pya.Layout()
@@ -293,13 +293,13 @@ def main():
     h_um = top_bb.height() * layout.dbu
     area_um2 = w_um * h_um
 
-    print(f"=== KLayout Top-Level Assembly: adc_dac_combo_top ===")
+    print(f"=== KLayout Top-Level Assembly: sky130_sd16_adcdac ===")
     print(f"  Digital Core : {dig_bb.width()*0.001:.2f} um x {dig_bb.height()*0.001:.2f} um")
     print(f"  ADC Analog   : {adc_bb.width()*0.001:.2f} um x {adc_bb.height()*0.001:.2f} um")
     print(f"  DAC Analog   : {dac_bb.width()*0.001:.2f} um x {dac_bb.height()*0.001:.2f} um")
     print(f"  Combo Die    : {w_um:.2f} um x {h_um:.2f} um ({area_um2:.1f} um^2 = {area_um2/1e6:.5f} mm^2)")
 
-    out_gds = "/home/dishan0701/ADC_DAC/build/adc_dac_combo_top.gds"
+    out_gds = "/home/dishan0701/ADC_DAC/build/sky130_sd16_adcdac.gds"
     layout.write(out_gds)
     print(f"  Wrote {out_gds}")
 

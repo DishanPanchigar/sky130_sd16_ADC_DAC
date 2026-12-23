@@ -2,9 +2,9 @@ VERSION 5.7 ;
 BUSBITCHARS "[]" ;
 DIVIDERCHAR "/" ;
 
-MACRO adc_dac_combo_top
+MACRO sky130_sd16_adcdac
   CLASS BLOCK ;
-  FOREIGN adc_dac_combo_top 0.000 0.000 ;
+  FOREIGN sky130_sd16_adcdac 0.000 0.000 ;
   ORIGIN 0.000 0.000 ;
   SIZE 401.030 BY 161.240 ;
   SYMMETRY X Y R90 ;
@@ -412,6 +412,6 @@ MACRO adc_dac_combo_top
     LAYER met4 ;
       RECT 1.600 1.600 399.430 159.640 ;
   END
-END adc_dac_combo_top
+END sky130_sd16_adcdac
 
 END LIBRARY

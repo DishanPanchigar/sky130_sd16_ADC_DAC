@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626664776
+timestamp 1626665539
 << checkpaint >>
 rect -2060 -3984 34692 17624
 << locali >>
@@ -2394,127 +2394,127 @@ rect 32496 -2712 32508 -2648
 rect 32572 -2712 32584 -2648
 rect 32496 -2724 32584 -2712
 use sky130_fd_pr__cap_mim_m3_1_EAEJBG  C_f1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 30216 0 1 1440
 box -1216 -1040 1216 1040
 use sky130_fd_pr__cap_mim_m3_1_VCJ9A3  C_f2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 27516 0 1 3940
 box -916 -740 916 740
 use sky130_fd_pr__cap_mim_m3_1_VCJ9A3  C_fb2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 29916 0 1 3940
 box -916 -740 916 740
 use sky130_fd_pr__cap_mim_m3_1_VCJ9A3  C_s1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 27516 0 1 1140
 box -916 -740 916 740
 use sky130_fd_pr__cap_mim_m3_1_U5SXC8  C_s2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 32716 0 1 940
 box -716 -540 716 540
 use comp_3v3  comp_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 14300 0 1 6600
 box -320 40 4960 6960
 use inv_3v3  inv_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 23500 0 1 7400
 box -80 40 800 2960
 use inv_3v3  inv_3v3_1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 24400 0 1 7400
 box -80 40 800 2960
 use ls_hv2lv_3v3_1v8  ls_hv2lv_3v3_1v8_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 20700 0 1 4000
 box -80 40 1320 2960
 use ls_lv2hv_1v8_3v3  ls_lv2hv_1v8_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 20700 0 1 0
 box -80 40 4400 3440
 use nand2_3v3  nand2_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 20700 0 1 7400
 box -80 40 1320 2960
 use nand2_3v3  nand2_3v3_1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 22100 0 1 7400
 box -80 40 1320 2960
 use nonov_clk_3v3  nonov_clk_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 14300 0 1 0
 box -320 0 5720 6160
 use ota_3v3  ota_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 0 0 1 0
 box -120 0 3720 12440
 use ota_3v3  ota_3v3_1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3920 0 1 0
 box -120 0 3720 12440
 use tgate_3v3  tgate_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 7900 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 7900 0 1 4800
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 8700 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_3
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 8700 0 1 4800
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_4
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 9500 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_5
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 9500 0 1 4800
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_6
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 10300 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_7
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 10300 0 1 4800
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_8
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 11100 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_9
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 11100 0 1 4800
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_10
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 11900 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_11
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 11900 0 1 4800
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_12
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 12700 0 1 0
 box -80 40 800 4360
 use tgate_3v3  tgate_3v3_13
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 12700 0 1 4800
 box -80 40 800 4360
 use sky130_fd_pr__nfet_g5v0d10v5_3FAGG2  XM_bias
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 25852 0 1 2193
 box -507 -1848 507 1848
 use sky130_fd_pr__res_xhigh_po_0p69_W2MLRS  XR_bias
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 25582 0 1 6329
 box -225 -1572 225 1572
 << labels >>

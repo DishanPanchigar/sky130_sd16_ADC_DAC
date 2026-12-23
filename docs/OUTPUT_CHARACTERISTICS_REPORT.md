@@ -1,6 +1,6 @@
 # Output Characteristics & Signoff Verification Report
 
-This report summarizes all measured simulation outputs, physical DRC checks, LVS results, and top-level connectivity verification for `adc_dac_combo_top`.
+This report summarizes all measured simulation outputs, physical DRC checks, LVS results, and top-level connectivity verification for `sky130_sd16_adcdac`.
 
 ---
 
@@ -30,9 +30,9 @@ This report summarizes all measured simulation outputs, physical DRC checks, LVS
 | **Digital Route DRC** | OpenROAD | `build/adc_dac_dig_core.def` | **0** violations | [`build/dig_route_drc.rpt`](../build/dig_route_drc.rpt) |
 | **Analog Macro Magic DRC** | Magic `sky130A.tech` | `ota_3v3`, `dac_1b_3v3`, `adc_dsm2_3v3` + 7 subcells | **0** errors, **0** port shorts | `magic/build_analog_macros.tcl` |
 | **ADC Macro KLayout DRC** | KLayout `sky130A_mr.drc` | `build/adc_dsm2_3v3.gds` | **0** violations | [`build/adc_dsm2_3v3_klayout_drc.lyrdb`](../build/adc_dsm2_3v3_klayout_drc.lyrdb) |
-| **Top-Level Die KLayout DRC** | KLayout `sky130A_mr.drc` | `build/adc_dac_combo_top.gds` | **0** violations | [`build/klayout_drc_final.lyrdb`](../build/klayout_drc_final.lyrdb) |
-| **Hard Macro KLayout DRC** | KLayout `sky130A_mr.drc` | `macro/adc_dac_combo/gds/adc_dac_combo_top.gds` | **0** violations | [`macro/adc_dac_combo/macro_drc.lyrdb`](../macro/adc_dac_combo/macro_drc.lyrdb) |
-| **BEOL Pin Connectivity & Shorts** | KLayout `LayoutToNetlist` (`met1..met5`, `capm`-aware) | `macro/adc_dac_combo/gds/adc_dac_combo_top.gds` | **46 / 46** distinct pin nets, **0** unconnected, **0** shorts | Verified via KLayout `l2n` |
+| **Top-Level Die KLayout DRC** | KLayout `sky130A_mr.drc` | `build/sky130_sd16_adcdac.gds` | **0** violations | [`build/klayout_drc_final.lyrdb`](../build/klayout_drc_final.lyrdb) |
+| **Hard Macro KLayout DRC** | KLayout `sky130A_mr.drc` | `macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds` | **0** violations | [`macro/sky130_sd16_adcdac/macro_drc.lyrdb`](../macro/sky130_sd16_adcdac/macro_drc.lyrdb) |
+| **BEOL Pin Connectivity & Shorts** | KLayout `LayoutToNetlist` (`met1..met5`, `capm`-aware) | `macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds` | **46 / 46** distinct pin nets, **0** unconnected, **0** shorts | Verified via KLayout `l2n` |
 
 ---
 
