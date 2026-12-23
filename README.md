@@ -48,15 +48,13 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Analog Domain and Isolation Moat Zoom](docs/images/analog_moat_zoom.png)
 
-### Digital Core Waveform Simulation (GTKWave, `160 MHz` + `625 kS/s` Loopback)
+### Digital Core Waveform Simulation (GTKWave, `160 MHz`)
 
 ![Digital Core GTKWave Simulation](docs/images/gtkwave_digital.png)
 
-![Digital Loopback Sine Wave in GTKWave](docs/images/gtkwave_loopback.png)
+### Digital Loopback FFT (`160 MHz`, `OSR = 256`, `Fs = 625 kS/s`, `ngspice` + `xschem`)
 
-### Digital Loopback FFT (`160 MHz`, `OSR = 256`, `Fs = 625 kS/s`)
-
-![Digital Loopback FFT Spectrum](docs/images/loopback_fft.svg)
+![Digital Loopback FFT Spectrum](docs/images/xschem_loopback_fft.png)
 
 ### Top-Level Schematic & Post-Layout SPICE Output (Xschem + `ngspice`)
 
