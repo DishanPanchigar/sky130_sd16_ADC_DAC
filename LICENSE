@@ -1,0 +1,46 @@
+Source-Available Non-Commercial Intellectual Property License
+Copyright (c) 2026 Dishan Panchigar (dishanpanchigar@gmail.com)
+All Rights Reserved.
+
+This repository—including all RTL source code, analog schematics, SPICE netlists,
+Magic/KLayout physical layouts, GDSII/LEF/Liberty macro deliverables, scripts,
+and documentation (collectively, the "Work")—is made publicly visible under the
+following terms:
+
+1. Permitted Non-Commercial Use
+   You are granted a non-exclusive, non-transferable, revocable license to view,
+   clone, simulate, synthesize, and evaluate the Work strictly for personal,
+   educational, or non-commercial academic research purposes, provided that:
+   (a) This copyright notice and license text are retained in full in all copies
+       or substantial portions of the Work; and
+   (b) Any academic publication, presentation, or derivative research citing or
+       incorporating the Work provides clear attribution to the Copyright Holder.
+
+2. Reserved Intellectual Property & Commercial Restrictions
+   All commercial rights, patent rights, mask-work rights, and trade-secret/IP
+   rights in the Work are expressly reserved by the Copyright Holder. Without a
+   separate written commercial license agreement from the Copyright Holder, you
+   may NOT:
+   (a) Manufacture, tape out, fabricate, or sell integrated circuits (ASICs,
+       chiplets, or MPW silicon) incorporating any portion of the Work for
+       commercial purposes;
+   (b) Sell, sublicense, distribute for a fee, or bundle the Work (or any
+       derivative macro, GDSII, LEF, or netlist) in any commercial product,
+       EDA IP catalog, or SaaS offering; or
+   (c) Remove or obscure authorship, copyright notices, or macro identifiers
+       (`sky130_sd16_adcdac`).
+
+3. Third-Party PDK & Tooling Notice
+   This Work targets the open-source SkyWater SKY130A Process Design Kit
+   (`sky130A`, Apache-2.0) and standard open-source EDA tools. No rights to
+   third-party PDK files or external toolchains are claimed or altered hereby.
+
+4. Disclaimer of Warranty
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR SILICON YIELD. IN NO
+   EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM USE OF THE WORK.
+
+For commercial licensing, silicon tapeout rights, or custom IP integration,
+contact: dishanpanchigar@gmail.com
