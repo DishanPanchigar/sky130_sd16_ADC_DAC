@@ -30,7 +30,7 @@
   - `dac_1b_3v3` (`ngspice/tb_dac_postlayout.spice`): `vout_avg = 1.856 V`, `vout_pp = 74.5 mV` at 160 MHz 50%-duty 1.8V bitstream.
   - `adc_dsm2_3v3` (`ngspice/tb_adc_postlayout.spice`): 160 MHz transient (`50..500 ns`), `adc_bs_1v8` toggles `0V <-> 1.8V` (`bs_min = -0.072 V`, `bs_max = 1.885 V`, `bs_avg = 0.615 V`).
   - Digital P&R gate-level loopback (`build/adc_dac_dig_core_pnr.v` + `rtl/tb_dig.v`, 1024-pt FFT): `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits`.
-- **KLayout Combo Die (`build/adc_dac_combo_top.gds`)**:
+- **KLayout Combo Die (`build/sky130_sd16_adcdac.gds`)**:
   - Total Die: `401.03 um x 161.24 um` (**`64,662.1 um^2 = 0.06466 mm^2`**).
   - **Guard Rings & Mixed-Signal Noise Isolation (`klayout/assemble_chip.py`)**:
     - Outer double guard ring around the entire die perimeter (`1.50 um` wide `tap`/`li1`/`met1` with 3 parallel `licon`/`mcon` contact rows): inner `p+` substrate tap ring (tied to analog `vssa`) + outer `2.60 um`-wide `nwell`/`n+` guard ring (tied to analog `vdda`).
@@ -38,6 +38,6 @@
     - Dedicated `10 um` bottom routing channel so 160 MHz `clk` routes on `met5` outside the sensitive `adc_dsm2_3v3` analog core with a coplanar `met5` `vssa` shield, and `dac_bs`/`adc_bs` route on `met5` clear of analog inputs/OTAs.
     - Separate analog `vssa`/`vdda` distribution (`met3`/`met4`/`met5`), isolated from digital `vssd`/`vccd`.
   - KLayout `sky130A_mr.drc` report saved to `build/klayout_drc_final.lyrdb`: **0 DRC violations** across the entire combo die.
-- **Reusable Hard Macro (`macro/adc_dac_combo/`)**:
+- **Reusable Hard Macro (`macro/sky130_sd16_adcdac/`)**:
   - Perimeter-exposed `46`-pin GDS + LEF (`401.030 um x 161.240 um`), Verilog blackbox stub, and Liberty timing stub.
-  - Top-edge digital I/O pins fanned out to `5.30 um` pitch (`x = 13.35..198.92 um`), `0` KLayout DRC violations (`macro/adc_dac_combo/macro_drc.lyrdb`), and **46/46 distinct external pin nets** verified via KLayout `LayoutToNetlist` (`0` unconnected pins, `0` shorts).
+  - Top-edge digital I/O pins fanned out to `5.30 um` pitch (`x = 13.35..198.92 um`), `0` KLayout DRC violations (`macro/sky130_sd16_adcdac/macro_drc.lyrdb`), and **46/46 distinct external pin nets** verified via KLayout `LayoutToNetlist` (`0` unconnected pins, `0` shorts).

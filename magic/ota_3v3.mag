@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626664776
+timestamp 1626665539
 << checkpaint >>
 rect -1380 -1260 4980 13700
 << locali >>
@@ -607,23 +607,23 @@ rect 1780 92 2524 148
 rect 2580 92 3720 148
 rect -120 0 3720 92
 use sky130_fd_pr__nfet_g5v0d10v5_3FAGG2  M_in1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 952 0 1 6193
 box -507 -1848 507 1848
 use sky130_fd_pr__nfet_g5v0d10v5_3FAGG2  M_in2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2552 0 1 6193
 box -507 -1848 507 1848
 use sky130_fd_pr__pfet_g5v0d10v5_7KELLY  M_ld1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 950 0 1 10202
 box -545 -1897 545 1897
 use sky130_fd_pr__pfet_g5v0d10v5_7KELLY  M_ld2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2550 0 1 10202
 box -545 -1897 545 1897
 use sky130_fd_pr__nfet_g5v0d10v5_3FAGG2  M_tail
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1752 0 1 2193
 box -507 -1848 507 1848
 << labels >>

@@ -45,7 +45,7 @@ make sim-postlayout
 ```bash
 make assemble drc
 ```
-- `klayout/assemble_chip.py` places `adc_dac_dig_core.gds`, `adc_dsm2_3v3.gds`, and `dac_1b_3v3.gds`, adds the outer double guard rings, `18 um` isolation moat, and `met5`/`met4`/`met3` inter-block routing, and writes `build/adc_dac_combo_top.gds`.
+- `klayout/assemble_chip.py` places `adc_dac_dig_core.gds`, `adc_dsm2_3v3.gds`, and `dac_1b_3v3.gds`, adds the outer double guard rings, `18 um` isolation moat, and `met5`/`met4`/`met3` inter-block routing, and writes `build/sky130_sd16_adcdac.gds`.
 - `make drc` runs `sky130A_mr.drc` and writes `build/klayout_drc_final.lyrdb` (`0` DRC violations).
 
 ---

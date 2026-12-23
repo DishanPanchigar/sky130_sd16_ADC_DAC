@@ -1,5 +1,5 @@
-/* Liberty timing/power stub for adc_dac_combo_top hard macro (SKY130A tt 25C) */
-library (adc_dac_combo_top) {
+/* Liberty timing/power stub for sky130_sd16_adcdac hard macro (SKY130A tt 25C) */
+library (sky130_sd16_adcdac) {
   technology (cmos);
   delay_model : table_lookup;
   time_unit : "1ns";
@@ -37,7 +37,7 @@ library (adc_dac_combo_top) {
     downto : true;
   }
 
-  cell (adc_dac_combo_top) {
+  cell (sky130_sd16_adcdac) {
     dont_touch : true;
     dont_use : true;
     area : 64662.1;

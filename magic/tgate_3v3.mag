@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626664776
+timestamp 1626665539
 << checkpaint >>
 rect -1340 -1220 2060 5620
 << locali >>
@@ -189,11 +189,11 @@ rect -80 92 346 148
 rect 402 92 800 148
 rect -80 40 800 92
 use sky130_fd_pr__nfet_g5v0d10v5_NQQZ82  XM_n
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 375 0 1 993
 box -270 -648 270 648
 use sky130_fd_pr__pfet_g5v0d10v5_743QT4  XM_p
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 373 0 1 2902
 box -308 -1097 308 1097
 << labels >>

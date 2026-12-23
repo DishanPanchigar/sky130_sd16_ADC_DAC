@@ -40,7 +40,7 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 | **ADC Post-Layout (`ngspice`)** | `adc_bs_1v8` toggles `0V <-> 1.8V` (`bs_min = -0.072 V`, `bs_max = 1.885 V`) | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
 | **Analog LVS (`Netgen`)** | All 7 subcells + `ota_3v3` + `dac_1b_3v3` pass uniquely; `adc_dsm2_3v3` matches 31/31 devices & nets topologically | [`build/adc_dsm2_3v3_lvs.rpt`](build/adc_dsm2_3v3_lvs.rpt) |
 | **Top-Level Die & KLayout DRC** | `401.03 um x 161.24 um` (`0.06466 mm^2`), **0** `sky130A_mr.drc` violations | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
-| **Hard Macro & BEOL Check** | `46 / 46` perimeter pins (`5.30 um` top pitch), **0** shorts, **0** DRC | [`macro/adc_dac_combo/README.md`](macro/adc_dac_combo/README.md) |
+| **Hard Macro & BEOL Check** | `46 / 46` perimeter pins (`5.30 um` top pitch), **0** shorts, **0** DRC | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
 
 ---
 
@@ -80,7 +80,7 @@ ADC_DAC/
 ├── klayout/                 # Top-level Python/pya chip assembly, guard rings & routing
 ├── xschem/                  # Xschem schematics and symbols
 ├── docs/                    # Architecture, EDA flow, and verification summary
-├── macro/adc_dac_combo/     # Self-contained hard macro IP (GDS, LEF, Liberty, Verilog stub)
+├── macro/sky130_sd16_adcdac/     # Self-contained hard macro IP (GDS, LEF, Liberty, Verilog stub)
 └── build/                   # Generated GDS, LEF, DEF, SPICE netlists, and LVS/DRC reports
 ```
 
@@ -123,4 +123,4 @@ make macro
 - [`docs/DESIGN_SUMMARY.md`](docs/DESIGN_SUMMARY.md) — Concise specification and measured results sheet.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Circuit-level architecture, mixed-signal floorplan, and noise-isolation strategy.
 - [`docs/FLOW_AND_VERIFICATION.md`](docs/FLOW_AND_VERIFICATION.md) — Full EDA flow, LVS/DRC methodology, and tapeout readiness notes.
-- Module guides: [`rtl/README.md`](rtl/README.md), [`openroad/README.md`](openroad/README.md), [`ngspice/README.md`](ngspice/README.md), [`magic/README.md`](magic/README.md), [`klayout/README.md`](klayout/README.md), [`xschem/README.md`](xschem/README.md), [`macro/adc_dac_combo/README.md`](macro/adc_dac_combo/README.md).
+- Module guides: [`rtl/README.md`](rtl/README.md), [`openroad/README.md`](openroad/README.md), [`ngspice/README.md`](ngspice/README.md), [`magic/README.md`](magic/README.md), [`klayout/README.md`](klayout/README.md), [`xschem/README.md`](xschem/README.md), [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md).

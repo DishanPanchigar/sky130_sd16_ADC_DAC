@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626664776
+timestamp 1626665539
 << checkpaint >>
 rect -1580 -1220 6220 8220
 << locali >>
@@ -1039,55 +1039,55 @@ rect 2420 1968 2428 2032
 rect 2492 1968 2500 2032
 rect 2420 1960 2500 1968
 use nand2_3v3  nand2_3v3_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 480 0 1 3960
 box -80 40 1320 2960
 use nand2_3v3  nand2_3v3_1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2280 0 1 3960
 box -80 40 1320 2960
 use sky130_fd_pr__nfet_g5v0d10v5_NQQZ82  XM_ct
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 375 0 1 993
 box -270 -648 270 648
 use sky130_fd_pr__nfet_g5v0d10v5_NQQZ82  XM_in
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1895 0 1 993
 box -270 -648 270 648
 use sky130_fd_pr__nfet_g5v0d10v5_NQQZ82  XM_ip
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1135 0 1 993
 box -270 -648 270 648
 use sky130_fd_pr__nfet_g5v0d10v5_XX2EF7  XM_ln1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2655 0 1 793
 box -270 -448 270 448
 use sky130_fd_pr__nfet_g5v0d10v5_XX2EF7  XM_ln2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3415 0 1 793
 box -270 -448 270 448
 use sky130_fd_pr__pfet_g5v0d10v5_T6LV8J  XM_lp1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2653 0 1 2542
 box -308 -597 308 597
 use sky130_fd_pr__pfet_g5v0d10v5_T6LV8J  XM_lp2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3413 0 1 2542
 box -308 -597 308 597
 use sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V  XM_pr1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 373 0 1 2442
 box -308 -497 308 497
 use sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V  XM_pr2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1133 0 1 2442
 box -308 -497 308 497
 use sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V  XM_pr3
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1893 0 1 2442
 box -308 -497 308 497
 use sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V  XM_pr4
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 4173 0 1 2442
 box -308 -497 308 497
 << labels >>

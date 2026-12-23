@@ -1,4 +1,4 @@
-# `adc_dac_combo_top` Reusable Hard Macro (SKY130A)
+# `sky130_sd16_adcdac` Reusable Hard Macro (SKY130A)
 
 Self-contained hard macro IP package for integrating the 16-bit 160 MHz Sigma-Delta ADC + DAC combo block into a larger SoC, Caravel user project, or OpenROAD/KLayout flow.
 
@@ -6,11 +6,11 @@ Self-contained hard macro IP package for integrating the 16-bit 160 MHz Sigma-De
 
 | File | Purpose |
 |---|---|
-| [`gds/adc_dac_combo_top.gds`](gds/adc_dac_combo_top.gds) | Full GDSII shifted to `(0, 0)` origin (`401.030 um x 161.240 um`) with 46 pin geometries & labels (`0` KLayout DRC errors) |
-| [`lef/adc_dac_combo_top.lef`](lef/adc_dac_combo_top.lef) | Abstract LEF (`CLASS BLOCK`, `SIZE 401.030 BY 161.240`, 46 `PIN`s, `OBS` on `li1..met5`) |
-| [`verilog/adc_dac_combo_top_stub.v`](verilog/adc_dac_combo_top_stub.v) | Synthesizable `(* blackbox *)` Verilog stub (`USE_POWER_PINS` supported) |
-| [`lib/adc_dac_combo_top.lib`](lib/adc_dac_combo_top.lib) | Liberty timing/power stub (`160 MHz` `clk`, `pg_pin`s for `vccd`/`vssd`/`vdda`/`vssa`) |
-| [`scripts/export_macro.py`](scripts/export_macro.py) | Reproducible KLayout `pya` script to regenerate GDS + LEF from `build/adc_dac_combo_top.gds` |
+| [`gds/sky130_sd16_adcdac.gds`](gds/sky130_sd16_adcdac.gds) | Full GDSII shifted to `(0, 0)` origin (`401.030 um x 161.240 um`) with 46 pin geometries & labels (`0` KLayout DRC errors) |
+| [`lef/sky130_sd16_adcdac.lef`](lef/sky130_sd16_adcdac.lef) | Abstract LEF (`CLASS BLOCK`, `SIZE 401.030 BY 161.240`, 46 `PIN`s, `OBS` on `li1..met5`) |
+| [`verilog/sky130_sd16_adcdac_stub.v`](verilog/sky130_sd16_adcdac_stub.v) | Synthesizable `(* blackbox *)` Verilog stub (`USE_POWER_PINS` supported) |
+| [`lib/sky130_sd16_adcdac.lib`](lib/sky130_sd16_adcdac.lib) | Liberty timing/power stub (`160 MHz` `clk`, `pg_pin`s for `vccd`/`vssd`/`vdda`/`vssa`) |
+| [`scripts/export_macro.py`](scripts/export_macro.py) | Reproducible KLayout `pya` script to regenerate GDS + LEF from `build/sky130_sd16_adcdac.gds` |
 
 ---
 

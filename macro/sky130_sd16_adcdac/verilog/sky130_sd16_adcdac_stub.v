@@ -1,8 +1,8 @@
-// Blackbox Verilog stub for adc_dac_combo_top hard macro (SKY130A)
+// Blackbox Verilog stub for sky130_sd16_adcdac hard macro (SKY130A)
 // Define USE_POWER_PINS when instantiating in power-aware P&R / LVS netlists.
 
 (* blackbox *)
-module adc_dac_combo_top (
+module sky130_sd16_adcdac (
 `ifdef USE_POWER_PINS
     inout  wire        vccd,
     inout  wire        vssd,

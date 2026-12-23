@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626664776
+timestamp 1626665539
 << checkpaint >>
 rect -1260 -1260 81466 33508
 << nwell >>
@@ -92422,15 +92422,15 @@ rect 42954 3440 64854 3482
 rect 65334 3120 65654 8806
 rect 21350 2800 65654 3120
 use /home/dishan0701/ADC_DAC/magic/adc_dsm2_3v3  /home/dishan0701/ADC_DAC/magic/adc_dsm2_3v3_0 ~/ADC_DAC/magic
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 44814 0 1 6684
 box -800 -2724 33432 16364
 use /home/dishan0701/ADC_DAC/magic/dac_1b_3v3  /home/dishan0701/ADC_DAC/magic/dac_1b_3v3_0 ~/ADC_DAC/magic
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 44134 0 1 24248
 box -120 0 14420 6040
 use adc_dac_dig_core  adc_dac_dig_core_0
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1960 0 1 3960
 box 400 0 38034 21510
 << labels >>

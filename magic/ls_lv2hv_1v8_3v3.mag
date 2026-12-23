@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626664776
+timestamp 1626665539
 << checkpaint >>
 rect -1340 -1220 5660 4700
 << locali >>
@@ -880,43 +880,43 @@ rect 3882 92 3906 148
 rect 3962 92 4400 148
 rect -80 40 4400 92
 use sky130_fd_pr__nfet_g5v0d10v5_6ZCQGG  XM_invn
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 375 0 1 693
 box -270 -348 270 348
 use sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V  XM_invp
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 373 0 1 2442
 box -308 -497 308 497
 use sky130_fd_pr__nfet_g5v0d10v5_82RNN3  XM_n1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1414 0 1 893
 box -349 -548 349 548
 use sky130_fd_pr__nfet_g5v0d10v5_82RNN3  XM_n2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2254 0 1 893
 box -349 -548 349 548
 use sky130_fd_pr__nfet_g5v0d10v5_XX2EF7  XM_on
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3015 0 1 793
 box -270 -448 270 448
 use sky130_fd_pr__nfet_g5v0d10v5_XX2EF7  XM_on2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3855 0 1 793
 box -270 -448 270 448
 use sky130_fd_pr__pfet_g5v0d10v5_BRC6X7  XM_op
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3013 0 1 2642
 box -308 -697 308 697
 use sky130_fd_pr__pfet_g5v0d10v5_BRC6X7  XM_op2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 3853 0 1 2642
 box -308 -697 308 697
 use sky130_fd_pr__pfet_g5v0d10v5_ED999E  XM_p1
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 1333 0 1 2392
 box -308 -447 308 447
 use sky130_fd_pr__pfet_g5v0d10v5_ED999E  XM_p2
-timestamp 1626664776
+timestamp 1626665539
 transform 1 0 2173 0 1 2392
 box -308 -447 308 447
 << labels >>
