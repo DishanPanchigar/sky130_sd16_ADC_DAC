@@ -62,6 +62,8 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Xschem Post-Layout ngspice Waveform](docs/images/xschem_spice_output.png)
 
+![Xschem Post-Layout DAC Analog Output](docs/images/xschem_dac_tran.png)
+
 ---
 
 ## Repository Structure
