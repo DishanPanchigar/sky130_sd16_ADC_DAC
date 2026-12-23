@@ -1,0 +1,8 @@
+* Clean reference netlist for ota_3v3 LVS
+.subckt ota_3v3 inp inn vbias out vdda vssa
+XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=64.0 nf=4
+XM_in1  n_d1   inn   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=64.0 nf=4
+XM_in2  out    inp   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=64.0 nf=4
+XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=64.0 nf=4
+XM_ld2  out    n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=64.0 nf=4
+.ends

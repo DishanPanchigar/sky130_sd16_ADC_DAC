@@ -1,0 +1,15 @@
+# Magic / ngspice transient extraction & simulation outputs
+*.ext
+bsim4v5.out
+*.raw
+*.vcd
+*.vvp
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Keep generated Magic .mag & build/ deliverables if desired, or ignore scratch
+*.bak
+*~

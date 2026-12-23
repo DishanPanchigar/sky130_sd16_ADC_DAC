@@ -1,0 +1,7 @@
+# Xschem configuration for SKY130A ADC_DAC project
+set SKY130_XSCHEM "/home/PDKs/sky130A/libs.tech/xschem"
+if {[file exists "$SKY130_XSCHEM/xschemrc"]} {
+    source "$SKY130_XSCHEM/xschemrc"
+}
+append XSCHEM_LIBRARY_PATH ":/home/dishan0701/ADC_DAC/xschem"
+set netlist_dir "/home/dishan0701/ADC_DAC/build"

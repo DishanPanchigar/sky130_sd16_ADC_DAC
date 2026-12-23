@@ -1,0 +1,100 @@
+# 16-Bit 160 MHz Sigma-Delta ADC + DAC Combo Macro (SKY130A)
+
+A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (OSR = 256, 625 kS/s)** 2nd-order $\Delta\Sigma$ ADC and 1-bit $\Delta\Sigma$ DAC combo block in **SkyWater 130 nm (`sky130A`)**, built end-to-end with open-source EDA tools (`iverilog`, `Yosys`, `OpenROAD`, `Magic`, `Netgen`, `ngspice`, `xschem`, and `KLayout`).
+
+---
+
+## Architecture Overview
+
+```text
+                    1.8V Digital Domain (sky130_fd_sc_hd)     |  18 um Isolation Moat  |   3.3V Analog Domain (g5v0d10v5)
+                                                              |   p+ | nwell | p+    |
+  dac_data[15:0] ---> [ dac_dsm2 (20b EFM2) ] --- dac_bs ---->|------(met5)--------->|--> [ dac_1b_3v3 (LS + 2nd-order LPF) ] ---> dac_vout_3v3
+                                                              |                      |
+  adc_data[15:0] <--- [ adc_decim_sinc3 (25b) ] <-- adc_bs ---|<-----(met5)----------|--- [ adc_dsm2_3v3 (2nd-order SC DSM) ] <--- vin, vcm, vrefp/n
+                                                              |                      |       ^
+  clk (160 MHz) --------------------------------------------->|---(bottom chan met5)-|-------+ (coplanar vssa shield)
+```
+
+- **ADC Path**:
+  - `adc_dsm2_3v3` (3.3V Analog): 2nd-order switched-capacitor $\Delta\Sigma$ modulator (`2x ota_3v3`, `5x cap_mim_m3_1`, StrongARM `comp_3v3`, `nonov_clk_3v3`, `1.8V -> 3.3V` and `3.3V -> 1.8V` level shifters, bias generator).
+  - `adc_decim_sinc3` (1.8V Digital): 25-bit 3rd-order CIC (`Sinc3`) decimation filter with carry-select accumulators and 3-stage pipelined comb differentiators.
+- **DAC Path**:
+  - `dac_dsm2` (1.8V Digital): 20-bit 2nd-order Error-Feedback $\Delta\Sigma$ Modulator (EFM2) with 3:2 carry-save reduction and 10+10-bit carry-select adder.
+  - `dac_1b_3v3` (3.3V Analog): `1.8V -> 3.3V` cross-coupled level shifter, symmetric 3.3V CMOS driver, and 2nd-order `res_xhigh_po` + `cap_mim_m3_1` reconstruction LPF.
+- **Mixed-Signal Noise Isolation**:
+  - Outer perimeter double guard rings (`1.50 um` `p+` tap ring tied to `vssa` + `2.60 um` `nwell`/`n+` ring tied to `vdda`).
+  - `18 um` digital/analog isolation moat with 3 vertical substrate collector/barrier stripes (`digital p+` | `nwell`/`n+` | `analog p+`).
+  - Dedicated `10 um` bottom routing channel for 160 MHz `clk` on `met5` with a coplanar `met5` `vssa` shield.
+
+---
+
+## Verified Key Metrics
+
+| Domain / Check | Result | Artifact / Script |
+|---|---|---|
+| **RTL / Gate-Level Loopback** | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`rtl/tb_dig.v`](rtl/tb_dig.v) |
+| **Digital P&R (`160 MHz`)** | `192.27 um x 107.55 um`, `WNS = 0.00 ns` (`+0.44 ns` slack), `3.84 mW`, `0` DRC | [`openroad/pnr.tcl`](openroad/pnr.tcl) |
+| **OTA Post-Layout (`ngspice`)** | `DC gain = 25.86 dB`, `UGBW = 1.658 GHz` (`200 fF` load) | [`ngspice/tb_ota_postlayout.spice`](ngspice/tb_ota_postlayout.spice) |
+| **DAC Post-Layout (`ngspice`)** | `vout_avg = 1.856 V`, `vout_pp = 74.5 mV` (`160 MHz` 50% duty) | [`ngspice/tb_dac_postlayout.spice`](ngspice/tb_dac_postlayout.spice) |
+| **ADC Post-Layout (`ngspice`)** | `adc_bs_1v8` toggles `0V <-> 1.8V` (`bs_min = -0.072 V`, `bs_max = 1.885 V`) | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
+| **Analog LVS (`Netgen`)** | All 7 subcells + `ota_3v3` + `dac_1b_3v3` pass uniquely; `adc_dsm2_3v3` matches 31/31 devices & nets topologically | [`build/adc_dsm2_3v3_lvs.rpt`](build/adc_dsm2_3v3_lvs.rpt) |
+| **Top-Level Die & KLayout DRC** | `401.03 um x 161.24 um` (`0.06466 mm^2`), **0** `sky130A_mr.drc` violations | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
+
+---
+
+## Repository Structure
+
+```text
+ADC_DAC/
+├── Makefile                 # End-to-end reproducible build & verification targets
+├── README.md                # Top-level overview & quick start
+├── .spiceinit               # ngspice SKY130A initialization (copied from PDK spinit)
+├── rtl/                     # 1.8V Digital RTL (Sinc3 decimator, EFM2 DAC, testbench)
+├── openroad/                # Yosys synthesis, SDC constraints, OpenROAD P&R Tcl
+├── ngspice/                 # Schematic & post-layout SPICE testbenches + FFT analyzer
+├── magic/                   # Procedural Magic analog macro builders & DEF->GDS export
+├── klayout/                 # Top-level Python/pya chip assembly, guard rings & routing
+├── xschem/                  # Xschem schematics and symbols
+├── docs/                    # Architecture, EDA flow, and verification summary
+├── macro/adc_dac_combo/     # Self-contained hard macro IP (GDS, LEF, Liberty, Verilog stub)
+└── build/                   # Generated GDS, LEF, DEF, SPICE netlists, and LVS/DRC reports
+```
+
+---
+
+## Quick Start
+
+Ensure `sky130A` PDK is installed at `/home/PDKs/sky130A` (or pass `PDK_ROOT=/path/to/sky130A` to `make`).
+
+```bash
+# 1. Run RTL behavioral loopback simulation
+make sim-rtl
+
+# 2. Run schematic-level analog ngspice verification
+make sim-analog
+
+# 3. Synthesize & P&R digital core, then export GDS
+make pnr def2gds
+
+# 4. Build analog Magic layouts, extract SPICE, and run Netgen LVS
+make analog-layout
+
+# 5. Run post-layout ngspice simulations (OTA, DAC, ADC)
+make sim-postlayout
+
+# 6. Assemble top-level combo chip with guard rings & run KLayout DRC
+make assemble drc
+
+# 7. Export self-contained hard macro IP copy (GDS, LEF) & verify DRC
+make macro
+```
+
+---
+
+## Detailed Documentation
+
+- [`docs/DESIGN_SUMMARY.md`](docs/DESIGN_SUMMARY.md) — Concise specification and measured results sheet.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Circuit-level architecture, mixed-signal floorplan, and noise-isolation strategy.
+- [`docs/FLOW_AND_VERIFICATION.md`](docs/FLOW_AND_VERIFICATION.md) — Full EDA flow, LVS/DRC methodology, and tapeout readiness notes.
+- Module guides: [`rtl/README.md`](rtl/README.md), [`openroad/README.md`](openroad/README.md), [`ngspice/README.md`](ngspice/README.md), [`magic/README.md`](magic/README.md), [`klayout/README.md`](klayout/README.md), [`xschem/README.md`](xschem/README.md).

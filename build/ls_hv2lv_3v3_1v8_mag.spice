@@ -1,0 +1,17 @@
+* NGSPICE file created from ls_hv2lv_3v3_1v8.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_T6LV8J B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_KWF89R B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.435 pd=3.58 as=0.435 ps=3.58 w=1.5 l=0.5
+.ends
+
+.subckt ls_hv2lv_3v3_1v8 in_3v3 out_1v8 vccd vssa
+XXM_p1 vccd XM_p2/G vccd in_3v3 sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
+XXM_p2 vccd out_1v8 vccd XM_p2/G sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
+XXM_n1 vssa XM_p2/G vssa in_3v3 sky130_fd_pr__nfet_g5v0d10v5_KWF89R
+XXM_n2 vssa out_1v8 vssa XM_p2/G sky130_fd_pr__nfet_g5v0d10v5_KWF89R
+.ends
+

@@ -1,0 +1,45 @@
+* NGSPICE file created from comp_3v3.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_XX2EF7 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_T6LV8J B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_WNRN29 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.725 pd=5.58 as=0.725 ps=5.58 w=2.5 l=0.5
+.ends
+
+.subckt nand2_3v3 a b y vdda vssa
+XXM_p1 vdda y vdda a sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
+XXM_p2 vdda y vdda b sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
+XXM_n1 vssa y XM_n2/D a sky130_fd_pr__nfet_g5v0d10v5_WNRN29
+XXM_n2 vssa XM_n2/D vssa b sky130_fd_pr__nfet_g5v0d10v5_WNRN29
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_NQQZ82 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt comp_3v3 inp inn clk q qb vdda vssa
+XXM_ln1 vssa XM_pr3/D XM_ip/D XM_pr4/D sky130_fd_pr__nfet_g5v0d10v5_XX2EF7
+XXM_ln2 vssa XM_pr4/D XM_in/D XM_pr3/D sky130_fd_pr__nfet_g5v0d10v5_XX2EF7
+Xnand2_3v3_0 XM_pr4/D qb q vdda vssa nand2_3v3
+Xnand2_3v3_1 XM_pr3/D q qb vdda vssa nand2_3v3
+XXM_in vssa XM_in/D XM_ip/S inn sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
+XXM_ip vssa XM_ip/D XM_ip/S inp sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
+XXM_pr1 vdda XM_ip/D vdda clk sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V
+XXM_pr2 vdda XM_in/D vdda clk sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V
+XXM_pr4 vdda XM_pr4/D vdda clk sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V
+XXM_pr3 vdda XM_pr3/D vdda clk sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V
+XXM_ct vssa XM_ip/S vssa clk sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
+XXM_lp1 vdda XM_pr3/D vdda XM_pr4/D sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
+XXM_lp2 vdda XM_pr4/D vdda XM_pr3/D sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
+.ends
+

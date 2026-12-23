@@ -1,0 +1,31 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_BRC6X7 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_XX2EF7 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_6ZCQGG in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_ED999E in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_82RNN3 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Class ls_lv2hv_1v8_3v3:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3                
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (5)           |sky130_fd_pr__pfet_g5v0d10v5 (5)           
+sky130_fd_pr__nfet_g5v0d10v5 (5)           |sky130_fd_pr__nfet_g5v0d10v5 (5)           
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3                
+-------------------------------------------|-------------------------------------------
+in_1v8                                     |in_1v8                                     
+vssa                                       |vssa                                       
+vccd                                       |vccd                                       
+out_3v3                                    |out_3v3                                    
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ls_lv2hv_1v8_3v3 and ls_lv2hv_1v8_3v3 are equivalent.
+Circuits match uniquely.

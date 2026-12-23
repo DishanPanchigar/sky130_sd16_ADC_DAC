@@ -1,0 +1,25 @@
+** sch_path: /home/dishan0701/ADC_DAC/xschem/ota_3v3.sch
+**.subckt ota_3v3 inp inn vbias out vdda vssa
+*.ipin inp
+*.ipin inn
+*.ipin vbias
+*.opin out
+*.iopin vdda
+*.iopin vssa
+XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 ad=int((nf+1)/2) *
++ W/nf * 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf
++ + 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_in1 n_d1 inn n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_in2 out inp n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_ld1 n_d1 n_d1 vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0 nf=4 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+XM_ld2 out n_d1 vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0 nf=4 ad=int((nf+1)/2) * W/nf *
++ 0.29 as=int((nf+2)/2) * W/nf * 0.29 pd=2*int((nf+1)/2) * (W/nf + 0.29) ps=2*int((nf+2)/2) * (W/nf +
++ 0.29) nrd=0.29 / W nrs=0.29 / W sa=0 sb=0 sd=0 mult=1 m=1
+**.ends
+.end

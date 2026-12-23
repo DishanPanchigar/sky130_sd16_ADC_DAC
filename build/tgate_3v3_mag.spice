@@ -1,0 +1,15 @@
+* NGSPICE file created from tgate_3v3.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_NQQZ82 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_743QT4 B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.5
+.ends
+
+.subckt tgate_3v3 a b phi phib vssa vdda
+XXM_n vssa a b phi sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
+XXM_p vdda a b phib sky130_fd_pr__pfet_g5v0d10v5_743QT4
+.ends
+

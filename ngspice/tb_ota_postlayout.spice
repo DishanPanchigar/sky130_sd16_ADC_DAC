@@ -1,0 +1,20 @@
+* Post-layout ngspice AC testbench for Magic-extracted ota_3v3_mag.spice
+.lib /home/PDKs/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /home/dishan0701/ADC_DAC/build/ota_3v3_mag.spice
+
+Vdda vdda 0 3.3
+Vssa vssa 0 0
+Vbias vbias 0 1.05
+Vcm inn 0 1.65
+Vin inp inn DC 0 AC 1
+Cload out 0 200f
+Xota vssa vdda inn inp vbias out ota_3v3
+
+.control
+ac dec 20 1k 10G
+meas ac dc_gain find vdb(out) at=1k
+meas ac ugbw when vdb(out)=0
+print dc_gain ugbw
+quit
+.endc
+.end

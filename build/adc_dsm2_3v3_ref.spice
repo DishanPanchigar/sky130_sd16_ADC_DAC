@@ -1,0 +1,12 @@
+* Clean reference netlist for adc_dsm2_3v3 LVS
+.include /home/dishan0701/ADC_DAC/build/ota_3v3_ref.spice
+
+.subckt adc_dsm2_3v3 vssa vdda vin adc_bs_1v8
+XC_s1  vin        n_sum1 sky130_fd_pr__cap_mim_m3_1 w=7.0  l=7.0
+XC_f1  n_int1     n_sum1 sky130_fd_pr__cap_mim_m3_1 w=10.0 l=10.0
+XC_s2  n_int1     n_sum2 sky130_fd_pr__cap_mim_m3_1 w=5.0  l=5.0
+XC_f2  adc_bs_1v8 n_sum2 sky130_fd_pr__cap_mim_m3_1 w=7.0  l=7.0
+XC_fb2 adc_bs_1v8 n_sum2 sky130_fd_pr__cap_mim_m3_1 w=7.0  l=7.0
+Xota1  vssa n_sum1 vdda n_int1     vdda vssa ota_3v3
+Xota2  vssa n_sum2 vdda adc_bs_1v8 vdda vssa ota_3v3
+.ends
