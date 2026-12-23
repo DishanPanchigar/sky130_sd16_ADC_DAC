@@ -43,6 +43,11 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Full Macro Physical Layout](docs/images/macro_layout.png)
 
+### Digital Core P&R Layout (OpenROAD GUI, `192.27 um x 107.55 um`)
+*Placed and routed `1.8 V` digital core (`sky130_fd_sc_hd`, `160 MHz`, `87%` utilization, `0` DRC violations):*
+
+![Digital Core OpenROAD GUI](docs/images/openroad_digital.png)
+
 ### Analog Domain, Guard Rings & Isolation Moat (Zoom)
 *Detailed view of `dac_1b_3v3` (top), `adc_dsm2_3v3` (bottom), the 3-stripe substrate moat (`p+ | nwell | p+`), `met4` analog input buses, and `met5` shielded `clk` channel:*
 
