@@ -48,6 +48,10 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Analog Domain and Isolation Moat Zoom](docs/images/analog_moat_zoom.png)
 
+### Digital Core Waveform Simulation (`160 MHz` + `625 kS/s` PCM Output)
+
+![Digital Core Waveform Simulation](docs/images/digital_waveform.svg)
+
 ### Digital Loopback FFT (`160 MHz`, `OSR = 256`, `Fs = 625 kS/s`)
 
 ![Digital Loopback FFT Spectrum](docs/images/loopback_fft.svg)
