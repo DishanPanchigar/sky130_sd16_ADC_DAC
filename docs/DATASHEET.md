@@ -1,0 +1,99 @@
+# Datasheet: `adc_dac_combo_top`
+## 16-Bit 160 MHz Mixed-Signal Sigma-Delta ADC + DAC Hard Macro (SKY130A)
+
+**Document Version**: 1.0  
+**Technology**: SkyWater 130 nm (`sky130A`: `sky130_fd_sc_hd` 1.8 V + `g5v0d10v5` 3.3 V)  
+**Macro Dimensions**: `401.030 um x 161.240 um` (`64,662.1 um^2 = 0.06466 mm^2`)  
+
+---
+
+## 1. General Description
+
+`adc_dac_combo_top` is a mixed-signal, dual-supply (`1.8 V` digital / `3.3 V` analog) 16-bit Sigma-Delta ($\Delta\Sigma$) Analog-to-Digital and Digital-to-Analog Converter hard macro in SkyWater 130 nm (`sky130A`). Operating from a single `160 MHz` master clock with an oversampling ratio (`OSR`) of `256`, it delivers a `625 kS/s` 16-bit PCM data rate (`~312.5 kHz` Nyquist signal bandwidth).
+
+The macro integrates a 2nd-order `3.3 V` switched-capacitor $\Delta\Sigma$ ADC modulator (`adc_dsm2_3v3`), a 25-bit `Sinc3` decimation filter (`adc_decim_sinc3`), a 20-bit 2nd-order error-feedback $\Delta\Sigma$ DAC modulator (`dac_dsm2`), and a `3.3 V` 1-bit DAC driver with an on-chip 2nd-order RC reconstruction filter (`dac_1b_3v3`), isolated by outer double guard rings and an `18 um` 3-stripe substrate moat.
+
+---
+
+## 2. Key Features
+
+- **16-Bit Resolution at 625 kS/s**: `160 MHz` oversampling clock, `OSR = 256` (`~312.5 kHz` signal bandwidth).
+- **Digital Loopback Performance (Gate-Level P&R)**: `94.27 dB` SNDR, `104.18 dB` SFDR, `15.37 bits` ENOB.
+- **Dual-Domain Isolation**:
+  - `1.8 V` digital core (`vccd`/`vssd`) separated from `3.3 V` analog (`vdda`/`vssa`) by an `18 um` 3-stripe substrate moat.
+  - `1.50 um` outer `p+` tap ring + `2.60 um` outer `nwell`/`n+` guard ring around the full perimeter.
+  - `10 um` dedicated bottom `clk` routing channel with coplanar `met5` `vssa` ground shield.
+- **SoC-Ready Hard Macro (`macro/adc_dac_combo/`)**:
+  - `46` perimeter-exposed pins outside guard rings (`5.30 um` top digital I/O pitch).
+  - Provided with GDSII, abstract LEF (`CLASS BLOCK`), Liberty (`.lib`), and Verilog `(* blackbox *)` stub.
+  - `0` KLayout `sky130A_mr.drc` violations and `46/46` distinct external pin nets (`0` shorts).
+
+---
+
+## 3. Recommended Operating Conditions
+
+| Parameter | Symbol | Min | Typ | Max | Unit | Notes |
+|---|---|---|---|---|---|---|
+| Digital Core Supply | `vccd` | — | `1.80` | — | `V` | Relative to `vssd = 0 V` (`tt_025C_1v80` nominal) |
+| Analog Supply | `vdda` | — | `3.30` | — | `V` | Relative to `vssa = 0 V` (`g5v0d10v5` thick-oxide) |
+| Analog Common-Mode | `vcm` | — | `1.65` | — | `V` | Mid-supply `vdda / 2` |
+| Positive Reference | `vrefp` | — | `3.30` | — | `V` | ADC 1-bit feedback high reference |
+| Negative Reference | `vrefn` | — | `0.00` | — | `V` | ADC 1-bit feedback low reference |
+| Master Clock Frequency | `f_clk` | — | `160` | — | `MHz` | `6.25 ns` period (`OSR = 256` -> `625 kS/s`) |
+| Operating Temperature | `T_J` | — | `25` | — | `°C` | Nominal characterization corner (`tt`, `25°C`) |
+
+---
+
+## 4. Pin Description (46 External Pins)
+
+All pins are exposed on the outer macro perimeter outside the guard rings. Internal inter-domain signals (`adc_bs`, `dac_bs`) are routed internally on `met5`.
+
+| Pin Name | Width | Dir | Type | Domain | Layer | Macro Edge / Placement | Description |
+|---|---|---|---|---|---|---|---|
+| `clk` | 1 | Input | Clock | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | `160 MHz` master sampling clock |
+| `rst_n` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Active-low synchronous reset |
+| `adc_en` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Enable `Sinc3` ADC decimator |
+| `dac_en` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Enable `EFM2` DAC modulator |
+| `dac_data[15:1]` | 15 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | 16-bit unsigned PCM DAC input (MSBs) |
+| `dac_data[0]` | 1 | Input | Signal | `1.8 V` | `met3` | Bottom edge | 16-bit unsigned PCM DAC input (LSB) |
+| `adc_data[15:0]` | 16 | Output | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | 16-bit decimated PCM ADC output |
+| `adc_valid` | 1 | Output | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Single-cycle strobe (`625 kHz`) when `adc_data` updates |
+| `vin` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 216.57 um`) | Analog ADC input signal |
+| `vcm` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 217.57 um`) | Analog common-mode reference (`1.65 V`) |
+| `vrefp` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 218.57 um`) | ADC positive feedback reference (`3.3 V`) |
+| `vrefn` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 219.57 um`) | ADC negative feedback reference (`0 V`) |
+| `dac_vout_3v3` | 1 | Output | Analog | `3.3 V` | `met3` | Right edge (`y = 148.44 um`) | Filtered `3.3 V` analog DAC output |
+| `vccd` | 1 | Inout | Power | `1.8 V` | `met4` | Top edge (`5` stripes, `1.2 um` wide) | Digital core power supply |
+| `vssd` | 1 | Inout | Ground | `0 V` | `met4` | Bottom edge (`6` stripes, `1.2 um` wide) | Digital core ground |
+| `vdda` | 1 | Inout | Power | `3.3 V` | `met4` | Top edge (`x = 211.07 um`) | Analog power & outer `nwell` guard ring |
+| `vssa` | 1 | Inout | Ground | `0 V` | `met3` | Bottom edge (`x = 215.57 um`) | Analog ground & outer `p+` guard ring |
+
+---
+
+## 5. Electrical & Timing Characteristics (`tt`, `25°C`, `1.8 V` / `3.3 V`)
+
+| Parameter | Test Condition / Corner | Value | Source |
+|---|---|---|---|
+| **Digital Clock Period / Freq** | `sky130_fd_sc_hd__tt_025C_1v80` | `6.25 ns` / `160 MHz` | [`openroad/constraints.sdc`](../openroad/constraints.sdc) |
+| **Digital Setup Slack (WNS)** | Post-route STA (`160 MHz`, `0.15 ns` uncert.) | `+0.44 ns` (`WNS = 0.00 ns`) | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
+| **Digital Core Power** | `160 MHz` (`2.84 mW` int. + `1.00 mW` sw.) | `3.84 mW` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
+| **Digital Loopback Dynamic Perf.** | `adc_dac_dig_core_pnr.v`, 1024-pt FFT | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
+| **OTA Post-Layout DC Gain** | `ota_3v3_mag.spice`, `200 fF` load | `25.86 dB` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
+| **OTA Post-Layout UGBW** | `ota_3v3_mag.spice`, `200 fF` load | `1.658 GHz` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
+| **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty | `vout_avg = 1.856 V`, `vout_pp = 74.5 mV` | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
+| **ADC Post-Layout Bitstream** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..500 ns`) | `bs_min = -0.072 V`, `bs_max = 1.885 V`, `bs_avg = 0.615 V` | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
+
+---
+
+## 6. Physical & Packaging Specifications
+
+| Property | Value |
+|---|---|
+| **Macro Name** | `adc_dac_combo_top` |
+| **LEF Class / Symmetry** | `CLASS BLOCK` / `SYMMETRY X Y R90` |
+| **Origin & Outline** | `(0.000, 0.000)` to `(401.030, 161.240) um` |
+| **Digital Core Footprint** | `192.27 um x 107.55 um` (`16,525 um^2` cell area, `87%` util.) |
+| **ADC Analog Macro Footprint** | `171.16 um x 95.44 um` |
+| **DAC Analog Macro Footprint** | `72.70 um x 30.20 um` |
+| **Obstructions (`OBS`)** | `li1`, `met1`, `met2`, `met5` full macro; `met3`, `met4` inset `1.600 um` from perimeter |
+| **Signoff DRC** | `0` violations (`sky130A_mr.drc`) |

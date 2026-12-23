@@ -94,6 +94,9 @@ make macro
 
 ## Detailed Documentation
 
+- [`docs/DATASHEET.md`](docs/DATASHEET.md) — Formal IP datasheet (operating conditions, 46-pin table, electrical/timing specs, packaging).
+- [`docs/DESIGN_REPORT.md`](docs/DESIGN_REPORT.md) — Full mixed-signal design report (digital/analog architecture, P&R, guard rings, macro export).
+- [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) — Loopback FFT, schematic/post-layout `ngspice`, DRC, LVS, and connectivity verification report.
 - [`docs/DESIGN_SUMMARY.md`](docs/DESIGN_SUMMARY.md) — Concise specification and measured results sheet.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Circuit-level architecture, mixed-signal floorplan, and noise-isolation strategy.
 - [`docs/FLOW_AND_VERIFICATION.md`](docs/FLOW_AND_VERIFICATION.md) — Full EDA flow, LVS/DRC methodology, and tapeout readiness notes.
