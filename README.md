@@ -57,19 +57,25 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Digital Core GTKWave Simulation](docs/images/gtkwave_digital.png)
 
-### Digital Loopback FFT (`160 MHz`, `OSR = 256`, `Fs = 625 kS/s`, `ngspice` + `xschem`)
+### Digital-Only Loopback FFT (`dac_dsm2 -> adc_decim_sinc3`, `160 MHz`, `OSR = 256`, `Fs = 625 kS/s`)
 
-![Digital Loopback FFT Spectrum](docs/images/xschem_loopback_fft.png)
+![Digital-Only Loopback FFT Spectrum](docs/images/xschem_loopback_fft.png)
 
-### Top-Level Schematic & Post-Layout SPICE Output (Xschem + `ngspice`)
+### Sinc3 Full-Scale All-Ones Saturation Check (`iverilog`)
+
+![Sinc3 Full-Scale Saturation](docs/images/sinc3_saturation.png)
+
+### Top-Level Schematic & Post-Layout SPICE Outputs (`ngspice`)
 
 ![Xschem Top-Level Schematic](docs/images/xschem_schematic.png)
 
-![Xschem Post-Layout ngspice Waveform](docs/images/xschem_spice_output.png)
+![Post-Layout ADC DC Sweep Waveform](docs/images/xschem_spice_output.png)
 
-![Xschem Post-Layout DAC Analog Output](docs/images/xschem_dac_tran.png)
+![Post-Layout DAC Transient and DC Static Current](docs/images/xschem_dac_tran.png)
 
-![Xschem Post-Layout OTA AC Response](docs/images/xschem_ota_ac.png)
+![Post-Layout 2-Stage Miller OTA AC Response](docs/images/xschem_ota_ac.png)
+
+![Post-Layout StrongARM Comparator Polarity Check](docs/images/comp_postlayout_tran.png)
 
 ---
 
