@@ -1,12 +1,12 @@
 * Post-layout ngspice AC testbench for Magic-extracted ota_3v3_mag.spice
-* Uses real on-chip bias generator (XR_bias l=10.0 + XM_bias w=16 L=0.8) from adc_dsm2_3v3
+* Uses real on-chip bias generator (XR_bias 1p41 l=20.4 + XM_bias w=16 L=0.8) from adc_dsm2_3v3
 .lib /home/PDKs/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .option scale=1e-6
 .include /home/dishan0701/ADC_DAC/build/ota_3v3_mag.spice
 
 Vdda vdda 0 3.3
 Vssa vssa 0 0
-XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_0p69 l=10.0 m=1
+XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_1p41 l=20.4 m=1
 XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
 Vcm inn 0 1.65
 Vin inp inn DC 0 AC 1

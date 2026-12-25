@@ -40,7 +40,7 @@ library (sky130_sd16_adcdac) {
   cell (sky130_sd16_adcdac) {
     dont_touch : true;
     dont_use : true;
-    area : 66245.9;
+    area : 80570.3;
 
     pg_pin (vccd) { pg_type : primary_power; voltage_name : vccd; }
     pg_pin (vssd) { pg_type : primary_ground; voltage_name : vssd; }
