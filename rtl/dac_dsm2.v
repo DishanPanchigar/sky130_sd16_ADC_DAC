@@ -1,6 +1,6 @@
 // 16-bit 2nd-Order Error-Feedback Sigma-Delta Modulator (EFM2) for DAC
 // Clocked at 160 MHz. NTF(z) = (1 - z^-1)^2
-// Input dac_data[15:0] unsigned (0x8000 = midscale), scaled by 0.5 for
+// Input dac_data[15:0] unsigned (0x8000 = midscale), scaled by 0.75 for
 // unconditional stability with 1-bit quantizer.
 
 module dac_dsm2 (

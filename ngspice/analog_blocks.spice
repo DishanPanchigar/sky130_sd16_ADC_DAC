@@ -50,16 +50,16 @@ XM_n2 nmid b vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.5 nf=1 m=1
 * -----------------------------------------------------------------------------
 .subckt nonov_clk_3v3 clk phi1 phi2 phi1b phi2b vdda vssa
 X_inv_clk clk clkb vdda vssa inv_3v3
-X_nd1 clk  fb2 n1 vdda vssa nand2_3v3
-X_nd2 clkb fb1 n2 vdda vssa nand2_3v3
+X_nd1 clk  phi2b n1 vdda vssa nand2_3v3
+X_nd2 clkb phi1b n2 vdda vssa nand2_3v3
 X_d1a n1 d1a vdda vssa inv_3v3
 X_d1b d1a fb1 vdda vssa inv_3v3
 X_d2a n2 d2a vdda vssa inv_3v3
 X_d2b d2a fb2 vdda vssa inv_3v3
-X_o1  fb1 phi1b vdda vssa inv_3v3
-X_o1b phi1b phi1 vdda vssa inv_3v3
-X_o2  fb2 phi2b vdda vssa inv_3v3
-X_o2b phi2b phi2 vdda vssa inv_3v3
+X_o1  fb1 phi1  vdda vssa inv_3v3
+X_o1b phi1 phi1b vdda vssa inv_3v3
+X_o2  fb2 phi2  vdda vssa inv_3v3
+X_o2b phi2 phi2b vdda vssa inv_3v3
 .ends nonov_clk_3v3
 
 * -----------------------------------------------------------------------------
@@ -81,7 +81,8 @@ XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=
 XM_ld2  n_s1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
 XM_outp out    n_s1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=36.0 nf=6 m=1
 XM_outn out    vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XC_c    n_s1   out   sky130_fd_pr__cap_mim_m3_1 W=5.0 L=5.0 MF=1 m=1
+XR_z    n_s1   n_cz  vssa sky130_fd_pr__res_xhigh_po_0p69 l=1.5 m=1
+XC_c    n_cz   out   sky130_fd_pr__cap_mim_m3_1 W=12.0 L=12.0 MF=1 m=1
 .ends ota_3v3
 
 * -----------------------------------------------------------------------------
@@ -116,7 +117,7 @@ X_ls_clk clk_1v8 clk_3v3 vccd vdda vssa ls_lv2hv_1v8_3v3
 X_nonov clk_3v3 phi1 phi2 phi1b phi2b vdda vssa nonov_clk_3v3
 
 * Bias generator for OTAs (diode-connected NMOS with xhigh_po)
-XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_0p69 l=3.0 m=1
+XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_0p69 l=10.0 m=1
 XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
 
 * Integrator 1: Cs1 = 50fF (W=5, L=5), Cf1 = 200fF (W=10, L=10)

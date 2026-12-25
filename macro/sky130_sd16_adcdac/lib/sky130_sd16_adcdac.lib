@@ -40,7 +40,7 @@ library (sky130_sd16_adcdac) {
   cell (sky130_sd16_adcdac) {
     dont_touch : true;
     dont_use : true;
-    area : 64662.1;
+    area : 66245.9;
 
     pg_pin (vccd) { pg_type : primary_power; voltage_name : vccd; }
     pg_pin (vssd) { pg_type : primary_ground; voltage_name : vssd; }
@@ -62,13 +62,13 @@ library (sky130_sd16_adcdac) {
       related_ground_pin : vssd;
       timing () {
         related_pin : "clk";
-        timing_type : setup_rising;
+        timing_type : recovery_rising;
         intrinsic_rise : 0.50;
         intrinsic_fall : 0.50;
       }
       timing () {
         related_pin : "clk";
-        timing_type : hold_rising;
+        timing_type : removal_rising;
         intrinsic_rise : 0.15;
         intrinsic_fall : 0.15;
       }

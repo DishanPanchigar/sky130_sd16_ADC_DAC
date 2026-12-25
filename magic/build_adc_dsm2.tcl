@@ -560,6 +560,7 @@ proc route_m4_pt2pt {x1 y1 x2 y2 {ymid ""}} {
 #    10 inv_3v3 + 2 nand2_3v3
 # ============================================================================
 proc build_nonov_clk_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/nonov_clk_3v3.mag /home/dishan0701/ADC_DAC/magic/nonov_clk_3v3.ext
     catch {cellname delete nonov_clk_3v3 -force}
     load nonov_clk_3v3 -force
     box 0 0 0 0
@@ -602,31 +603,41 @@ proc build_nonov_clk_3v3 {} {
     route_m4_pt2pt 980 560 1100 650 500
     # d1a: X_d1a.y (1380,560) -> X_d1b.a (1500,650)
     route_m4_pt2pt 1380 560 1500 650 500
-    # fb1: X_d1b.y (1780,560) -> X_o1.a (1900,650) & X_nd2.b (440,2350) via x=330 (met3 bridge at y=2180..2350)
+    # fb1: X_d1b.y (1780,560) -> X_o1.a (1900,650)
     route_m4_pt2pt 1780 560 1900 650 500
-    route_v_m4 1780 560 1220; route_h_m4 1780 330 1220; route_v_m4 330 1220 2180
-    drop_via3_xy 330 2180; route_v_m3 330 2180 2350; route_h_m3 330 440 2350
-    # phi1b: X_o1.y (2180,560) -> X_o1b.a (2300,650) & port phi1b
+    # phi1 (TRUE non-overlapping output): X_o1.y (2180,560) -> X_o1b.a (2300,650) & port phi1 (2660,560)
+    # Jumps under phi1b@y=420 via met3 at x=2180..2180 (y=500..340)
     route_m4_pt2pt 2180 560 2300 650 500
-    make_port phi1b 2180 420 met4 4 50; route_v_m4 2180 420 500
-    # phi1: X_o1b.y (2580,560) -> port phi1
-    drop_via3_xy 2580 560; route_h_m4 2580 2660 560
+    drop_via3_xy 2180 500; route_v_m3 2180 500 340; drop_via3_xy 2180 340
+    route_h_m4 2180 2660 340; route_v_m4 2660 340 560
     make_port phi1 2660 560 met4 2 50
+    # phi1b: X_o1b.y (2580,560) -> port phi1b (2180,420) AND cross-coupled feedback to X_nd2.b (440,2350)
+    drop_via3_xy 2580 560
+    route_v_m4 2580 420 560; route_h_m4 2180 2580 420
+    make_port phi1b 2180 420 met4 4 50
+    route_v_m4 2580 560 1220; route_h_m4 2580 330 1220; route_v_m4 330 1220 2180
+    drop_via3_xy 330 2180; route_v_m3 330 2180 2350; route_h_m3 330 440 2350
 
     # n2: X_nd2.y (980,2160) -> X_d2a.a (1100,2250)
     route_m4_pt2pt 980 2160 1100 2250 2100
     # d2a: X_d2a.y (1380,2160) -> X_d2b.a (1500,2250)
     route_m4_pt2pt 1380 2160 1500 2250 2100
-    # fb2: X_d2b.y (1780,2160) -> X_o2.a (1900,2250) & X_nd1.b (440,750) via met3@x=395 (y=750..1340)
+    # fb2: X_d2b.y (1780,2160) -> X_o2.a (1900,2250)
     route_m4_pt2pt 1780 2160 1900 2250 2100
-    route_v_m4 1780 2160 1340; route_h_m4 1780 395 1340
-    drop_via3_xy 395 1340; route_v_m3 395 1340 750; route_h_m3 395 440 750
-    # phi2b: X_o2.y (2180,2160) -> X_o2b.a (2300,2250) & port phi2b
+    # phi2 (TRUE non-overlapping output): X_o2.y (2180,2160) -> X_o2b.a (2300,2250) & port phi2 (2660,2160)
+    # Jumps under phi2b@y=2020 via met3 at x=2180 (y=2100..1940)
     route_m4_pt2pt 2180 2160 2300 2250 2100
-    make_port phi2b 2180 2020 met4 5 50; route_v_m4 2180 2020 2100
-    # phi2: X_o2b.y (2580,2160) -> port phi2
-    drop_via3_xy 2580 2160; route_h_m4 2580 2660 2160
+    drop_via3_xy 2180 2100; route_v_m3 2180 2100 1940; drop_via3_xy 2180 1940
+    route_h_m4 2180 2660 1940; route_v_m4 2660 1940 2160
     make_port phi2 2660 2160 met4 3 50
+    # phi2b: X_o2b.y (2580,2160) -> port phi2b (2180,2020) AND cross-coupled feedback to X_nd1.b (440,750)
+    # Jumps under phi2@y=1940 via met3 at x=2580 (y=2020..1860)
+    drop_via3_xy 2580 2160
+    route_v_m4 2580 2020 2160; route_h_m4 2180 2580 2020
+    make_port phi2b 2180 2020 met4 5 50
+    drop_via3_xy 2580 2020; route_v_m3 2580 2020 1860; drop_via3_xy 2580 1860
+    route_v_m4 2580 1860 1340; route_h_m4 2580 395 1340
+    drop_via3_xy 395 1340; route_v_m3 395 1340 750; route_h_m3 395 440 750
 
     drc check; drc catchup
     puts "=== nonov_clk_3v3 DRC count: [drc count] ==="
@@ -836,9 +847,9 @@ proc build_adc_dsm2_3v3 {} {
     box 11750 3700 11750 3700; getcell inv_3v3 child 0 0
     box 12200 3700 12200 3700; getcell inv_3v3 child 0 0
 
-    # Bias generator: XM_bias (w=4 nf=4 l=0.80 -> 16u total) at (12700,200), XR_bias (w=0.69 l=3.0) at (12700,2400)
+    # Bias generator: XM_bias (w=4 nf=4 l=0.80 -> 16u total) at (12700,200), XR_bias (w=0.69 l=10.0) at (12700,2400)
     box 12700 200  12700 200;  magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 XM_bias w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
-    box 12700 2400 12700 2400; magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 XR_bias w 0.69 l 3.0
+    box 12700 2400 12700 2400; magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 XR_bias w 0.69 l 10.0
     foreach {pname var} {XM_bias/S1 bs1 XM_bias/D2 bd2 XM_bias/G bg XM_bias/B bb XR_bias/R1 rr1 XR_bias/R2 rr2 XR_bias/B rrb} {
         goto $pname; set b [box values]
         set ${var}x [expr {int(([lindex $b 0]+[lindex $b 2])/4.0)}]
@@ -865,13 +876,13 @@ proc build_adc_dsm2_3v3 {} {
     drop_viali $bbx $bby; drop_via1 $bbx $bby; route_v_m2 $bbx $bby 60; drop_via2 $bbx 60
     drop_viali $rrbx $rrby; drop_via1 $rrbx $rrby; route_h_m2 12630 $rrbx $rrby; drop_via2 12630 $rrby; drop_via3_m3 12630 $rrby
 
-    # vdda: OTA1/2 top rail (y=6160, 0..3760) -> up at x=3850 to y=6740 (X_comp.vdda top!) -> right to x=10170 -> down to y=5140 (gating) & x=12560 (ls_lv2hv)
-    route_h_m3 0 3760 6160 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 8
+    # vdda: OTA1/2 top rail (y=6850, 0..3760) -> met4 at x=3850 down to y=2140 & y=6740 (X_comp.vdda top!) -> right to x=10170 -> down to y=5140 (gating) & x=12560 (ls_lv2hv)
+    route_h_m3 0 3760 6850 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 8
     route_h_m3 3950 6750 2140 80; route_h_m3 3950 6750 4540 80
     route_h_m3 10350 12560 5140 80
-    drop_via3_m3 3850 6160; drop_via3_m3 3850 4540; drop_via3_m3 3850 2140; drop_via3_m3 3850 6740
-    route_v_m4 3850 2140 6740
-    route_h_m3 3850 3950 4540 80; route_h_m3 3850 3950 2140 80; route_h_m3 3760 3850 6160 80
+    drop_via3_m3 3850 6850; drop_via3_m3 3850 4540; drop_via3_m3 3850 2140; drop_via3_m3 3850 6740
+    route_v_m4 3850 2140 6850
+    route_h_m3 3850 3950 4540 80; route_h_m3 3850 3950 2140 80; route_h_m3 3760 3850 6850 80
     route_h_m3 3850 10170 6740 80
     route_h_m3 9970 10170 3040 80
     drop_via3_m3 10170 3040; drop_via3_m3 10170 5140; drop_via3_m3 10170 6740
@@ -920,7 +931,7 @@ proc build_adc_dsm2_3v3 {} {
     }
 
     # --- 7. Wire all signal nets (zero crossings!) ---
-    # Top buses (y = 6900, 6970, ...), Bottom buses (y = -150, -220, ...)
+    # Top buses (y = 7150, 7220, ...), Bottom buses (y = -150, -220, ...)
     # vbias: XM_bias.D + XR_bias.R2 -> OTA1.vbias(60,1900) + OTA2.vbias(2020,1900)
     set bdy_s [expr {$bd2y + 80}]
     drop_via1 [expr {$bd2x - 218}] $bd2y; route_v_m2 [expr {$bd2x - 218}] $bd2y $bdy_s
@@ -933,7 +944,7 @@ proc build_adc_dsm2_3v3 {} {
     # vbias: OTA1.vbias(60,1900 -> jog left to -440 to clear OTA1.vdda met4@60 & vrefp@-200), OTA2.vbias(2020,1900 -> jog right to 2100)
     route_h_m3 -440 60 1900
     route_h_m3 2020 2100 1900
-    bus_m3 6900 [list {-440 1900 met3} {2100 1900 met3} [list $bd2x $rr2y met3]]
+    bus_m3 7150 [list {-440 1900 met3} {2100 1900 met3} [list $bd2x $rr2y met3]]
 
     # clk_1v8 -> X_ls_clk.in_1v8 (10390, 960)
     make_port clk_1v8 10310 960 met3 5 60; route_h_m3 10310 10390 960
@@ -941,34 +952,35 @@ proc build_adc_dsm2_3v3 {} {
     # clk_3v3: X_ls_clk.out_3v3 (12470, 740) -> X_nonov.clk (7160, 420)
     bus_m3 -150 [list {7160 420 met4} {12470 740 met3}]
 
-    # phi1: X_nonov.phi1 (9810, 560) -> down at 9810 to -220 -> met3 right to 10030 -> up to 6970
+    # phi1: X_nonov.phi1 (9810, 560) -> down at 9810 to -220 -> met3 right to 10030 -> up to 7220
     drop_via3_m3 7150 4880; route_h_m4 6800 7150 4880
     bus_m3 -220 [list {9810 560 met4} [tg_pin A 0 phi] [tg_pin A 3 phi] [tg_pin A 5 phi] {10030 -220 met3}]
-    bus_m3 6970 [list {10030 -220 met3} {6800 4880 met4} \
+    bus_m3 7220 [list {10030 -220 met3} {6800 4880 met4} \
         [tg_pin B 0 phi] [tg_pin B 2 phi] [tg_pin B 5 phi]]
 
-    # phi1b: X_nonov.phi1b (9330, 420) -> down at 9330 to -290 -> met3 right to 10100 -> up to 7040
-    bus_m3 -290 [list {9330 420 met4} [tg_pin A 0 phib] [tg_pin A 3 phib] [tg_pin A 5 phib] {10100 -290 met3}]
-    bus_m3 7040 [list {10100 -290 met3} [tg_pin B 0 phib] [tg_pin B 2 phib] [tg_pin B 5 phib]]
+    # phi1b: X_nonov.phi1b (9330, 420 -> jog left to 9170 to clear phi1@y=340) -> down to -290 -> met3 right to 10100 -> up to 7290
+    route_h_m4 9170 9330 420
+    bus_m3 -290 [list {9170 420 met4} [tg_pin A 0 phib] [tg_pin A 3 phib] [tg_pin A 5 phib] {10100 -290 met3}]
+    bus_m3 7290 [list {10100 -290 met3} [tg_pin B 0 phib] [tg_pin B 2 phib] [tg_pin B 5 phib]]
 
-    # phi2: X_nonov.phi2 (9810, 2160) -> up at 9810 to 7110 -> met3 right to 9960 -> down to -360
+    # phi2: X_nonov.phi2 (9810, 2160) -> up at 9810 to 7360 -> met3 right to 9960 -> down to -360
     route_h_m3 10390 10470 4350; route_h_m3 11000 11090 4350
-    bus_m3 7110 [list {9810 2160 met4} [tg_pin B 1 phi] [tg_pin B 6 phi] {10470 4350 met3} {11000 4350 met3} {9960 7110 met3}]
-    bus_m3 -360 [list {9960 7110 met3} [tg_pin A 4 phi] [tg_pin A 6 phi]]
+    bus_m3 7360 [list {9810 2160 met4} [tg_pin B 1 phi] [tg_pin B 6 phi] {10470 4350 met3} {11000 4350 met3} {9960 7360 met3}]
+    bus_m3 -360 [list {9960 7360 met3} [tg_pin A 4 phi] [tg_pin A 6 phi]]
 
-    # phi2b: X_nonov.phi2b (9330, 2020 -> left 9250) -> down at 9250 to -430 -> met3 right to 9890 -> up to 7180
-    route_h_m4 9250 9330 2020
-    bus_m3 -430 [list {9250 2020 met4} [tg_pin A 4 phib] [tg_pin A 6 phib] {9890 -430 met3}]
-    bus_m3 7180 [list {9890 -430 met3} [tg_pin B 1 phib] [tg_pin B 6 phib]]
+    # phi2b: tap X_nonov internal phi2b@met4 (9730, 1340) -> right to 9890 (clear of phi2@9810,1940..2160!) -> down to -430 -> up to 7430
+    route_h_m4 9730 9890 1340
+    bus_m3 -430 [list {9890 1340 met4} [tg_pin A 4 phib] [tg_pin A 6 phib] {9890 -430 met3}]
+    bus_m3 7430 [list {9890 -430 met3} [tg_pin B 1 phib] [tg_pin B 6 phib]]
 
     # y_3v3: X_comp.q (9430, 6050 -> down 5980 -> right 9730) -> X_g1n.b (10390, 4450) + X_ls_out.in_3v3 (10390, 2650->10310)
     route_v_m4 9430 5980 6050; route_h_m4 9430 9730 5980
     route_h_m3 10310 10390 2650
-    bus_m3 7250 [list {9730 5980 met4} {10390 4450 met3} {10310 2650 met3}]
+    bus_m3 7500 [list {9730 5980 met4} {10390 4450 met3} {10310 2650 met3}]
 
     # yb_3v3: X_comp.qb (9430, 6160 -> right 9660) -> X_g0n.b (11090, 4450)
     route_h_m4 9430 9660 6160
-    bus_m3 7320 [list {9660 6160 met4} {11090 4450 met3}]
+    bus_m3 7570 [list {9660 6160 met4} {11090 4450 met3}]
 
     # adc_bs_1v8: X_ls_out.out_1v8 (10930, 2650) -> port
     make_port adc_bs_1v8 10930 2650 met3 6 80
@@ -976,21 +988,21 @@ proc build_adc_dsm2_3v3 {} {
     # phi2_y1b: X_g1n.y (10930, 4260) -> X_g1p.a (11790, 4350) + Row A (1) + Row B (3)
     bus_m3 -500 [list {10850 4260 met3} [tg_pin A 1 phib]]
     route_h_m3 10850 10930 4260
-    bus_m3 7390 [list {10850 4260 met3} {11790 4350 met3} [tg_pin B 3 phib]]
+    bus_m3 7640 [list {10850 4260 met3} {11790 4350 met3} [tg_pin B 3 phib]]
 
     # phi2_y1: X_g1p.y (12070, 4260) -> Row A (1) + Row B (3)
     bus_m3 -570 [list {12070 4260 met3} [tg_pin A 1 phi]]
-    bus_m3 7460 [list {12070 4260 met3} [tg_pin B 3 phi]]
+    bus_m3 7710 [list {12070 4260 met3} [tg_pin B 3 phi]]
 
     # phi2_y0b: X_g0n.y (11630, 4260) -> X_g0p.a (12240, 4350) + Row A (2) + Row B (4)
     bus_m3 -640 [list {11570 4260 met3} [tg_pin A 2 phib]]
     route_h_m3 11570 11630 4260
-    bus_m3 7530 [list {11570 4260 met3} {12240 4350 met3} [tg_pin B 4 phib]]
+    bus_m3 7780 [list {11570 4260 met3} {12240 4350 met3} [tg_pin B 4 phib]]
 
     # phi2_y0: X_g0p.y (12520, 4260 -> 12380) -> Row A (2) + Row B (4)
     route_h_m3 12380 12520 4260
     bus_m3 -710 [list {12380 4260 met3} [tg_pin A 2 phi]]
-    bus_m3 7600 [list {12380 4260 met3} [tg_pin B 4 phi]]
+    bus_m3 7850 [list {12380 4260 met3} [tg_pin B 4 phi]]
 
     # --- Analog Signal & Reference Nets (unique X columns on left!) ---
     # vin: port (-360, 2960) -> sw_in1.a (A 0 a)
@@ -1003,17 +1015,17 @@ proc build_adc_dsm2_3v3 {} {
     route_h_m3 3700 3910 3720
     drop_via3_m3 7150 5040; route_h_m4 6940 7150 5040
     bus_m3 -850 [list {-280 3160 met3} [tg_pin A 3 a] [tg_pin A 6 a]]
-    bus_m3 7670 [list {-280 3160 met3} {1860 3720 met3} {3910 3720 met3} {6940 5040 met4} [tg_pin B 0 a] [tg_pin B 2 a] [tg_pin B 5 a]]
+    bus_m3 7920 [list {-280 3160 met3} {1860 3720 met3} {3910 3720 met3} {6940 5040 met4} [tg_pin B 0 a] [tg_pin B 2 a] [tg_pin B 5 a]]
 
     # vrefp: port (-200, 3360) -> Row A (1 a) + Row B (3 a)
     make_port vrefp -200 3360 met3 3 80
     bus_m3 -920 [list {-200 3360 met3} [tg_pin A 1 a]]
-    bus_m3 7740 [list {-200 3360 met3} [tg_pin B 3 a]]
+    bus_m3 7990 [list {-200 3360 met3} [tg_pin B 3 a]]
 
     # vrefn: port (-120, 3560) -> Row A (2 a) + Row B (4 a)
     make_port vrefn -120 3560 met3 4 80
     bus_m3 -990 [list {-120 3560 met3} [tg_pin A 2 a]]
-    bus_m3 7810 [list {-120 3560 met3} [tg_pin B 4 a]]
+    bus_m3 8060 [list {-120 3560 met3} [tg_pin B 4 a]]
 
     # n_s1a: sw_in1.b(A 0 b) + sw_fb1p.b(A 1 b) + sw_fb1n.b(A 2 b) + C_s1.C1 (keep C1 on met4 clear by routing to cs1_1x)
     bus_m3 -1060 [list [tg_pin A 0 b] [tg_pin A 1 b] [tg_pin A 2 b] [list $cs1_1x $cs1_1y met4]]
@@ -1034,21 +1046,21 @@ proc build_adc_dsm2_3v3 {} {
 
     # n_s2b: sw_cm2b.b(B 0 b) + sw_int2.a(B 1 a) + C_s2.C2 (jog C_s2.C2 right to 16600 to clear C_s2/C_fb2/C_f2)
     route_h_m3 $cs2_2x 16600 $cs2_2y
-    bus_m3 7880 [list [tg_pin B 0 b] [tg_pin B 1 a] [list 16600 $cs2_2y met3]]
+    bus_m3 8130 [list [tg_pin B 0 b] [tg_pin B 1 a] [list 16600 $cs2_2y met3]]
 
     # n_f2a: sw_fb2cm.b(B 2 b) + sw_fb2p.b(B 3 b) + sw_fb2n.b(B 4 b) + C_fb2.C1
-    bus_m3 7950 [list [tg_pin B 2 b] [tg_pin B 3 b] [tg_pin B 4 b] [list $cfb_1x $cfb_1y met4]]
+    bus_m3 8200 [list [tg_pin B 2 b] [tg_pin B 3 b] [tg_pin B 4 b] [list $cfb_1x $cfb_1y met4]]
 
     # n_f2b: sw_fb2b.b(B 5 b) + sw_fb2i.a(B 6 a) + C_fb2.C2
-    bus_m3 8020 [list [tg_pin B 5 b] [tg_pin B 6 a] [list $cfb_2x $cfb_2y met3]]
+    bus_m3 8270 [list [tg_pin B 5 b] [tg_pin B 6 a] [list $cfb_2x $cfb_2y met3]]
 
     # n_sum2: sw_int2.b(B 1 b) + sw_fb2i.b(B 6 b) + C_f2.C1 + OTA2.inn(2020,3720 -> jog left to 1920 to clear OTA2.vdda met4@1980)
     route_h_m3 1920 2020 3720
-    bus_m3 8090 [list [tg_pin B 1 b] [tg_pin B 6 b] [list $cf2_1x $cf2_1y met4] {1920 3720 met3}]
+    bus_m3 8340 [list [tg_pin B 1 b] [tg_pin B 6 b] [list $cf2_1x $cf2_1y met4] {1920 3720 met3}]
 
     # int2_out: OTA2.out(3700,3920) + C_f2.C2 + X_comp.inp(7150,4960 -> 6870)
     drop_via3_m3 7150 4960; route_h_m4 6870 7150 4960
-    bus_m3 8160 [list {3770 3920 met3} [list $cf2_2x $cf2_2y met3] {6870 4960 met4}]
+    bus_m3 8410 [list {3770 3920 met3} [list $cf2_2x $cf2_2y met3] {6870 4960 met4}]
     route_h_m3 3700 3770 3920
 
     drc check; drc catchup

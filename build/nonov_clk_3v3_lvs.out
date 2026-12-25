@@ -17,11 +17,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nand2_3v3                       |Circuit 2: nand2_3v3                       
 -------------------------------------------|-------------------------------------------
-b                                          |b                                          
-a                                          |a                                          
+vdda                                       |vdda                                       
 y                                          |y                                          
 vssa                                       |vssa                                       
-vdda                                       |vdda                                       
+b                                          |b                                          
+a                                          |a                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nand2_3v3 and nand2_3v3 are equivalent.
@@ -62,13 +62,13 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nonov_clk_3v3                   |Circuit 2: nonov_clk_3v3                   
 -------------------------------------------|-------------------------------------------
-phi2                                       |phi2                                       
-phi1                                       |phi1                                       
 vdda                                       |vdda                                       
 vssa                                       |vssa                                       
 clk                                        |clk                                        
 phi1b                                      |phi1b                                      
 phi2b                                      |phi2b                                      
+phi1                                       |phi1                                       
+phi2                                       |phi2                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nonov_clk_3v3 and nonov_clk_3v3 are equivalent.

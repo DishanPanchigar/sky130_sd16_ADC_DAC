@@ -11,10 +11,10 @@ Vsig dac_bs_1v8 0 PULSE(0 1.8 0 0.1n 0.1n 3.025n 6.25n)
 Xdac vssa vdda dac_bs_1v8 dac_vout_3v3 vccd dac_1b_3v3
 
 .control
-tran 50p 500n
-meas tran vout_avg AVG v(dac_vout_3v3) from=350n to=500n
-meas tran vout_pp PP v(dac_vout_3v3) from=350n to=500n
-print vout_avg vout_pp
-quit
+  tran 50p 1000n
+  meas tran vout_avg AVG v(dac_vout_3v3) from=800n to=1000n
+  meas tran vout_pp PP v(dac_vout_3v3) from=800n to=1000n
+  print vout_avg vout_pp
+  quit
 .endc
 .end

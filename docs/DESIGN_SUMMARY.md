@@ -22,22 +22,24 @@
   - Timing: **MET** (`WNS = 0.00 ns`, `TNS = 0.00 ns`, worst slack `+0.44 ns` post-route).
   - Detailed Route DRC: `0` violations (`build/dig_route_drc.rpt`).
 - **Magic Analog Layouts & Netgen LVS (`magic/build_analog_macros.tcl`, `magic/build_adc_dsm2.tcl`)**:
-  - `ota_3v3` (`18.00 um x 62.20 um`, 2-stage Miller): `0` port shorts, Netgen LVS **PASS** (`Circuits match uniquely`, `0` property errors, `build/ota_3v3_lvs.out`).
-  - `dac_1b_3v3` (`92.70 um x 30.20 um`, `ls_lv2hv_1v8_3v3` + 2-stage CMOS driver + LPF): `0` port shorts, Netgen LVS **PASS** (`Circuits match uniquely`, `0` property errors, `build/dac_1b_3v3_lvs.out`).
-  - `adc_dsm2_3v3` (`171.78 um x 95.44 um`, full 9-port 2nd-order SC modulator): `0` port shorts; all hierarchical subcells + top-level `adc_dsm2_3v3` match 31/31 devices and 31/31 nets **uniquely** with `0` property errors against `ngspice/analog_blocks.spice` (`build/adc_dsm2_3v3_lvs.out`).
+  - `ota_3v3` (`19.20 um x 69.10 um`, 2-stage Miller with `12x12 um` `C_c` + `1.5 um` `R_z`): `1` full-DRC item (PDK-only `urpm.1a`), Netgen LVS **PASS** (`Circuits match uniquely`, `0` property errors).
+  - `dac_1b_3v3` (`92.70 um x 30.20 um`, `ls_lv2hv_1v8_3v3` + 2-stage CMOS driver + LPF): Netgen LVS **PASS** (`Circuits match uniquely`, `0` property errors).
+  - `adc_dsm2_3v3` (`171.78 um x 97.94 um`, full 9-port 2nd-order SC modulator with `XR_bias l=10.0 um`): **10/10** hierarchical cells match **uniquely** with `0` property errors against `ngspice/analog_blocks.spice`.
 - **Post-Layout Simulations (Magic-extracted SPICE & P&R Verilog)**:
-  - `ota_3v3` (`ngspice/tb_ota_postlayout.spice`): DC gain = `65.70 dB`, UGBW = `390.8 MHz` at `200 fF` load.
-  - `dac_1b_3v3` (`ngspice/tb_dac_postlayout.spice`): `vout_avg = 1.6586 V`, `vout_pp = 86.4 mV` at 160 MHz 50%-duty 1.8V bitstream; static DC check: `0 V -> 1.67 nV`, `1.8 V -> 3.300 V`, `I(Vdda) = 55.8 pA`.
-  - `adc_dsm2_3v3` (`ngspice/tb_adc_postlayout.spice`): 160 MHz DC sweep (`50..400 ns`) tracks input monotonically: `0.825 V -> 33.6%`, `1.65 V -> 55.9%`, `2.475 V -> 74.6%` duty.
+  - `nonov_clk_3v3` (`160 MHz`, `20 fF`): **`DEAD_12 = +536.3 ps`**, **`DEAD_21 = +535.8 ps`** (zero overlap).
+  - `ota_3v3` (`ngspice/tb_ota_postlayout.spice`, real on-chip bias `1.046 V`, `229.3 uA`): DC gain = **`65.83 dB`**, UGBW = **`316.2 MHz`**, **PM = `+57.4°`** at `200 fF` load.
+  - `dac_1b_3v3` (`ngspice/tb_dac_postlayout.spice`, `800..1000 ns`): `vout_avg = 1.729 V`, **`vout_pp = 4.42 mV`**; static DC: `0 V -> 0.000 V`, `1.8 V -> 3.300 V`, `I(Vdda) = 54.2 pA`.
+  - `adc_dsm2_3v3` (`ngspice/tb_adc_postlayout.spice`): `160 MHz` DC sweep (`50..400 ns`) tracks input monotonically: `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty.
+  - Full-chain mixed-signal co-sim (P&R `dac_dsm2 -> dac_1b_3v3 -> adc_dsm2_3v3 ->` P&R `Sinc3`): 5-point sweep `R² = 0.9959`, slope `0.6839` (ideal `0.7500`), max fit err `1.80% FS` (see [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md)).
   - Digital-only P&R gate-level loopback (`build/adc_dac_dig_core_pnr.v` + `rtl/tb_dig.v`, 1024-pt FFT): `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` (digital modulator + decimator only).
 - **KLayout Combo Die (`build/sky130_sd16_adcdac.gds`)**:
-  - Total Die: `404.58 um x 161.24 um` (**`65,234.5 um^2 = 0.06523 mm^2`**).
+  - Total Die: `404.58 um x 163.74 um` (**`66,245.9 um^2 = 0.06625 mm^2`**).
   - **Guard Rings & Mixed-Signal Noise Isolation (`klayout/assemble_chip.py`)**:
     - Outer double guard ring around the entire die perimeter (`1.50 um` wide `tap`/`li1`/`met1` with 3 parallel `licon`/`mcon` contact rows): inner `p+` substrate tap ring (tied to analog `vssa`) + outer `2.60 um`-wide `nwell`/`n+` guard ring (tied to analog `vdda`).
     - `18 um` isolation moat between 1.8V digital (`adc_dac_dig_core`) and 3.3V analog (`adc_dsm2_3v3`, `dac_1b_3v3`) housing a 3-stripe substrate barrier (`digital p+` collector | `nwell`/`n+` reverse-biased PN barrier tied to `vdda` | `analog p+` collector tied to `vssa`).
-    - Dedicated `10 um` bottom routing channel so 160 MHz `clk` routes on `met5` outside the sensitive `adc_dsm2_3v3` analog core with a coplanar `met5` `vssa` shield, and `dac_bs`/`adc_bs` route on `met5` clear of analog inputs/OTAs.
+    - Dedicated `10 um` bottom routing channel so 160 MHz `clk` routes on `met5` outside `adc_dsm2_3v3` with a coplanar `met5` `vssa` shield; **`adc_bs` routes above `dig_core` (`y = 139.0 um`)** giving **6 distinct non-overlapping `met5` polygons** (`0` shorts).
     - Separate analog `vssa`/`vdda` distribution (`met3`/`met4`/`met5`), isolated from digital `vssd`/`vccd`.
-  - KLayout `sky130A_mr.drc` report saved to `build/klayout_drc_final.lyrdb`: **0 DRC violations** across the entire combo die.
+  - KLayout `sky130A_mr.drc`: **0** default violations (`build/klayout_drc_final.lyrdb`), **4,431** full `feol/beol/offgrid` items (`make drc-full`).
 - **Reusable Hard Macro (`macro/sky130_sd16_adcdac/`)**:
-  - Perimeter-exposed `46`-pin GDS + LEF (`401.030 um x 161.240 um`), Verilog blackbox stub, and Liberty timing stub.
-  - Top-edge digital I/O pins fanned out to `5.30 um` pitch (`x = 13.35..198.92 um`), `0` KLayout DRC violations (`macro/sky130_sd16_adcdac/macro_drc.lyrdb`), and **46/46 distinct external pin nets** verified via KLayout `LayoutToNetlist` (`0` unconnected pins, `0` shorts).
+  - Perimeter-exposed `46`-pin GDS + LEF (`404.580 um x 163.740 um`), Verilog blackbox stub, and Liberty timing stub (`area : 66245.9`, all `9` `VPWR` + `10` `VGND` stripes, `dac_vout_3v3` aligned to `dac_x + 82.30 um`).
+  - Top-edge digital I/O pins fanned out to `5.30 um` pitch (`x = 13.35..198.92 um`), `0` default DRC (`4,467` full `feol/beol/offgrid` items), and **46/46 perimeter pins contacting metal** (`0` top-level shorts).

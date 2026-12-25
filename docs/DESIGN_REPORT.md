@@ -19,11 +19,11 @@ The `1.8 V` digital core operates at `160 MHz` (`6.25 ns` period) with an active
 
 ### 2.2 Analog Macros (`ngspice/analog_blocks.spice`, `magic/`)
 Both analog macros use `g5v0d10v5` thick-oxide `3.3 V` devices, `cap_mim_m3_1` MiM capacitors, and `res_xhigh_po_0p69` high-sheet poly resistors:
-1. **`adc_dsm2_3v3` (`171.78 um x 95.44 um`)**:
+1. **`adc_dsm2_3v3` (`171.78 um x 97.94 um`)**:
    - Full 9-port (`vin`, `vcm`, `vrefp`, `vrefn`, `clk_1v8`, `adc_bs_1v8`, `vccd`, `vdda`, `vssa`) 2nd-order switched-capacitor modulator.
-   - Composed hierarchically of `2x ota_3v3` (2-stage Miller OTA, `65.70 dB` post-layout DC gain), `5x cap_mim_m3_1`, `tgate_3v3` switches, StrongARM `comp_3v3`, `nonov_clk_3v3` (`2x nand2_3v3`, `2x inv_3v3`), `ls_lv2hv_1v8_3v3`, `ls_hv2lv_3v3_1v8`, and a `nfet_g5v0d10v5` + `res_xhigh_po_0p69` bias generator.
+   - Composed hierarchically of `2x ota_3v3` (2-stage Miller OTA with `12x12 um` `C_c` + `1.5 um` nulling resistor `R_z`, `65.83 dB` gain, `316.2 MHz` UGBW, **`+57.4°` PM** at real on-chip bias `vbias = 1.046 V`), `5x cap_mim_m3_1`, `tgate_3v3` switches, StrongARM `comp_3v3`, `nonov_clk_3v3` (**`+536.3 / +535.8 ps`** non-overlapping dead-time at `160 MHz`), `ls_lv2hv_1v8_3v3`, `ls_hv2lv_3v3_1v8`, and a `nfet_g5v0d10v5` + `res_xhigh_po_0p69` (`l=10.0 um`) bias generator.
 2. **`dac_1b_3v3` (`92.70 um x 30.20 um`)**:
-   - `1.8 V -> 3.3 V` cross-coupled level shifter (`ls_lv2hv_1v8_3v3`), 2-stage non-inverting `3.3 V` CMOS driver, and on-chip 2nd-order `res_xhigh_po_0p69` + `cap_mim_m3_1` low-pass reconstruction filter (`55.8 pA` static current).
+   - `1.8 V -> 3.3 V` cross-coupled level shifter (`ls_lv2hv_1v8_3v3`), 2-stage non-inverting `3.3 V` CMOS driver, and on-chip 2nd-order `res_xhigh_po_0p69` + `cap_mim_m3_1` low-pass reconstruction filter (`54.2 pA` static current, `4.42 mVpp` steady-state ripple).
 
 ---
 
@@ -59,6 +59,6 @@ To prevent `160 MHz` digital switching transients from disturbing the `3.3 V` sw
 
 [`export_macro.py`](../macro/sky130_sd16_adcdac/scripts/export_macro.py) shifts the die to `(0.000, 0.000)`, extends all `46` external pins outside the guard rings (with 36 top digital I/O pins fanned out to a uniform `5.30 um` pitch across `x = 13.35..198.92 um`), and writes:
 - `gds/sky130_sd16_adcdac.gds`
-- `lef/sky130_sd16_adcdac.lef` (`CLASS BLOCK`, `SIZE 401.030 BY 161.240`)
+- `lef/sky130_sd16_adcdac.lef` (`CLASS BLOCK`, `SIZE 404.580 BY 163.740`)
 - `verilog/sky130_sd16_adcdac_stub.v` (`(* blackbox *)`)
-- `lib/sky130_sd16_adcdac.lib`
+- `lib/sky130_sd16_adcdac.lib` (`area : 66245.9`, `rst_n` `recovery_rising`/`removal_rising`)
