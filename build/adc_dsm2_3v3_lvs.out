@@ -41,11 +41,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nand2_3v3                       |Circuit 2: nand2_3v3                       
 -------------------------------------------|-------------------------------------------
-vdda                                       |vdda                                       
-y                                          |y                                          
-vssa                                       |vssa                                       
 b                                          |b                                          
 a                                          |a                                          
+y                                          |y                                          
+vssa                                       |vssa                                       
+vdda                                       |vdda                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nand2_3v3 and nand2_3v3 are equivalent.
@@ -113,9 +113,9 @@ Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3
 -------------------------------------------|-------------------------------------------
 in_1v8                                     |in_1v8                                     
 vssa                                       |vssa                                       
-vdda                                       |vdda                                       
 vccd                                       |vccd                                       
 out_3v3                                    |out_3v3                                    
+vdda                                       |vdda                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ls_lv2hv_1v8_3v3 and ls_lv2hv_1v8_3v3 are equivalent.
@@ -185,10 +185,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: ls_hv2lv_3v3_1v8                |Circuit 2: ls_hv2lv_3v3_1v8                
 -------------------------------------------|-------------------------------------------
-vccd                                       |vccd                                       
-vssa                                       |vssa                                       
 in_3v3                                     |in_3v3                                     
 out_1v8                                    |out_1v8                                    
+vccd                                       |vccd                                       
+vssa                                       |vssa                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ls_hv2lv_3v3_1v8 and ls_hv2lv_3v3_1v8 are equivalent.
@@ -250,8 +250,8 @@ vrefp                                      |vrefp
 clk_1v8                                    |clk_1v8                                    
 vin                                        |vin                                        
 adc_bs_1v8                                 |adc_bs_1v8                                 
-vssa                                       |vssa                                       
 vdda                                       |vdda                                       
+vssa                                       |vssa                                       
 vcm                                        |vcm                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

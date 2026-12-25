@@ -6,7 +6,7 @@ Self-contained hard macro IP package for integrating the 16-bit 160 MHz Sigma-De
 
 | File | Purpose |
 |---|---|
-| [`gds/sky130_sd16_adcdac.gds`](gds/sky130_sd16_adcdac.gds) | Full GDSII shifted to `(0, 0)` origin (`404.580 um x 163.740 um`) with 46 pin geometries & labels (`0` default DRC, `4,467` full `feol/beol/offgrid` items) |
+| [`gds/sky130_sd16_adcdac.gds`](gds/sky130_sd16_adcdac.gds) | Full GDSII shifted to `(0, 0)` origin (`404.580 um x 163.740 um`) with 46 pin geometries & labels (`0` default DRC, **`220`** full `feol/beol/offgrid` items — **`+0`** added by macro export) |
 | [`lef/sky130_sd16_adcdac.lef`](lef/sky130_sd16_adcdac.lef) | Abstract LEF (`CLASS BLOCK`, `SIZE 404.580 BY 163.740`, 46 `PIN`s, `OBS` on `li1..met5`) |
 | [`verilog/sky130_sd16_adcdac_stub.v`](verilog/sky130_sd16_adcdac_stub.v) | Synthesizable `(* blackbox *)` Verilog stub (`USE_POWER_PINS` supported) |
 | [`lib/sky130_sd16_adcdac.lib`](lib/sky130_sd16_adcdac.lib) | Liberty timing/power stub (`area : 66245.9`, `160 MHz` `clk`, `rst_n` `recovery_rising`/`removal_rising`, `pg_pin`s for `vccd`/`vssd`/`vdda`/`vssa`) |

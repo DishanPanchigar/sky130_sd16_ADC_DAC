@@ -12,30 +12,40 @@ cd /home/dishan0701/ADC_DAC/magic
 # Routing helpers (1 lambda = 10 nm in sky130A)
 # ---------------------------------------------------------------------------
 proc drop_viali {x y} {
-    box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+15}] [expr {int($y)+15}]
+    box [expr {int($x)-8}] [expr {int($y)-8}] [expr {int($x)+9}] [expr {int($y)+9}]
     paint mcon
+    box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+16}] [expr {int($y)+16}]
+    paint li1
+    paint met1
 }
 proc drop_via1 {x y} {
-    box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+15}] [expr {int($y)+15}]
+    box [expr {int($x)-7}] [expr {int($y)-7}] [expr {int($x)+8}] [expr {int($y)+8}]
     paint m2c
+    box [expr {int($x)-17}] [expr {int($y)-17}] [expr {int($x)+18}] [expr {int($y)+18}]
+    paint met1
+    paint met2
 }
 proc drop_via2 {x y} {
-    box [expr {int($x)-18}] [expr {int($y)-18}] [expr {int($x)+18}] [expr {int($y)+18}]
+    box [expr {int($x)-10}] [expr {int($y)-10}] [expr {int($x)+10}] [expr {int($y)+10}]
     paint via2
-    box [expr {int($x)-22}] [expr {int($y)-22}] [expr {int($x)+22}] [expr {int($y)+22}]
+    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
+    paint met2
     paint met3
 }
 proc drop_via3 {x y} {
     box [expr {int($x)-20}] [expr {int($x)+20}] ;# unused
 }
 proc drop_via3_xy {x y} {
-    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
+    box [expr {int($x)-10}] [expr {int($y)-10}] [expr {int($x)+10}] [expr {int($y)+10}]
     paint via3
+    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
+    paint met3
+    paint met4
 }
 proc drop_via3_m3 {x y} {
-    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
+    box [expr {int($x)-10}] [expr {int($y)-10}] [expr {int($x)+10}] [expr {int($y)+10}]
     paint via3
-    box [expr {int($x)-22}] [expr {int($y)-22}] [expr {int($x)+22}] [expr {int($y)+22}]
+    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
     paint met3
     paint met4
 }
@@ -103,6 +113,7 @@ proc make_port {name x y layer idx {sz 30}} {
 #    XM_p: W=3.0 L=0.5 nf=1, XM_n: W=1.5 L=0.5 nf=1
 # ============================================================================
 proc build_inv_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/inv_3v3.mag /home/dishan0701/ADC_DAC/magic/inv_3v3.ext
     catch {cellname delete inv_3v3 -force}
     load inv_3v3 -force
     box 0 0 0 0
@@ -120,14 +131,17 @@ proc build_inv_3v3 {} {
 
     # NFET: S=(nx+147, ny+96.5), D=(nx+68, ny+96.5), G=(nx+107.5, ny+199), B=(nx+107.5, ny)
     # PFET: S=(px+146, py+176), D=(px+67, py+176), G=(px+106.5, py+358), B=(px+106.5, py)
-    # Connect S_n & B_n to vssa (y=60)
-    drop_via1 [expr {$nx+147}] [expr {$ny+96}]
-    route_v_m2 [expr {$nx+147}] [expr {$ny+96}] 60
+    # Connect S_n to vssa (y=60); jog B_n down on li1 to y=125 (clears XM_n.D/S met1 & m1.1/m1.2!)
+    # Use ny+151 (exact vertical center of XM_n S/D met1, 735 nm clear of G straps!)
+    drop_via1 [expr {$nx+147}] [expr {$ny+151}]
+    route_v_m2 [expr {$nx+147}] [expr {$ny+151}] 60
     drop_via2 [expr {$nx+147}] 60
-    drop_viali [expr {$nx+107}] $ny
-    drop_via1 [expr {$nx+107}] $ny
-    route_v_m2 [expr {$nx+107}] $ny 60
-    drop_via2 [expr {$nx+107}] 60
+    box [expr {$nx+99}] 115 [expr {$nx+116}] $ny; paint li1
+    box [expr {$nx+25}] 115 [expr {$nx+116}] 132; paint li1
+    drop_viali [expr {$nx+33}] 123
+    drop_via1  [expr {$nx+33}] 123
+    route_v_m2 [expr {$nx+33}] 123 60
+    drop_via2  [expr {$nx+33}] 60
 
     # Connect S_p to vdda (y=1440), B_p left-jog to x=30 then up to vdda
     drop_via1 [expr {$px+146}] [expr {$py+176}]
@@ -139,22 +153,23 @@ proc build_inv_3v3 {} {
     route_v_m2 30 $py 1440
     drop_via2 30 1440
 
-    # Gate input 'a' -> connect G_n (nx+107, ny+274) & G_p (px+106, py+433) on met2, port at (40, 650) met3
-    drop_viali [expr {$nx+107}] [expr {$ny+274}]
+    # Gate input 'a' -> connect G_n & G_p via met3 at x=40 (avoids met2 passing between D_p & S_p!)
     drop_via1  [expr {$nx+107}] [expr {$ny+274}]
-    drop_viali [expr {$px+106}] [expr {$py+433}]
+    route_v_m2 [expr {$nx+107}] [expr {$ny+274}] 650
+    drop_via2  [expr {$nx+107}] 650
     drop_via1  [expr {$px+106}] [expr {$py+433}]
-    route_v_m2 [expr {$nx+107}] [expr {$ny+274}] [expr {$py+433}]
-    drop_via2 [expr {$nx+107}] 650
+    drop_via2  [expr {$px+106}] [expr {$py+433}]
+    route_h_m3 40 [expr {$px+106}] [expr {$py+433}]
+    route_v_m3 40 650 [expr {$py+433}]
     route_h_m3 40 [expr {$nx+107}] 650
     make_port a 40 650 met3 1 50
 
-    # Drain output 'y' -> connect D_n (148, 296) & D_p (147, 926) on met2 at x=75, port at (320, 650) met3
-    drop_via1 [expr {$nx+68}] [expr {$ny+96}]
-    route_h_m2 75 [expr {$nx+68}] [expr {$ny+96}]
-    drop_via1 [expr {$px+67}] [expr {$py+176}]
-    route_h_m2 75 [expr {$px+67}] [expr {$py+176}]
-    route_v_m2 75 [expr {$ny+96}] [expr {$py+176}]
+    # Drain output 'y' -> connect D_n (nx+68, ny+151) & D_p (px+67, py+231) on met2 at x=75, port at (320, 560) met3
+    drop_via1 [expr {$nx+68}] [expr {$ny+151}]
+    route_h_m2 75 [expr {$nx+68}] [expr {$ny+151}]
+    drop_via1 [expr {$px+67}] [expr {$py+231}]
+    route_h_m2 75 [expr {$px+67}] [expr {$py+231}]
+    route_v_m2 75 [expr {$ny+151}] [expr {$py+231}]
     drop_via2 75 560
     route_h_m3 75 320 560
     make_port y 320 560 met3 2 50
@@ -171,6 +186,7 @@ proc build_inv_3v3 {} {
 #    XM_p1, XM_p2: W=3.0 L=0.5 nf=1; XM_n1, XM_n2: W=2.5 L=0.5 nf=1
 # ============================================================================
 proc build_nand2_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/nand2_3v3.mag /home/dishan0701/ADC_DAC/magic/nand2_3v3.ext
     catch {cellname delete nand2_3v3 -force}
     load nand2_3v3 -force
     box 0 0 0 0
@@ -221,9 +237,7 @@ proc build_nand2_3v3 {} {
     }
 
     # Input 'a': XM_n1.G + XM_p1.G
-    drop_viali [expr {$n1x+107}] [expr {$ny+374}]
     drop_via1  [expr {$n1x+107}] [expr {$ny+374}]
-    drop_viali [expr {$p1x+106}] [expr {$py+433}]
     drop_via1  [expr {$p1x+106}] [expr {$py+433}]
     route_v_m2 [expr {$n1x+107}] [expr {$ny+374}] [expr {$py+433}]
     drop_via2 [expr {$n1x+107}] 650
@@ -231,9 +245,7 @@ proc build_nand2_3v3 {} {
     make_port a 40 650 met3 1 50
 
     # Input 'b': XM_n2.G + XM_p2.G
-    drop_viali [expr {$n2x+107}] [expr {$ny+374}]
     drop_via1  [expr {$n2x+107}] [expr {$ny+374}]
-    drop_viali [expr {$p2x+106}] [expr {$py+433}]
     drop_via1  [expr {$p2x+106}] [expr {$py+433}]
     route_v_m2 [expr {$n2x+107}] [expr {$ny+374}] [expr {$py+433}]
     drop_via2 [expr {$n2x+107}] 750
@@ -266,6 +278,7 @@ proc build_nand2_3v3 {} {
 #    XM_n: W=4.0 L=0.5 nf=1, XM_p: W=8.0 L=0.5 nf=1
 # ============================================================================
 proc build_tgate_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/tgate_3v3.mag /home/dishan0701/ADC_DAC/magic/tgate_3v3.ext
     catch {cellname delete tgate_3v3 -force}
     load tgate_3v3 -force
     box 0 0 0 0
@@ -311,14 +324,12 @@ proc build_tgate_3v3 {} {
     make_port b 320 800 met3 2 50
 
     # 'phi' -> G_n (nx+107, ny+524)
-    drop_viali [expr {$nx+107}] [expr {$ny+524}]
     drop_via1  [expr {$nx+107}] [expr {$ny+524}]
     drop_via2  [expr {$nx+107}] [expr {$ny+524}]
     route_h_m3 40 [expr {$nx+107}] [expr {$ny+524}]
     make_port phi 40 [expr {$ny+524}] met3 3 50
 
     # 'phib' -> G_p (px+106, py+933)
-    drop_viali [expr {$px+106}] [expr {$py+933}]
     drop_via1  [expr {$px+106}] [expr {$py+933}]
     drop_via2  [expr {$px+106}] [expr {$py+933}]
     route_h_m3 40 [expr {$px+106}] [expr {$py+933}]
@@ -336,6 +347,7 @@ proc build_tgate_3v3 {} {
 #    2 cascaded inverters on 1.8V vccd using 3.3V thick-oxide FETs
 # ============================================================================
 proc build_ls_hv2lv_3v3_1v8 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/ls_hv2lv_3v3_1v8.mag /home/dishan0701/ADC_DAC/magic/ls_hv2lv_3v3_1v8.ext
     catch {cellname delete ls_hv2lv_3v3_1v8 -force}
     load ls_hv2lv_3v3_1v8 -force
     box 0 0 0 0
@@ -355,11 +367,15 @@ proc build_ls_hv2lv_3v3_1v8 {} {
     route_h_m3 0 620 1440 80; label vccd FreeSans 0.2 0 0 0 c met3; port make 3
 
     foreach nx [list $n1x $n2x] {
-        drop_via1 [expr {$nx+147}] [expr {$ny+96}]
-        route_v_m2 [expr {$nx+147}] [expr {$ny+96}] 60
+        drop_via1 [expr {$nx+147}] [expr {$ny+151}]
+        route_v_m2 [expr {$nx+147}] [expr {$ny+151}] 60
         drop_via2 [expr {$nx+147}] 60
-        drop_viali [expr {$nx+107}] $ny; drop_via1 [expr {$nx+107}] $ny
-        route_v_m2 [expr {$nx+107}] $ny 60; drop_via2 [expr {$nx+107}] 60
+        box [expr {$nx+99}] 115 [expr {$nx+116}] $ny; paint li1
+        box [expr {$nx+25}] 115 [expr {$nx+116}] 132; paint li1
+        drop_viali [expr {$nx+33}] 123
+        drop_via1  [expr {$nx+33}] 123
+        route_v_m2 [expr {$nx+33}] 123 60
+        drop_via2  [expr {$nx+33}] 60
     }
     foreach {px bcol} [list $p1x 30 $p2x 310] {
         drop_via1 [expr {$px+146}] [expr {$py+176}]
@@ -370,29 +386,35 @@ proc build_ls_hv2lv_3v3_1v8 {} {
         drop_via1 $bcol $py; route_v_m2 $bcol $py 1440; drop_via2 $bcol 1440
     }
 
-    # in_3v3 -> stage 1 gates
-    drop_viali [expr {$n1x+107}] [expr {$ny+274}]; drop_via1 [expr {$n1x+107}] [expr {$ny+274}]
-    drop_viali [expr {$p1x+106}] [expr {$py+433}]; drop_via1 [expr {$p1x+106}] [expr {$py+433}]
-    route_v_m2 [expr {$n1x+107}] [expr {$ny+274}] [expr {$py+433}]
+    # in_3v3 -> stage 1 gates via met3 (clears D_p/S_p met2!)
+    drop_via1 [expr {$n1x+107}] [expr {$ny+274}]
+    route_v_m2 [expr {$n1x+107}] [expr {$ny+274}] 650
     drop_via2 [expr {$n1x+107}] 650
+    drop_via1 [expr {$p1x+106}] [expr {$py+433}]
+    drop_via2 [expr {$p1x+106}] [expr {$py+433}]
+    route_h_m3 40 [expr {$p1x+106}] [expr {$py+433}]
+    route_v_m3 40 650 [expr {$py+433}]
     route_h_m3 40 [expr {$n1x+107}] 650
     make_port in_3v3 40 650 met3 1 50
 
-    # n1: stage 1 drains -> stage 2 gates
-    drop_via1 [expr {$n1x+68}] [expr {$ny+96}]; route_h_m2 75 [expr {$n1x+68}] [expr {$ny+96}]
-    drop_via1 [expr {$p1x+67}] [expr {$py+176}]; route_h_m2 75 [expr {$p1x+67}] [expr {$py+176}]
-    route_v_m2 75 [expr {$ny+96}] [expr {$py+176}]
+    # n1: stage 1 drains -> stage 2 gates via met3 (clears D_p/S_p met2!)
+    drop_via1 [expr {$n1x+68}] [expr {$ny+151}]; route_h_m2 75 [expr {$n1x+68}] [expr {$ny+151}]
+    drop_via1 [expr {$p1x+67}] [expr {$py+231}]; route_h_m2 75 [expr {$p1x+67}] [expr {$py+231}]
+    route_v_m2 75 [expr {$ny+151}] [expr {$py+231}]
     drop_via2 75 560
-    drop_viali [expr {$n2x+107}] [expr {$ny+274}]; drop_via1 [expr {$n2x+107}] [expr {$ny+274}]
-    drop_viali [expr {$p2x+106}] [expr {$py+433}]; drop_via1 [expr {$p2x+106}] [expr {$py+433}]
-    route_v_m2 [expr {$n2x+107}] [expr {$ny+274}] [expr {$py+433}]
+    drop_via1 [expr {$n2x+107}] [expr {$ny+274}]
+    route_v_m2 [expr {$n2x+107}] [expr {$ny+274}] 560
     drop_via2 [expr {$n2x+107}] 560
+    drop_via1 [expr {$p2x+106}] [expr {$py+433}]
+    drop_via2 [expr {$p2x+106}] [expr {$py+433}]
+    route_h_m3 285 [expr {$p2x+106}] [expr {$py+433}]
+    route_v_m3 285 560 [expr {$py+433}]
     route_h_m3 75 [expr {$n2x+107}] 560
 
     # out_1v8: stage 2 drains
-    drop_via1 [expr {$n2x+68}] [expr {$ny+96}]; route_h_m2 355 [expr {$n2x+68}] [expr {$ny+96}]
-    drop_via1 [expr {$p2x+67}] [expr {$py+176}]; route_h_m2 355 [expr {$p2x+67}] [expr {$py+176}]
-    route_v_m2 355 [expr {$ny+96}] [expr {$py+176}]
+    drop_via1 [expr {$n2x+68}] [expr {$ny+151}]; route_h_m2 355 [expr {$n2x+68}] [expr {$ny+151}]
+    drop_via1 [expr {$p2x+67}] [expr {$py+231}]; route_h_m2 355 [expr {$p2x+67}] [expr {$py+231}]
+    route_v_m2 355 [expr {$ny+151}] [expr {$py+231}]
     drop_via2 355 650
     route_h_m3 355 580 650
     make_port out_1v8 580 650 met3 2 50
@@ -409,6 +431,7 @@ proc build_ls_hv2lv_3v3_1v8 {} {
 #    1.8V -> 3.3V cross-coupled level shifter (10 FETs)
 # ============================================================================
 proc build_ls_lv2hv_1v8_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/ls_lv2hv_1v8_3v3.mag /home/dishan0701/ADC_DAC/magic/ls_lv2hv_1v8_3v3.ext
     catch {cellname delete ls_lv2hv_1v8_3v3 -force}
     load ls_lv2hv_1v8_3v3 -force
     box 0 0 0 0
@@ -427,6 +450,8 @@ proc build_ls_lv2hv_1v8_3v3 {} {
     box $x_2   $py $x_2   $py; magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 XM_p2   w 1.5 l 0.50 nf 1 m 1 conn_gates 1 full_metal 1
     box $x_o1  $py $x_o1  $py; magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 XM_op   w 4.0 l 0.50 nf 1 m 1 conn_gates 1 full_metal 1
     box $x_o2  $py $x_o2  $py; magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 XM_op2  w 4.0 l 0.50 nf 1 m 1 conn_gates 1 full_metal 1
+    # Merge vdda PFET nwells (XM_p1..XM_op2); XM_invp remains isolated on 1.8V vccd
+    box 520 970 2120 1680; paint nwell
 
     # Power rails: vssa@y=60, vccd@y=1680 (left x=0..360), vdda@y=1680 (right x=480..2160)
     route_h_m3 0 2160 60 80;    label vssa FreeSans 0.2 0 0 0 c met3; port make 5
@@ -461,11 +486,11 @@ proc build_ls_lv2hv_1v8_3v3 {} {
     }
 
     # in_1v8 -> XM_invn.G, XM_invp.G, XM_n1.G (bus at y=960)
-    drop_viali [expr {$x_inv+107}] [expr {$ny+224}]; drop_via1 [expr {$x_inv+107}] [expr {$ny+224}]
-    drop_viali [expr {$x_inv+106}] [expr {$py+333}]; drop_via1 [expr {$x_inv+106}] [expr {$py+333}]
+    drop_via1 [expr {$x_inv+107}] [expr {$ny+224}]
+    drop_via1 [expr {$x_inv+106}] [expr {$py+333}]
     route_v_m2 [expr {$x_inv+107}] [expr {$ny+224}] [expr {$py+333}]
     drop_via2 [expr {$x_inv+107}] 960
-    drop_viali [expr {$x_1+107}] [expr {$ny+424}]; drop_via1 [expr {$x_1+107}] [expr {$ny+424}]
+    drop_via1 [expr {$x_1+107}] [expr {$ny+424}]
     route_v_m2 [expr {$x_1+107}] [expr {$ny+424}] 960
     drop_via2 [expr {$x_1+107}] 960
     route_h_m3 40 [expr {$x_1+107}] 960
@@ -476,7 +501,7 @@ proc build_ls_lv2hv_1v8_3v3 {} {
     drop_via1 [expr {$x_inv+67}] [expr {$py+201}]; route_h_m2 [expr {$x_inv+10}] [expr {$x_inv+67}] [expr {$py+201}]
     route_v_m2 [expr {$x_inv+10}] [expr {$ny+146}] [expr {$py+201}]
     drop_via2 [expr {$x_inv+10}] 860
-    drop_viali [expr {$x_2+107}] [expr {$ny+424}]; drop_via1 [expr {$x_2+107}] [expr {$ny+424}]
+    drop_via1 [expr {$x_2+107}] [expr {$ny+424}]
     route_v_m2 [expr {$x_2+107}] [expr {$ny+424}] 860
     drop_via2 [expr {$x_2+107}] 860
     route_h_m3 [expr {$x_inv+10}] [expr {$x_2+107}] 860
@@ -486,7 +511,7 @@ proc build_ls_lv2hv_1v8_3v3 {} {
     drop_via2 [expr {$x_1+10}] [expr {$ny+310}]; route_v_m3 [expr {$x_1+10}] [expr {$ny+310}] 740
     drop_via1 [expr {$x_1+67}] [expr {$py+176}]; route_h_m2 [expr {$x_1+10}] [expr {$x_1+67}] [expr {$py+176}]
     route_v_m2 [expr {$x_1+10}] [expr {$py+176}] 740; drop_via2 [expr {$x_1+10}] 740
-    drop_viali [expr {$x_2+106}] [expr {$py+283}]; drop_via1 [expr {$x_2+106}] [expr {$py+283}]; drop_via2 [expr {$x_2+106}] [expr {$py+283}]
+    drop_via1 [expr {$x_2+106}] [expr {$py+283}]; drop_via2 [expr {$x_2+106}] [expr {$py+283}]
     route_h_m3 [expr {$x_2+106}] [expr {$x_2+290}] [expr {$py+283}]
     drop_via2 [expr {$x_2+290}] [expr {$py+283}]; route_v_m2 [expr {$x_2+290}] [expr {$py+283}] 740
     drop_via2 [expr {$x_2+290}] 740
@@ -498,13 +523,13 @@ proc build_ls_lv2hv_1v8_3v3 {} {
     drop_via1 [expr {$x_2+67}] [expr {$py+176}]; route_h_m2 [expr {$x_2+10}] [expr {$x_2+67}] [expr {$py+176}]
     route_v_m2 [expr {$x_2+10}] [expr {$py+176}] 620; drop_via2 [expr {$x_2+10}] 620
     # p1.G
-    drop_viali [expr {$x_1+106}] [expr {$py+283}]; drop_via1 [expr {$x_1+106}] [expr {$py+283}]; drop_via2 [expr {$x_1+106}] [expr {$py+283}]
+    drop_via1 [expr {$x_1+106}] [expr {$py+283}]; drop_via2 [expr {$x_1+106}] [expr {$py+283}]
     route_h_m3 [expr {$x_1+106}] [expr {$x_1+290}] [expr {$py+283}]
     drop_via2 [expr {$x_1+290}] [expr {$py+283}]; route_v_m2 [expr {$x_1+290}] [expr {$py+283}] 620
     drop_via2 [expr {$x_1+290}] 620
     # op.G + on.G
-    drop_viali [expr {$x_o1+107}] [expr {$ny+324}]; drop_via1 [expr {$x_o1+107}] [expr {$ny+324}]
-    drop_viali [expr {$x_o1+106}] [expr {$py+533}]; drop_via1 [expr {$x_o1+106}] [expr {$py+533}]
+    drop_via1 [expr {$x_o1+107}] [expr {$ny+324}]
+    drop_via1 [expr {$x_o1+106}] [expr {$py+533}]
     route_v_m2 [expr {$x_o1+107}] [expr {$ny+324}] [expr {$py+533}]
     drop_via2 [expr {$x_o1+107}] 620
     route_h_m3 [expr {$x_1+290}] [expr {$x_o1+107}] 620
@@ -513,8 +538,8 @@ proc build_ls_lv2hv_1v8_3v3 {} {
     drop_via1 [expr {$x_o1+68}] [expr {$ny+196}]; route_h_m2 [expr {$x_o1+10}] [expr {$x_o1+68}] [expr {$ny+196}]
     drop_via1 [expr {$x_o1+67}] [expr {$py+301}]; route_h_m2 [expr {$x_o1+10}] [expr {$x_o1+67}] [expr {$py+301}]
     route_v_m2 [expr {$x_o1+10}] [expr {$ny+196}] [expr {$py+301}]; drop_via2 [expr {$x_o1+10}] 500
-    drop_viali [expr {$x_o2+107}] [expr {$ny+324}]; drop_via1 [expr {$x_o2+107}] [expr {$ny+324}]
-    drop_viali [expr {$x_o2+106}] [expr {$py+533}]; drop_via1 [expr {$x_o2+106}] [expr {$py+533}]
+    drop_via1 [expr {$x_o2+107}] [expr {$ny+324}]
+    drop_via1 [expr {$x_o2+106}] [expr {$py+533}]
     route_v_m2 [expr {$x_o2+107}] [expr {$ny+324}] [expr {$py+533}]
     drop_via2 [expr {$x_o2+107}] 500
     route_h_m3 [expr {$x_o1+10}] [expr {$x_o2+107}] 500
@@ -567,6 +592,7 @@ proc build_nonov_clk_3v3 {} {
 
     # Row 0 (y=0): inv_clk(0), nd1(400), d1a(1060), d1b(1460), o1(1860), o1b(2260)
     # Row 1 (y=1600): nd2(400), d2a(1060), d2b(1460), o2(1860), o2b(2260)
+    # Merge same-domain vdda nwells across StrongARM PMOS row (eliminates nwell.2a spacing)
     foreach {inst cell x y} {
         X_inv_clk inv_3v3   0    0
         X_nd1     nand2_3v3 400  0
@@ -585,6 +611,9 @@ proc build_nonov_clk_3v3 {} {
     }
 
     # Power rails: vssa (y=60, y=1660) on left (-120), vdda (y=1440, y=3040) on right (2820)
+    # Merge same-domain vdda nwells across both rows to eliminate nwell.2a spacing
+    box 0 650 2620 1350; paint nwell
+    box 400 2250 2620 2950; paint nwell
     route_h_m3 -120 2620 60 80;    route_h_m3 -120 2620 1660 80
     route_v_m3 -120 60 1660 60;    label vssa FreeSans 0.25 0 0 0 c met3; port make 6
     route_h_m3 60 2820 1440 80;    route_h_m3 60 2820 3040 80
@@ -653,9 +682,13 @@ build_nonov_clk_3v3; writeall force
 #    StrongARM dynamic comparator (11 FETs) + SR latch (2 nand2_3v3)
 # ============================================================================
 proc build_comp_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/comp_3v3.mag /home/dishan0701/ADC_DAC/magic/comp_3v3.ext
     catch {cellname delete comp_3v3 -force}
     load comp_3v3 -force
     box 0 0 0 0
+
+    # Merge same-domain vdda nwells across StrongARM PMOS row (eliminates nwell.2a spacing)
+    box 60 970 2280 1580; paint nwell
 
     set ny 200; set py 1020
     set x0 80; set x1 460; set x2 840; set x3 1220; set x4 1600; set x5 1980
@@ -703,24 +736,24 @@ proc build_comp_3v3 {} {
     }
 
     # clk -> XM_ct.G (x0+107, ny+524) & XM_pr1..4.G (py+333) on met3@y=1580 (below vdda@1840)
-    drop_viali [expr {$x0+107}] [expr {$ny+524}]; drop_via1 [expr {$x0+107}] [expr {$ny+524}]
+    drop_via1 [expr {$x0+107}] [expr {$ny+524}]
     route_v_m2 [expr {$x0+107}] [expr {$ny+524}] 1580; drop_via2 [expr {$x0+107}] 1580
     foreach px [list $x0 $x1 $x2 $x5] {
-        drop_viali [expr {$px+106}] [expr {$py+333}]; drop_via1 [expr {$px+106}] [expr {$py+333}]
+        drop_via1 [expr {$px+106}] [expr {$py+333}]
         route_v_m2 [expr {$px+106}] [expr {$py+333}] 1580; drop_via2 [expr {$px+106}] 1580
     }
     route_h_m3 0 [expr {$x5+106}] 1580
     make_port clk 0 1580 met3 3 50
 
     # inp -> XM_ip.G (x1+107, ny+524) via met2@x1+230 & met3@y=1660
-    drop_viali [expr {$x1+107}] [expr {$ny+524}]; drop_via1 [expr {$x1+107}] [expr {$ny+524}]
+    drop_via1 [expr {$x1+107}] [expr {$ny+524}]
     route_h_m2 [expr {$x1+107}] [expr {$x1+230}] [expr {$ny+524}]
     route_v_m2 [expr {$x1+230}] [expr {$ny+524}] 1660; drop_via2 [expr {$x1+230}] 1660
     route_h_m3 0 [expr {$x1+230}] 1660
     make_port inp 0 1660 met3 1 50
 
     # inn -> XM_in.G (x2+107, ny+524) via met2@x2+230 & met3@y=1740
-    drop_viali [expr {$x2+107}] [expr {$ny+524}]; drop_via1 [expr {$x2+107}] [expr {$ny+524}]
+    drop_via1 [expr {$x2+107}] [expr {$ny+524}]
     route_h_m2 [expr {$x2+107}] [expr {$x2+230}] [expr {$ny+524}]
     route_v_m2 [expr {$x2+230}] [expr {$ny+524}] 1740; drop_via2 [expr {$x2+230}] 1740
     route_h_m3 0 [expr {$x2+230}] 1740
@@ -754,8 +787,8 @@ proc build_comp_3v3 {} {
     drop_via1 [expr {$x2+67}] [expr {$py+201}]; route_h_m2 [expr {$x2+10}] [expr {$x2+67}] [expr {$py+201}]
     route_v_m2 [expr {$x2+10}] 1000 [expr {$py+201}]; drop_via2 [expr {$x2+10}] 1000
 
-    drop_viali [expr {$x4+107}] [expr {$ny+324}]; drop_via1 [expr {$x4+107}] [expr {$ny+324}]
-    drop_viali [expr {$x4+106}] [expr {$py+433}]; drop_via1 [expr {$x4+106}] [expr {$py+433}]
+    drop_via1 [expr {$x4+107}] [expr {$ny+324}]
+    drop_via1 [expr {$x4+106}] [expr {$py+433}]
     route_v_m2 [expr {$x4+107}] [expr {$ny+324}] [expr {$py+433}]; drop_via2 [expr {$x4+107}] 1000
 
     route_h_m3 240 [expr {$x4+107}] 1000
@@ -770,8 +803,8 @@ proc build_comp_3v3 {} {
     drop_via1 [expr {$x5+67}] [expr {$py+201}]; route_h_m2 [expr {$x5+10}] [expr {$x5+67}] [expr {$py+201}]
     route_v_m2 [expr {$x5+10}] 1070 [expr {$py+201}]; drop_via2 [expr {$x5+10}] 1070
 
-    drop_viali [expr {$x3+107}] [expr {$ny+324}]; drop_via1 [expr {$x3+107}] [expr {$ny+324}]
-    drop_viali [expr {$x3+106}] [expr {$py+433}]; drop_via1 [expr {$x3+106}] [expr {$py+433}]
+    drop_via1 [expr {$x3+107}] [expr {$ny+324}]
+    drop_via1 [expr {$x3+106}] [expr {$py+433}]
     route_v_m2 [expr {$x3+107}] [expr {$ny+324}] [expr {$py+433}]; drop_via2 [expr {$x3+107}] 1070
 
     route_h_m3 [expr {$x3+107}] [expr {$x5+10}] 1070
@@ -837,6 +870,10 @@ proc build_adc_dsm2_3v3 {} {
     }
 
     # --- 4. Place Clock Gen, Comparator (x=7150), Level Shifters, Gating (x=10350), Bias (x=12700) ---
+    # Merge same-domain vdda nwells across tgate rows and gating row (eliminates nwell.2a spacing)
+    box 3950 900  6750 2050; paint nwell
+    box 3950 3300 6750 4450; paint nwell
+    box 10350 4400 12560 5100; paint nwell
     box 7150 0    7150 0;    getcell nonov_clk_3v3 child 0 0
     box 7150 3300 7150 3300; getcell comp_3v3 child 0 0
 
@@ -864,7 +901,8 @@ proc build_adc_dsm2_3v3 {} {
     foreach vx {7030 10240 12630} {
         drop_via3_m3 $vx 60; route_v_m4 $vx 60 3760
     }
-    drop_via3_m3 7030 2460; drop_via3_m3 10240 2060; drop_via3_m3 10240 3760; drop_via3_m3 12630 3760
+    drop_via3_m3 7030 2460; box 7005 2435 7055 2485; paint met3
+    drop_via3_m3 10240 2060; drop_via3_m3 10240 3760; drop_via3_m3 12630 3760
     route_h_m3 10240 10350 2060 80; route_h_m3 10240 10350 3760 80
     route_h_m3 12560 12630 3760 80
     # Connect XM_bias S1 & S3 strapped -> vssa, B -> vssa, XR_bias.B -> vssa
@@ -875,6 +913,7 @@ proc build_adc_dsm2_3v3 {} {
     route_v_m2 $bs1x $bsy_s 60; drop_via2 $bs1x 60
     drop_viali $bbx $bby; drop_via1 $bbx $bby; route_v_m2 $bbx $bby 60; drop_via2 $bbx 60
     drop_viali $rrbx $rrby; drop_via1 $rrbx $rrby; route_h_m2 12630 $rrbx $rrby; drop_via2 12630 $rrby; drop_via3_m3 12630 $rrby
+    box 12605 [expr {$rrby-25}] 12655 [expr {$rrby+25}]; paint met3
 
     # vdda: OTA1/2 top rail (y=6850, 0..3760) -> met4 at x=3850 down to y=2140 & y=6740 (X_comp.vdda top!) -> right to x=10170 -> down to y=5140 (gating) & x=12560 (ls_lv2hv)
     route_h_m3 0 3760 6850 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 8
@@ -938,9 +977,10 @@ proc build_adc_dsm2_3v3 {} {
     drop_via1 $bd2x $bd2y; route_v_m2 $bd2x $bd2y $bdy_s
     drop_via1 [expr {$bd2x + 218}] $bd2y; route_v_m2 [expr {$bd2x + 218}] $bd2y $bdy_s
     route_h_m2 [expr {$bd2x - 218}] [expr {$bd2x + 218}] $bdy_s
-    drop_viali $bgx $bgy; drop_via1 $bgx $bgy; route_h_m2 $bgx $bd2x $bgy ;# XM_bias.G
+    drop_via1 $bgx $bgy; route_h_m2 $bgx $bd2x $bgy ;# XM_bias.G
     route_v_m2 $bd2x $bdy_s $rr2y; route_h_m2 $rr2x $bd2x $rr2y; drop_via1 $rr2x $rr2y
     drop_via2 $bd2x $rr2y
+    box [expr {$bd2x-25}] [expr {$rr2y-25}] [expr {$bd2x+25}] [expr {$rr2y+25}]; paint met3
     # vbias: OTA1.vbias(60,1900 -> jog left to -440 to clear OTA1.vdda met4@60 & vrefp@-200), OTA2.vbias(2020,1900 -> jog right to 2100)
     route_h_m3 -440 60 1900
     route_h_m3 2020 2100 1900

@@ -162,20 +162,25 @@ def main():
         placed.append((item, x_dst, snap5(y_right_base + (n_right - 1 - idx_r) * track_pitch_y)))
 
     for (cx, cy, name, direction, use), x_dst, y_trk in placed:
-        top.shapes(met2).insert(pya.Box(cx - 200, cy - 200, cx + 200, cy + 200))
-        top.shapes(via2).insert(pya.Box(cx - 100, cy - 100, cx + 100, cy + 100))
-        top.shapes(met3).insert(pya.Box(cx - 250, cy - 250, cx + 250, cy + 250))
+        # Step straight UP on 140 nm met2 (matching dig_core pin width) to y=dig_top_y+800 before dropping via2->met3
+        via_y = snap5(dig_top_y + 800)
+        top.shapes(met2).insert(pya.Box(cx - 70, cy - 100, cx + 70, via_y + 185))
+        top.shapes(met2).insert(pya.Box(cx - 185, via_y - 185, cx + 185, via_y + 185))
+        top.shapes(via2).insert(pya.Box(cx - 100, via_y - 100, cx + 100, via_y + 100))
+        top.shapes(met3).insert(pya.Box(cx - 185, via_y - 185, cx + 185, via_y + 185))
 
-        top.shapes(met3).insert(pya.Box(cx - 150, cy - 150, cx + 150, y_trk + 150))
+        top.shapes(met3).insert(pya.Box(cx - 150, via_y - 150, cx + 150, y_trk + 150))
         top.shapes(met3).insert(pya.Box(min(cx, x_dst) - 150, y_trk - 150, max(cx, x_dst) + 150, y_trk + 150))
         top.shapes(met3).insert(pya.Box(x_dst - 150, y_trk - 150, x_dst + 150, h_nm))
         add_pin(name, direction, use, [("met3", x_dst - 150, h_nm - 1500, x_dst + 150, h_nm)])
 
     for cx, cy, name, direction, use in bot_dig_pins:
-        top.shapes(met2).insert(pya.Box(cx - 200, cy - 200, cx + 200, cy + 200))
-        top.shapes(via2).insert(pya.Box(cx - 100, cy - 100, cx + 100, cy + 100))
-        top.shapes(met3).insert(pya.Box(cx - 250, cy - 250, cx + 250, cy + 250))
-        top.shapes(met3).insert(pya.Box(cx - 150, 0, cx + 150, cy + 150))
+        via_y = snap5(dig_y - 800)
+        top.shapes(met2).insert(pya.Box(cx - 70, via_y - 185, cx + 70, cy + 100))
+        top.shapes(met2).insert(pya.Box(cx - 185, via_y - 185, cx + 185, via_y + 185))
+        top.shapes(via2).insert(pya.Box(cx - 100, via_y - 100, cx + 100, via_y + 100))
+        top.shapes(met3).insert(pya.Box(cx - 185, via_y - 185, cx + 185, via_y + 185))
+        top.shapes(met3).insert(pya.Box(cx - 150, 0, cx + 150, via_y + 150))
         add_pin(name, direction, use, [("met3", cx - 150, 0, cx + 150, 1500)])
 
     # 2. External 3.3V analog pins: exit on analog side (outside guard rings) without crossing digital

@@ -26,7 +26,7 @@ The macro integrates a 2nd-order `3.3 V` switched-capacitor $\Delta\Sigma$ ADC m
 - **SoC-Ready Hard Macro (`macro/sky130_sd16_adcdac/`)**:
   - `46` perimeter-exposed pins outside guard rings (`5.30 um` top digital I/O pitch, all `9` `VPWR` + `10` `VGND` stripes).
   - Provided with GDSII, abstract LEF (`CLASS BLOCK`), Liberty (`.lib`), and Verilog `(* blackbox *)` stub.
-  - `6` distinct non-overlapping `met5` inter-block nets, `46/46` perimeter pins contacting metal (`0` shorts), `0` default KLayout DRC (`4,467` full `feol/beol/offgrid` items — see [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md)).
+  - `6` distinct non-overlapping `met5` inter-block nets, `46` unique pins (`63/63` pin shapes contacting metal, `0` shorts), `0` default KLayout DRC, **`220`** full `feol/beol/offgrid` items (`+0` added by macro export; down `95.1%` from `4,467` — see [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md)).
 
 ---
 
@@ -82,7 +82,7 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | **OTA Post-Layout DC Gain / UGBW / PM** | `ota_3v3_mag.spice`, real bias `1.046 V`, `200 fF` | `65.83 dB` / `316.2 MHz` / **`+57.4°`** (`229.3 uA`) | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
 | **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty (`800..1000 ns`) | `vout_avg = 1.729 V`, `vout_pp = 4.42 mV` (`54.2 pA` static) | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
 | **ADC Post-Layout DC Sweep** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..400 ns`) | `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
-| **Full-Chain Mixed-Signal Co-Sim** | P&R `dac_dsm2` -> `dac_1b_3v3` -> `adc_dsm2_3v3` -> P&R `Sinc3` | 5-pt sweep `R² = 0.9959`, slope `0.6839` (ideal `0.7500`), max fit err `1.80% FS` | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **Full-Chain Mixed-Signal Co-Sim (PWL)** | P&R `dac_dsm2` -> `dac_1b_3v3(t)` -> `adc_dsm2_3v3` -> P&R `Sinc3` | 5-pt sweep `R² = 0.9952`, slope `0.6923` (ideal `0.7500`), max fit err `2.34% FS` | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
 
 ---
 
@@ -97,4 +97,4 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | **ADC Analog Macro Footprint** | `171.78 um x 97.94 um` |
 | **DAC Analog Macro Footprint** | `92.70 um x 30.20 um` |
 | **Obstructions (`OBS`)** | `li1`, `met1`, `met2`, `met5` full macro; `met3`, `met4` inset `1.600 um` from perimeter |
-| **Signoff DRC** | `0` default `sky130A_mr.drc` (`4,467` full `feol/beol/offgrid` items on macro) |
+| **Signoff DRC** | `0` default `sky130A_mr.drc`, `220` full `feol/beol/offgrid` items on both die & macro |

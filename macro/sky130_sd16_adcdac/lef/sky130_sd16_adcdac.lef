@@ -6,14 +6,14 @@ MACRO sky130_sd16_adcdac
   CLASS BLOCK ;
   FOREIGN sky130_sd16_adcdac 0.000 0.000 ;
   ORIGIN 0.000 0.000 ;
-  SIZE 404.580 BY 163.740 ;
+  SIZE 404.560 BY 163.700 ;
   SYMMETRY X Y R90 ;
   PIN dac_data[5]
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 13.350 162.240 13.650 163.740 ;
+        RECT 13.350 162.200 13.650 163.700 ;
     END
   END dac_data[5]
   PIN dac_en
@@ -21,7 +21,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 18.735 162.240 19.035 163.740 ;
+        RECT 18.735 162.200 19.035 163.700 ;
     END
   END dac_en
   PIN adc_data[8]
@@ -29,7 +29,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 24.120 162.240 24.420 163.740 ;
+        RECT 24.120 162.200 24.420 163.700 ;
     END
   END adc_data[8]
   PIN adc_data[11]
@@ -37,7 +37,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 29.505 162.240 29.805 163.740 ;
+        RECT 29.505 162.200 29.805 163.700 ;
     END
   END adc_data[11]
   PIN dac_data[3]
@@ -45,7 +45,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 34.895 162.240 35.195 163.740 ;
+        RECT 34.895 162.200 35.195 163.700 ;
     END
   END dac_data[3]
   PIN clk
@@ -53,7 +53,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 40.280 162.240 40.580 163.740 ;
+        RECT 40.280 162.200 40.580 163.700 ;
     END
   END clk
   PIN adc_data[5]
@@ -61,7 +61,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 45.665 162.240 45.965 163.740 ;
+        RECT 45.665 162.200 45.965 163.700 ;
     END
   END adc_data[5]
   PIN adc_data[15]
@@ -69,7 +69,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 51.050 162.240 51.350 163.740 ;
+        RECT 51.050 162.200 51.350 163.700 ;
     END
   END adc_data[15]
   PIN adc_data[10]
@@ -77,7 +77,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 56.435 162.240 56.735 163.740 ;
+        RECT 56.435 162.200 56.735 163.700 ;
     END
   END adc_data[10]
   PIN dac_data[9]
@@ -85,7 +85,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 61.820 162.240 62.120 163.740 ;
+        RECT 61.820 162.200 62.120 163.700 ;
     END
   END dac_data[9]
   PIN dac_data[10]
@@ -93,7 +93,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 67.205 162.240 67.505 163.740 ;
+        RECT 67.205 162.200 67.505 163.700 ;
     END
   END dac_data[10]
   PIN dac_data[1]
@@ -101,7 +101,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 72.595 162.240 72.895 163.740 ;
+        RECT 72.595 162.200 72.895 163.700 ;
     END
   END dac_data[1]
   PIN dac_data[12]
@@ -109,7 +109,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 77.980 162.240 78.280 163.740 ;
+        RECT 77.980 162.200 78.280 163.700 ;
     END
   END dac_data[12]
   PIN adc_data[3]
@@ -117,7 +117,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 83.365 162.240 83.665 163.740 ;
+        RECT 83.365 162.200 83.665 163.700 ;
     END
   END adc_data[3]
   PIN rst_n
@@ -125,7 +125,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 88.750 162.240 89.050 163.740 ;
+        RECT 88.750 162.200 89.050 163.700 ;
     END
   END rst_n
   PIN adc_data[4]
@@ -133,7 +133,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 94.135 162.240 94.435 163.740 ;
+        RECT 94.135 162.200 94.435 163.700 ;
     END
   END adc_data[4]
   PIN dac_data[7]
@@ -141,7 +141,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 99.520 162.240 99.820 163.740 ;
+        RECT 99.520 162.200 99.820 163.700 ;
     END
   END dac_data[7]
   PIN dac_data[11]
@@ -149,7 +149,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 104.905 162.240 105.205 163.740 ;
+        RECT 104.905 162.200 105.205 163.700 ;
     END
   END dac_data[11]
   PIN adc_data[0]
@@ -157,7 +157,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 110.295 162.240 110.595 163.740 ;
+        RECT 110.295 162.200 110.595 163.700 ;
     END
   END adc_data[0]
   PIN dac_data[14]
@@ -165,7 +165,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 115.680 162.240 115.980 163.740 ;
+        RECT 115.680 162.200 115.980 163.700 ;
     END
   END dac_data[14]
   PIN adc_data[12]
@@ -173,7 +173,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 121.065 162.240 121.365 163.740 ;
+        RECT 121.065 162.200 121.365 163.700 ;
     END
   END adc_data[12]
   PIN adc_data[13]
@@ -181,7 +181,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 126.450 162.240 126.750 163.740 ;
+        RECT 126.450 162.200 126.750 163.700 ;
     END
   END adc_data[13]
   PIN adc_data[14]
@@ -189,7 +189,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 131.835 162.240 132.135 163.740 ;
+        RECT 131.835 162.200 132.135 163.700 ;
     END
   END adc_data[14]
   PIN adc_data[1]
@@ -197,7 +197,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 137.220 162.240 137.520 163.740 ;
+        RECT 137.220 162.200 137.520 163.700 ;
     END
   END adc_data[1]
   PIN adc_data[2]
@@ -205,7 +205,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 142.605 162.240 142.905 163.740 ;
+        RECT 142.605 162.200 142.905 163.700 ;
     END
   END adc_data[2]
   PIN dac_data[2]
@@ -213,7 +213,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 147.995 162.240 148.295 163.740 ;
+        RECT 147.995 162.200 148.295 163.700 ;
     END
   END dac_data[2]
   PIN dac_data[13]
@@ -221,7 +221,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 153.380 162.240 153.680 163.740 ;
+        RECT 153.380 162.200 153.680 163.700 ;
     END
   END dac_data[13]
   PIN adc_data[6]
@@ -229,7 +229,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 158.765 162.240 159.065 163.740 ;
+        RECT 158.765 162.200 159.065 163.700 ;
     END
   END adc_data[6]
   PIN adc_data[7]
@@ -237,7 +237,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 164.150 162.240 164.450 163.740 ;
+        RECT 164.150 162.200 164.450 163.700 ;
     END
   END adc_data[7]
   PIN adc_data[9]
@@ -245,7 +245,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 169.535 162.240 169.835 163.740 ;
+        RECT 169.535 162.200 169.835 163.700 ;
     END
   END adc_data[9]
   PIN adc_en
@@ -253,7 +253,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 174.920 162.240 175.220 163.740 ;
+        RECT 174.920 162.200 175.220 163.700 ;
     END
   END adc_en
   PIN adc_valid
@@ -261,7 +261,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 180.305 162.240 180.605 163.740 ;
+        RECT 180.305 162.200 180.605 163.700 ;
     END
   END adc_valid
   PIN dac_data[15]
@@ -269,7 +269,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 185.695 162.240 185.995 163.740 ;
+        RECT 185.695 162.200 185.995 163.700 ;
     END
   END dac_data[15]
   PIN dac_data[8]
@@ -277,7 +277,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 191.080 162.240 191.380 163.740 ;
+        RECT 191.080 162.200 191.380 163.700 ;
     END
   END dac_data[8]
   PIN dac_data[4]
@@ -285,7 +285,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 196.465 162.240 196.765 163.740 ;
+        RECT 196.465 162.200 196.765 163.700 ;
     END
   END dac_data[4]
   PIN dac_data[6]
@@ -293,7 +293,7 @@ MACRO sky130_sd16_adcdac
     USE SIGNAL ;
     PORT
       LAYER met3 ;
-        RECT 201.850 162.240 202.150 163.740 ;
+        RECT 201.850 162.200 202.150 163.700 ;
     END
   END dac_data[6]
   PIN dac_data[0]
@@ -309,7 +309,7 @@ MACRO sky130_sd16_adcdac
     USE ANALOG ;
     PORT
       LAYER met4 ;
-        RECT 219.920 0.000 220.320 1.500 ;
+        RECT 219.900 0.000 220.300 1.500 ;
     END
   END vin
   PIN vcm
@@ -317,7 +317,7 @@ MACRO sky130_sd16_adcdac
     USE ANALOG ;
     PORT
       LAYER met4 ;
-        RECT 220.920 0.000 221.320 1.500 ;
+        RECT 220.900 0.000 221.300 1.500 ;
     END
   END vcm
   PIN vrefp
@@ -325,7 +325,7 @@ MACRO sky130_sd16_adcdac
     USE ANALOG ;
     PORT
       LAYER met4 ;
-        RECT 221.920 0.000 222.320 1.500 ;
+        RECT 221.900 0.000 222.300 1.500 ;
     END
   END vrefp
   PIN vrefn
@@ -333,7 +333,7 @@ MACRO sky130_sd16_adcdac
     USE ANALOG ;
     PORT
       LAYER met4 ;
-        RECT 222.920 0.000 223.320 1.500 ;
+        RECT 222.900 0.000 223.300 1.500 ;
     END
   END vrefn
   PIN dac_vout_3v3
@@ -341,7 +341,7 @@ MACRO sky130_sd16_adcdac
     USE ANALOG ;
     PORT
       LAYER met3 ;
-        RECT 403.080 150.640 404.580 151.240 ;
+        RECT 403.060 150.600 404.560 151.200 ;
     END
   END dac_vout_3v3
   PIN vccd
@@ -350,23 +350,23 @@ MACRO sky130_sd16_adcdac
     SHAPE ABUTMENT ;
     PORT
       LAYER met4 ;
-        RECT 26.500 162.240 27.700 163.740 ;
+        RECT 26.500 162.200 27.700 163.700 ;
       LAYER met4 ;
-        RECT 46.500 162.240 47.700 163.740 ;
+        RECT 46.500 162.200 47.700 163.700 ;
       LAYER met4 ;
-        RECT 66.500 162.240 67.700 163.740 ;
+        RECT 66.500 162.200 67.700 163.700 ;
       LAYER met4 ;
-        RECT 86.500 162.240 87.700 163.740 ;
+        RECT 86.500 162.200 87.700 163.700 ;
       LAYER met4 ;
-        RECT 106.500 162.240 107.700 163.740 ;
+        RECT 106.500 162.200 107.700 163.700 ;
       LAYER met4 ;
-        RECT 126.500 162.240 127.700 163.740 ;
+        RECT 126.500 162.200 127.700 163.700 ;
       LAYER met4 ;
-        RECT 146.500 162.240 147.700 163.740 ;
+        RECT 146.500 162.200 147.700 163.700 ;
       LAYER met4 ;
-        RECT 166.500 162.240 167.700 163.740 ;
+        RECT 166.500 162.200 167.700 163.700 ;
       LAYER met4 ;
-        RECT 186.500 162.240 187.700 163.740 ;
+        RECT 186.500 162.200 187.700 163.700 ;
     END
   END vccd
   PIN vssd
@@ -402,7 +402,7 @@ MACRO sky130_sd16_adcdac
     SHAPE ABUTMENT ;
     PORT
       LAYER met4 ;
-        RECT 213.700 162.240 214.300 163.740 ;
+        RECT 213.700 162.200 214.300 163.700 ;
     END
   END vdda
   PIN vssa
@@ -416,17 +416,17 @@ MACRO sky130_sd16_adcdac
   END vssa
   OBS
     LAYER li1 ;
-      RECT 0.000 0.000 404.580 163.740 ;
+      RECT 0.000 0.000 404.560 163.700 ;
     LAYER met1 ;
-      RECT 0.000 0.000 404.580 163.740 ;
+      RECT 0.000 0.000 404.560 163.700 ;
     LAYER met2 ;
-      RECT 0.000 0.000 404.580 163.740 ;
+      RECT 0.000 0.000 404.560 163.700 ;
     LAYER met5 ;
-      RECT 0.000 0.000 404.580 163.740 ;
+      RECT 0.000 0.000 404.560 163.700 ;
     LAYER met3 ;
-      RECT 1.600 1.600 402.980 162.140 ;
+      RECT 1.600 1.600 402.960 162.100 ;
     LAYER met4 ;
-      RECT 1.600 1.600 402.980 162.140 ;
+      RECT 1.600 1.600 402.960 162.100 ;
   END
 END sky130_sd16_adcdac
 

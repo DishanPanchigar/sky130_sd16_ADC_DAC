@@ -20,7 +20,7 @@ pnr: synth
 	openroad -exit openroad/pnr.tcl
 
 def2gds:
-	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/def2gds.tcl
+	klayout -b -r klayout/def2gds.py
 
 analog-layout:
 	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/build_analog_macros.tcl

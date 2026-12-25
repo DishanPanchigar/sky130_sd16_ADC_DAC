@@ -32,10 +32,10 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 | **DAC Post-Layout (`ngspice`, settled)** | `vout_avg = 1.729 V`, **`vout_pp = 4.42 mV`** (`800..1000 ns`); DC `0->0.000 V`, `1.8->3.300 V` (`54.2 pA` static) | [`ngspice/tb_dac_postlayout.spice`](ngspice/tb_dac_postlayout.spice) |
 | **Comparator Post-Layout (`ngspice`)** | `inp=2.0 V > 1.65 V -> q=3.300 V`, `inp=1.3 V < 1.65 V -> q=0.000 V` | [`magic/build_adc_dsm2.tcl`](magic/build_adc_dsm2.tcl) |
 | **ADC Post-Layout (`ngspice`, `160 MHz`)** | DC sweep: `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
-| **Full-Chain Mixed-Signal Co-Sim** | P&R `dac_dsm2 -> dac_1b_3v3 -> adc_dsm2_3v3 ->` P&R `Sinc3`: `R² = 0.9959`, slope `0.6839` (ideal `0.7500`), max fit err `1.80% FS` | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **Full-Chain Mixed-Signal Co-Sim (PWL)** | P&R `dac_dsm2 -> dac_1b_3v3(t) -> adc_dsm2_3v3 ->` P&R `Sinc3`: `R² = 0.9952`, slope `0.6923` (ideal `0.7500`), max fit err `2.34% FS` | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
 | **Analog LVS (`Netgen`)** | **10 / 10** cells match uniquely (`0` property errors) | [`build/adc_dsm2_3v3_lvs.out`](build/adc_dsm2_3v3_lvs.out) |
-| **Top-Level Die & KLayout DRC** | `404.58 um x 163.74 um` (`0.06625 mm²`), **6 distinct `met5` nets** (`0` shorts), `0` default DRC (`4,431` full `feol/beol/offgrid` — see report) | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
-| **Hard Macro & BEOL Check** | `46 / 46` perimeter pins (`5.30 um` top pitch, all `9` `VPWR` + `10` `VGND` stripes, `dac_vout_3v3` aligned), **0** shorts, `0` default DRC | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
+| **Top-Level Die & KLayout DRC** | `404.58 um x 163.74 um` (`0.06625 mm²`), **6 distinct `met5` nets** (`0` shorts), `0` default DRC, **`220`** full `feol/beol/offgrid` (down **`95.0%`** from `4,431`; dig core `3,686 -> 1`, `ota_3v3` `5 -> 1`) | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
+| **Hard Macro & BEOL Check** | `46` unique pins (`63/63` pin shapes contacting metal, `+0` DRC delta vs die -> **`220`** full DRC), **0** shorts, `0` default DRC | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
 
 ---
 
