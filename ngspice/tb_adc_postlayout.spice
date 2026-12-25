@@ -1,5 +1,6 @@
-* Post-layout ngspice transient testbench for Magic-extracted adc_dsm2_3v3_mag.spice
+* Post-layout ngspice DC-sweep transient testbench for Magic-extracted adc_dsm2_3v3_mag.spice
 .lib /home/PDKs/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.option scale=1e-6
 .include /home/dishan0701/ADC_DAC/build/adc_dsm2_3v3_mag.spice
 
 Vvssa vssa 0 0
@@ -9,16 +10,22 @@ Vvcm  vcm  0 1.65
 Vvrefp vrefp 0 3.3
 Vvrefn vrefn 0 0
 Vclk clk_1v8 0 PULSE(0 1.8 0 0.2n 0.2n 2.925n 6.25n)
-Vvin vin 0 DC 1.65 SIN(1.65 0.5 500k)
+Vvin vin 0 DC 1.65
 Cload adc_bs_1v8 0 20f
 
 Xadc vin vcm vrefp vrefn clk_1v8 adc_bs_1v8 vccd vdda vssa adc_dsm2_3v3
 
 .control
-  tran 0.2n 500n
-  meas tran bs_min min v(adc_bs_1v8) from=50n to=500n
-  meas tran bs_max max v(adc_bs_1v8) from=50n to=500n
-  meas tran bs_avg avg v(adc_bs_1v8) from=50n to=500n
-  print bs_min bs_max bs_avg
+  foreach vin_val 0.825 1.65 2.475
+    alter Vvin dc = $vin_val
+    tran 0.2n 400n
+    meas tran bs_min min v(adc_bs_1v8) from=50n to=400n
+    meas tran bs_max max v(adc_bs_1v8) from=50n to=400n
+    meas tran bs_avg avg v(adc_bs_1v8) from=50n to=400n
+    let duty = bs_avg / 1.8
+    echo "VIN=$vin_val"
+    print bs_min bs_max bs_avg duty
+  end
+  quit
 .endc
 .end

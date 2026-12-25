@@ -5,6 +5,8 @@
 
 drc on
 drc euclidean on
+addpath /home/dishan0701/ADC_DAC/magic
+cd /home/dishan0701/ADC_DAC/magic
 
 # ---------------------------------------------------------------------------
 # Routing helpers (1 lambda = 10 nm in sky130A)
@@ -745,11 +747,11 @@ proc build_comp_3v3 {} {
     drop_viali [expr {$x4+106}] [expr {$py+433}]; drop_via1 [expr {$x4+106}] [expr {$py+433}]
     route_v_m2 [expr {$x4+107}] [expr {$ny+324}] [expr {$py+433}]; drop_via2 [expr {$x4+107}] 1000
 
-    route_h_m3 [expr {$x2+10}] [expr {$x4+107}] 1000
-    drop_via2 1230 1000; drop_via3_xy 1230 1000
-    drop_via3_xy 1140 2650; route_v_m4 1230 1000 2650; route_h_m4 1140 1230 2650
+    route_h_m3 240 [expr {$x4+107}] 1000
+    drop_via2 240 1000; drop_via3_xy 240 1000
+    drop_via3_xy 240 2650; route_v_m4 240 1000 2650
 
-    # n_on: collect on met3@y=1070 (240..x5+10), single met4 riser at x=240 -> X_sr1.a (240,2650)
+    # n_on: collect on met3@y=1070 (x3+107..x5+10), single met4 riser at x=1230 -> X_sr2.a (1140,2650)
     drop_via1 [expr {$x4+68}] [expr {$ny+196}]; route_h_m2 [expr {$x4+10}] [expr {$x4+68}] [expr {$ny+196}]
     drop_via1 [expr {$x4+67}] [expr {$py+251}]; route_h_m2 [expr {$x4+10}] [expr {$x4+67}] [expr {$py+251}]
     route_v_m2 [expr {$x4+10}] [expr {$ny+196}] [expr {$py+251}]; drop_via2 [expr {$x4+10}] 1070
@@ -761,9 +763,9 @@ proc build_comp_3v3 {} {
     drop_viali [expr {$x3+106}] [expr {$py+433}]; drop_via1 [expr {$x3+106}] [expr {$py+433}]
     route_v_m2 [expr {$x3+107}] [expr {$ny+324}] [expr {$py+433}]; drop_via2 [expr {$x3+107}] 1070
 
-    route_h_m3 240 [expr {$x5+10}] 1070
-    drop_via2 240 1070; drop_via3_xy 240 1070
-    drop_via3_xy 240 2650; route_v_m4 240 1070 2650
+    route_h_m3 [expr {$x3+107}] [expr {$x5+10}] 1070
+    drop_via3_xy [expr {$x3+107}] 1070
+    drop_via3_xy 1140 2650; route_v_m4 [expr {$x3+107}] 1070 2650; route_h_m4 1140 [expr {$x3+107}] 2650
 
     # q: X_sr1.y (780,2560) -> X_sr2.b (1140,2750) + port q (above n_op@2650)
     drop_via3_xy 780 2560; drop_via3_xy 1140 2750
@@ -789,6 +791,7 @@ build_comp_3v3; writeall force
 #    Ports: vin vcm vrefp vrefn clk_1v8 adc_bs_1v8 vccd vdda vssa
 # ============================================================================
 proc build_adc_dsm2_3v3 {} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/adc_dsm2_3v3.mag /home/dishan0701/ADC_DAC/magic/adc_dsm2_3v3.ext
     catch {cellname delete adc_dsm2_3v3 -force}
     load adc_dsm2_3v3 -force
     box 0 0 0 0
@@ -806,11 +809,11 @@ proc build_adc_dsm2_3v3 {} {
     }
 
     # --- 3. Place 5 MiM Capacitors (far-right x=13300..16600 with 400-lambda gap!) ---
-    box 13300 200  13300 200;  magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_s1  w  7.0 l  7.0 mf 1
+    box 13300 200  13300 200;  magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_s1  w  5.0 l  5.0 mf 1
     box 14500 200  14500 200;  magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_f1  w 10.0 l 10.0 mf 1
     box 16000 200  16000 200;  magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_s2  w  5.0 l  5.0 mf 1
     box 13300 1600 13300 1600; magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_f2  w  7.0 l  7.0 mf 1
-    box 14500 1600 14500 1600; magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_fb2 w  7.0 l  7.0 mf 1
+    box 14500 1600 14500 1600; magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_fb2 w  5.0 l  5.0 mf 1
 
     # Query MiM cap pin coordinates (C1=top plate met4, C2=bottom plate met3)
     foreach {cname p1 p2} {C_s1 cs1_1 cs1_2 C_f1 cf1_1 cf1_2 C_s2 cs2_1 cs2_2 C_f2 cf2_1 cf2_2 C_fb2 cfb_1 cfb_2} {
@@ -833,9 +836,14 @@ proc build_adc_dsm2_3v3 {} {
     box 11750 3700 11750 3700; getcell inv_3v3 child 0 0
     box 12200 3700 12200 3700; getcell inv_3v3 child 0 0
 
-    # Bias generator: XM_bias (w=16 nf=4) at (12700,200), XR_bias (w=0.69 l=10.0) at (12700,2400)
-    box 12700 200  12700 200;  magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 XM_bias w 16.0 l 0.50 nf 4 m 1 conn_gates 1 full_metal 1
-    box 12700 2400 12700 2400; magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 XR_bias w 0.69 l 10.0
+    # Bias generator: XM_bias (w=4 nf=4 l=0.80 -> 16u total) at (12700,200), XR_bias (w=0.69 l=3.0) at (12700,2400)
+    box 12700 200  12700 200;  magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 XM_bias w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box 12700 2400 12700 2400; magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 XR_bias w 0.69 l 3.0
+    foreach {pname var} {XM_bias/S1 bs1 XM_bias/D2 bd2 XM_bias/G bg XM_bias/B bb XR_bias/R1 rr1 XR_bias/R2 rr2 XR_bias/B rrb} {
+        goto $pname; set b [box values]
+        set ${var}x [expr {int(([lindex $b 0]+[lindex $b 2])/4.0)}]
+        set ${var}y [expr {int(([lindex $b 1]+[lindex $b 3])/4.0)}]
+    }
 
     # --- 5. Power Rails (vssa, vdda, vccd) ---
     route_h_m3 0 13150 60 120; label vssa FreeSans 0.3 0 0 0 c met3; port make 9
@@ -848,13 +856,14 @@ proc build_adc_dsm2_3v3 {} {
     drop_via3_m3 7030 2460; drop_via3_m3 10240 2060; drop_via3_m3 10240 3760; drop_via3_m3 12630 3760
     route_h_m3 10240 10350 2060 80; route_h_m3 10240 10350 3760 80
     route_h_m3 12560 12630 3760 80
-    # Connect XM_bias S1 (12847,1097) & S3 (13005,1097) strapped at y=1017 -> vssa, B (12926,200) -> vssa, XR_bias.B (12791,2400) -> vssa
-    drop_via1 12847 1097; route_v_m2 12847 1097 1017
-    drop_via1 13005 1097; route_v_m2 13005 1097 1017
-    route_h_m2 12847 13005 1017
-    route_v_m2 12847 1017 60; drop_via2 12847 60
-    drop_viali 12926 200; drop_via1 12926 200; route_v_m2 12926 200 60; drop_via2 12926 60
-    drop_viali 12791 2400; drop_via1 12791 2400; route_h_m2 12630 12791 2400; drop_via2 12630 2400; drop_via3_m3 12630 2400
+    # Connect XM_bias S1 & S3 strapped -> vssa, B -> vssa, XR_bias.B -> vssa
+    set bsy_s [expr {$bs1y - 80}]
+    drop_via1 $bs1x $bs1y; route_v_m2 $bs1x $bs1y $bsy_s
+    drop_via1 [expr {$bs1x + 218}] $bs1y; route_v_m2 [expr {$bs1x + 218}] $bs1y $bsy_s
+    route_h_m2 $bs1x [expr {$bs1x + 218}] $bsy_s
+    route_v_m2 $bs1x $bsy_s 60; drop_via2 $bs1x 60
+    drop_viali $bbx $bby; drop_via1 $bbx $bby; route_v_m2 $bbx $bby 60; drop_via2 $bbx 60
+    drop_viali $rrbx $rrby; drop_via1 $rrbx $rrby; route_h_m2 12630 $rrbx $rrby; drop_via2 12630 $rrby; drop_via3_m3 12630 $rrby
 
     # vdda: OTA1/2 top rail (y=6160, 0..3760) -> up at x=3850 to y=6740 (X_comp.vdda top!) -> right to x=10170 -> down to y=5140 (gating) & x=12560 (ls_lv2hv)
     route_h_m3 0 3760 6160 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 8
@@ -869,8 +878,8 @@ proc build_adc_dsm2_3v3 {} {
     route_v_m4 10170 3040 6740
     route_h_m3 10170 10350 5140 80
     drop_via3_m3 12560 1680; drop_via3_m3 12560 5140; route_v_m4 12560 1680 5140
-    # Connect XR_bias.R1 (12791, 3855) -> vdda (5140)
-    drop_via1 12791 3855; route_v_m2 12791 3855 5140; drop_via2 12791 5140; route_h_m3 12560 12791 5140 80
+    # Connect XR_bias.R1 -> vdda (5140)
+    drop_via1 $rr1x $rr1y; route_v_m2 $rr1x $rr1y 5140; drop_via2 $rr1x 5140; route_h_m3 12560 $rr1x 5140 80
 
     # vccd: ls_lv2hv (10350..10710, y=1680) + ls_hv2lv (10350..10970, y=3440) -> port vccd at (10500, 3440)
     drop_via3_m3 10500 1680; drop_via3_m3 10500 3440; route_v_m4 10500 1680 3440
@@ -912,18 +921,19 @@ proc build_adc_dsm2_3v3 {} {
 
     # --- 7. Wire all signal nets (zero crossings!) ---
     # Top buses (y = 6900, 6970, ...), Bottom buses (y = -150, -220, ...)
-    # vbias: XM_bias.D2 (12476, 1097) + XR_bias.R2 (12341, 2474) -> OTA1.vbias(60,1900) + OTA2.vbias(2020,1900)
-    # Strap XM_bias drains (D0=12768, D2=12926, D4=13084 at y=1177)
-    drop_via1 12768 1097; route_v_m2 12768 1097 1177
-    drop_via1 12926 1097; route_v_m2 12926 1097 1177
-    drop_via1 13084 1097; route_v_m2 13084 1097 1177
-    route_h_m2 12768 13084 1177
-    drop_viali 12807 1924; drop_via1 12807 1924; route_h_m2 12807 12926 1924 ;# XM_bias.G
-    route_v_m2 12926 1177 1924; route_h_m2 12791 12926 2474; drop_via1 12791 2474; route_v_m2 12926 1924 2474
-    drop_via2 12926 2474
-    # vbias: OTA1.vbias(60,1900), OTA2.vbias(2020,1900 -> jog right to 2100 to clear OTA2.inn@2020)
+    # vbias: XM_bias.D + XR_bias.R2 -> OTA1.vbias(60,1900) + OTA2.vbias(2020,1900)
+    set bdy_s [expr {$bd2y + 80}]
+    drop_via1 [expr {$bd2x - 218}] $bd2y; route_v_m2 [expr {$bd2x - 218}] $bd2y $bdy_s
+    drop_via1 $bd2x $bd2y; route_v_m2 $bd2x $bd2y $bdy_s
+    drop_via1 [expr {$bd2x + 218}] $bd2y; route_v_m2 [expr {$bd2x + 218}] $bd2y $bdy_s
+    route_h_m2 [expr {$bd2x - 218}] [expr {$bd2x + 218}] $bdy_s
+    drop_viali $bgx $bgy; drop_via1 $bgx $bgy; route_h_m2 $bgx $bd2x $bgy ;# XM_bias.G
+    route_v_m2 $bd2x $bdy_s $rr2y; route_h_m2 $rr2x $bd2x $rr2y; drop_via1 $rr2x $rr2y
+    drop_via2 $bd2x $rr2y
+    # vbias: OTA1.vbias(60,1900 -> jog left to -440 to clear OTA1.vdda met4@60 & vrefp@-200), OTA2.vbias(2020,1900 -> jog right to 2100)
+    route_h_m3 -440 60 1900
     route_h_m3 2020 2100 1900
-    bus_m3 6900 [list {60 1900 met3} {2100 1900 met3} {12926 2474 met3}]
+    bus_m3 6900 [list {-440 1900 met3} {2100 1900 met3} [list $bd2x $rr2y met3]]
 
     # clk_1v8 -> X_ls_clk.in_1v8 (10390, 960)
     make_port clk_1v8 10310 960 met3 5 60; route_h_m3 10310 10390 960
@@ -987,11 +997,13 @@ proc build_adc_dsm2_3v3 {} {
     make_port vin -360 2960 met3 1 80
     bus_m3 -780 [list {-360 2960 met3} [tg_pin A 0 a]]
 
-    # vcm: port (-280, 3160) -> OTA1.inp(1740,3720) + OTA2.inp(3700,3720) + X_comp.inn(7150,5040->6940) + Row A(3,6) + Row B(0,2,5)
+    # vcm: port (-280, 3160) -> OTA1.inp(1740->1860,3720) + OTA2.inp(3700->3910,3720) + X_comp.inn(7150,5040->6940) + Row A(3,6) + Row B(0,2,5)
     make_port vcm -280 3160 met3 2 80
+    route_h_m3 1740 1860 3720
+    route_h_m3 3700 3910 3720
     drop_via3_m3 7150 5040; route_h_m4 6940 7150 5040
     bus_m3 -850 [list {-280 3160 met3} [tg_pin A 3 a] [tg_pin A 6 a]]
-    bus_m3 7670 [list {-280 3160 met3} {1740 3720 met3} {3700 3720 met3} {6940 5040 met4} [tg_pin B 0 a] [tg_pin B 2 a] [tg_pin B 5 a]]
+    bus_m3 7670 [list {-280 3160 met3} {1860 3720 met3} {3910 3720 met3} {6940 5040 met4} [tg_pin B 0 a] [tg_pin B 2 a] [tg_pin B 5 a]]
 
     # vrefp: port (-200, 3360) -> Row A (1 a) + Row B (3 a)
     make_port vrefp -200 3360 met3 3 80
@@ -1013,9 +1025,9 @@ proc build_adc_dsm2_3v3 {} {
     route_h_m3 -40 60 3720
     bus_m3 -1200 [list [tg_pin A 4 b] [list $cf1_1x $cf1_1y met4] {-40 3720 met3}]
 
-    # int1_out: OTA1.out(1740,3920 -> 1820) + C_f1.C2 + sw_in2.a(A 5 a)
-    route_h_m3 1740 1820 3920
-    bus_m3 -1270 [list {1820 3920 met3} [list $cf1_2x $cf1_2y met3] [tg_pin A 5 a]]
+    # int1_out: OTA1.out(1740,3920 -> 1800) + C_f1.C2 + sw_in2.a(A 5 a)
+    route_h_m3 1740 1800 3920
+    bus_m3 -1270 [list {1800 3920 met3} [list $cf1_2x $cf1_2y met3] [tg_pin A 5 a]]
 
     # n_s2a: sw_in2.b(A 5 b) + sw_cm2a.b(A 6 b) + C_s2.C1
     bus_m3 -1340 [list [tg_pin A 5 b] [tg_pin A 6 b] [list $cs2_1x $cs2_1y met4]]
@@ -1030,8 +1042,9 @@ proc build_adc_dsm2_3v3 {} {
     # n_f2b: sw_fb2b.b(B 5 b) + sw_fb2i.a(B 6 a) + C_fb2.C2
     bus_m3 8020 [list [tg_pin B 5 b] [tg_pin B 6 a] [list $cfb_2x $cfb_2y met3]]
 
-    # n_sum2: sw_int2.b(B 1 b) + sw_fb2i.b(B 6 b) + C_f2.C1 + OTA2.inn(2020,3720)
-    bus_m3 8090 [list [tg_pin B 1 b] [tg_pin B 6 b] [list $cf2_1x $cf2_1y met4] {2020 3720 met3}]
+    # n_sum2: sw_int2.b(B 1 b) + sw_fb2i.b(B 6 b) + C_f2.C1 + OTA2.inn(2020,3720 -> jog left to 1920 to clear OTA2.vdda met4@1980)
+    route_h_m3 1920 2020 3720
+    bus_m3 8090 [list [tg_pin B 1 b] [tg_pin B 6 b] [list $cf2_1x $cf2_1y met4] {1920 3720 met3}]
 
     # int2_out: OTA2.out(3700,3920) + C_f2.C2 + X_comp.inp(7150,4960 -> 6870)
     drop_via3_m3 7150 4960; route_h_m4 6870 7150 4960
@@ -1040,13 +1053,15 @@ proc build_adc_dsm2_3v3 {} {
 
     drc check; drc catchup
     puts "=== adc_dsm2_3v3 DRC count: [drc count] ==="
+    select top cell; expand
     extract all; ext2spice lvs
     ext2spice -o /home/dishan0701/ADC_DAC/build/adc_dsm2_3v3_mag.spice
     save /home/dishan0701/ADC_DAC/magic/adc_dsm2_3v3.mag
+    writeall force
     gds write /home/dishan0701/ADC_DAC/build/adc_dsm2_3v3.gds
     lef write /home/dishan0701/ADC_DAC/build/adc_dsm2_3v3.lef
 }
 
-build_adc_dsm2_3v3
+build_adc_dsm2_3v3; writeall force
 quit -noprompt
 
