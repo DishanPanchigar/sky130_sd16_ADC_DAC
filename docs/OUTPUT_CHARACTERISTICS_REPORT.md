@@ -4,22 +4,26 @@ This report summarizes all measured simulation outputs, physical DRC checks, LVS
 
 ---
 
-## 1. Digital & Mixed-Signal Loopback Characteristics
+## 1. Digital-Only Loopback Characteristics (`dac_dsm2 -> adc_decim_sinc3`)
+
+> **Scope Note**: The loopback metrics below characterize the **1.8 V digital modulator + Sinc3 decimator only** (`dac_dsm2` directly feeding `adc_decim_sinc3`) and do not include analog ADC/DAC non-idealities.
 
 | Simulation | Configuration | Measured Output | Source |
 |---|---|---|---|
-| **Behavioral RTL Loopback (`iverilog`)** | `rtl/tb_dig.v`, `160 MHz`, `OSR = 256` (`1099` decimated samples) | `SNDR = 94.33 dB`, `SFDR = 104.10 dB`, `ENOB = 15.38 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
+| **Behavioral Digital Loopback (`iverilog`)** | `rtl/tb_dig.v`, `160 MHz`, `OSR = 256` (`1099` decimated samples) | `SNDR = 94.33 dB`, `SFDR = 104.10 dB`, `ENOB = 15.38 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
 | **Post-Route Gate-Level Loopback (`iverilog`)** | `build/adc_dac_dig_core_pnr.v` + `rtl/tb_dig.v`, 1024-pt FFT | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
+| **Sinc3 Full-Scale Saturation (`iverilog`)** | Constant all-`1` bitstream input | `adc_data = 65535` (`16'hFFFF`, saturated cleanly) | [`rtl/adc_decim_sinc3.v`](../rtl/adc_decim_sinc3.v) |
 
 ---
 
 ## 2. Analog Schematic vs. Post-Layout `ngspice` Characteristics (`tt`, `25°C`)
 
-| Block | Schematic (`ngspice/tb_analog.spice`) | Post-Layout Extracted (`ngspice/tb_*_postlayout.spice`) |
+| Block | Schematic (`ngspice/analog_blocks.spice`) | Post-Layout Extracted (`ngspice/tb_*_postlayout.spice`) |
 |---|---|---|
-| **`ota_3v3`** (`200 fF` load) | `DC gain = 26.465 dB`, `UGBW = 445.39 MHz` | `DC gain = 25.86 dB`, `UGBW = 1.658 GHz` |
-| **`dac_1b_3v3`** (`160 MHz`, 50% duty) | `dac_vout_avg = 1.65093 V` | `vout_avg = 1.856 V`, `vout_pp = 74.5 mV` |
-| **`adc_dsm2_3v3`** (`160 MHz`, `50..500 ns`) | `adc_bs_1v8` toggles `0V <-> 1.8V`; `int1`, `int2` bounded in `0..3.3V` | `bs_min = -0.072 V`, `bs_max = 1.885 V`, `bs_avg = 0.615 V` |
+| **`ota_3v3`** (`200 fF` load) | `DC gain = 59.35 dB`, `UGBW = 630.7 MHz` (`67.92 dB` in `tb_analog.spice`) | `DC gain = 65.70 dB`, `UGBW = 390.8 MHz` |
+| **`dac_1b_3v3`** (`160 MHz`, 50% duty) | `dac_vout_avg = 1.6509 V` | `vout_avg = 1.6586 V`, `vout_pp = 86.4 mV` (`0V->1.67 nV`, `1.8V->3.300 V`, `55.8 pA` static) |
+| **`comp_3v3`** (`inp=2.0 V, inn=1.65 V`) | `q = 3.30 V`, `qb = 0 V` | `vq_hi = 3.3000 V`, `vqb_hi = 1.43 uV` |
+| **`adc_dsm2_3v3`** (`160 MHz` DC sweep) | `0.825 V -> 30.9%`, `1.65 V -> 58.4%`, `2.475 V -> 76.1%` duty | `0.825 V -> 33.6%`, `1.65 V -> 55.9%`, `2.475 V -> 74.6%` duty (`50..400 ns`) |
 
 ---
 
@@ -49,11 +53,10 @@ This report summarizes all measured simulation outputs, physical DRC checks, LVS
 | `tgate_3v3` | **PASS** | `Circuits match uniquely` |
 | `nand2_3v3` | **PASS** | `Circuits match uniquely` |
 | `inv_3v3` | **PASS** | `Circuits match uniquely` |
-| `adc_dsm2_3v3` | **Topological Match** | Matches `31/31` devices and `31/31` nets against `ngspice/analog_blocks.spice`; differs only in `ota_3v3` `w=64` vs `w=16` property and `res_xhigh_po_0p69` vs generic `res_xhigh_po` |
+| `adc_dsm2_3v3` | **PASS** | `Circuits match uniquely` (`31/31` devices, `31/31` nets, `0` property errors) |
 
 ---
 
 ## 5. Known Gaps Before Foundry Tapeout
 
-1. **OTA Gain**: `ota_3v3` achieves `25.86 dB` post-layout DC gain; upgrading to a `50–60+ dB` folded-cascode or two-stage Miller OTA is recommended to suppress integrator leakage for >12–14 ENOB analog linearity.
-2. **Full-Chip Signoff**: Add an ESD/I/O padframe (`sky130_fd_io`), sealring, metal-density fill, antenna checks on `met5`, long (4096+ cycle) transistor-level mixed-signal FFT, PVT/Monte Carlo corners, and unified full-chip Netgen LVS.
+1. **Full-Chip Mixed-Signal Co-Simulation & Signoff**: Run a long (4096+ cycle) transistor-level mixed-signal FFT (`adc_dsm2_3v3` + `dac_1b_3v3` + digital core) to characterize full analog+digital ENOB/SNDR, plus add an ESD/I/O padframe (`sky130_fd_io`), sealring, metal-density fill, antenna checks on `met5`, PVT/Monte Carlo corners, and unified full-chip Netgen LVS.

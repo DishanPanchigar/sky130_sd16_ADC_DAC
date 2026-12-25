@@ -1,119 +1,38 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1626665539
-<< checkpaint >>
-rect -1976 -1800 1976 1800
+timestamp 1798204866
 << metal3 >>
 rect -716 512 716 540
-rect -716 448 632 512
-rect 696 448 716 512
-rect -716 432 716 448
-rect -716 368 632 432
-rect 696 368 716 432
-rect -716 352 716 368
-rect -716 288 632 352
-rect 696 288 716 352
-rect -716 272 716 288
-rect -716 208 632 272
-rect 696 208 716 272
-rect -716 192 716 208
-rect -716 128 632 192
-rect 696 128 716 192
-rect -716 112 716 128
-rect -716 48 632 112
-rect 696 48 716 112
-rect -716 32 716 48
-rect -716 -32 632 32
-rect 696 -32 716 32
-rect -716 -48 716 -32
-rect -716 -112 632 -48
-rect 696 -112 716 -48
-rect -716 -128 716 -112
-rect -716 -192 632 -128
-rect 696 -192 716 -128
-rect -716 -208 716 -192
-rect -716 -272 632 -208
-rect 696 -272 716 -208
-rect -716 -288 716 -272
-rect -716 -352 632 -288
-rect 696 -352 716 -288
-rect -716 -368 716 -352
-rect -716 -432 632 -368
-rect 696 -432 716 -368
-rect -716 -448 716 -432
-rect -716 -512 632 -448
-rect 696 -512 716 -448
+rect -716 -512 632 512
+rect 696 -512 716 512
 rect -716 -540 716 -512
 << via3 >>
-rect 632 448 696 512
-rect 632 368 696 432
-rect 632 288 696 352
-rect 632 208 696 272
-rect 632 128 696 192
-rect 632 48 696 112
-rect 632 -32 696 32
-rect 632 -112 696 -48
-rect 632 -192 696 -128
-rect 632 -272 696 -208
-rect 632 -352 696 -288
-rect 632 -432 696 -368
-rect 632 -512 696 -448
+rect 632 -512 696 512
 << mimcap >>
-rect -676 432 324 500
-rect -676 -432 -608 432
-rect 256 -432 324 432
-rect -676 -500 324 -432
+rect -676 460 324 500
+rect -676 -460 -636 460
+rect 284 -460 324 460
+rect -676 -500 324 -460
 << mimcapcontact >>
-rect -608 -432 256 432
+rect -636 -460 284 460
 << metal4 >>
 rect 616 512 712 528
-rect -637 432 285 461
-rect -637 -432 -608 432
-rect 256 -432 285 432
-rect -637 -461 285 -432
-rect 616 448 632 512
-rect 696 448 712 512
-rect 616 432 712 448
-rect 616 368 632 432
-rect 696 368 712 432
-rect 616 352 712 368
-rect 616 288 632 352
-rect 696 288 712 352
-rect 616 272 712 288
-rect 616 208 632 272
-rect 696 208 712 272
-rect 616 192 712 208
-rect 616 128 632 192
-rect 696 128 712 192
-rect 616 112 712 128
-rect 616 48 632 112
-rect 696 48 712 112
-rect 616 32 712 48
-rect 616 -32 632 32
-rect 696 -32 712 32
-rect 616 -48 712 -32
-rect 616 -112 632 -48
-rect 696 -112 712 -48
-rect 616 -128 712 -112
-rect 616 -192 632 -128
-rect 696 -192 712 -128
-rect 616 -208 712 -192
-rect 616 -272 632 -208
-rect 696 -272 712 -208
-rect 616 -288 712 -272
-rect 616 -352 632 -288
-rect 696 -352 712 -288
-rect 616 -368 712 -352
-rect 616 -432 632 -368
-rect 696 -432 712 -368
-rect 616 -448 712 -432
-rect 616 -512 632 -448
-rect 696 -512 712 -448
+rect -637 460 285 461
+rect -637 -460 -636 460
+rect 284 -460 285 460
+rect -637 -461 285 -460
+rect 616 -512 632 512
+rect 696 -512 712 512
 rect 616 -528 712 -512
 << labels >>
-rlabel metal4 s 664 0 664 0 4 C2
-rlabel metal4 s -176 0 -176 0 4 C1
+rlabel via3 664 0 664 0 0 C2
+port 31 nsew
+rlabel mimcapcontact -176 0 -176 0 0 C1
+port 32 nsew
 << properties >>
 string FIXED_BBOX -716 -540 364 540
+string gencell sky130_fd_pr__cap_mim_m3_1
+string library sky130
+string parameters w 5.0 l 5.0 val 53.8 carea 2.00 cperi 0.19 class capacitor nx 1 ny 1 dummy 0 square 0 lmin 2.00 wmin 2.00 lmax 30.0 wmax 30.0 dc 0 bconnect 1 tconnect 1 ccov 100 stack 1 doports 1 mf 1
 << end >>

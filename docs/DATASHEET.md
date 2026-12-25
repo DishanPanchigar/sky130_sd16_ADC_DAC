@@ -1,9 +1,9 @@
 # Datasheet: `sky130_sd16_adcdac`
 ## 16-Bit 160 MHz Mixed-Signal Sigma-Delta ADC + DAC Hard Macro (SKY130A)
 
-**Document Version**: 1.0  
+**Document Version**: 1.1  
 **Technology**: SkyWater 130 nm (`sky130A`: `sky130_fd_sc_hd` 1.8 V + `g5v0d10v5` 3.3 V)  
-**Macro Dimensions**: `401.030 um x 161.240 um` (`64,662.1 um^2 = 0.06466 mm^2`)  
+**Macro Dimensions**: `404.580 um x 161.240 um` (`65,234.5 um^2 = 0.06523 mm^2`)  
 
 ---
 
@@ -17,8 +17,8 @@ The macro integrates a 2nd-order `3.3 V` switched-capacitor $\Delta\Sigma$ ADC m
 
 ## 2. Key Features
 
-- **16-Bit Resolution at 625 kS/s**: `160 MHz` oversampling clock, `OSR = 256` (`~312.5 kHz` signal bandwidth).
-- **Digital Loopback Performance (Gate-Level P&R)**: `94.27 dB` SNDR, `104.18 dB` SFDR, `15.37 bits` ENOB.
+- **16-Bit Digital Core at 625 kS/s**: `160 MHz` oversampling clock, `OSR = 256` (`~312.5 kHz` signal bandwidth), with full-scale `Sinc3` output saturation (`65535`).
+- **Digital-Only Loopback Performance (Gate-Level P&R, `dac_dsm2 -> adc_decim_sinc3`)**: `94.27 dB` SNDR, `104.18 dB` SFDR, `15.37 bits` ENOB (measures digital modulator + decimator only; does not include analog ADC/DAC non-idealities).
 - **Dual-Domain Isolation**:
   - `1.8 V` digital core (`vccd`/`vssd`) separated from `3.3 V` analog (`vdda`/`vssa`) by an `18 um` 3-stripe substrate moat.
   - `1.50 um` outer `p+` tap ring + `2.60 um` outer `nwell`/`n+` guard ring around the full perimeter.
@@ -51,7 +51,7 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | Pin Name | Width | Dir | Type | Domain | Layer | Macro Edge / Placement | Description |
 |---|---|---|---|---|---|---|---|
 | `clk` | 1 | Input | Clock | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | `160 MHz` master sampling clock |
-| `rst_n` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Active-low synchronous reset |
+| `rst_n` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Active-low asynchronous reset |
 | `adc_en` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Enable `Sinc3` ADC decimator |
 | `dac_en` | 1 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Enable `EFM2` DAC modulator |
 | `dac_data[15:1]` | 15 | Input | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | 16-bit unsigned PCM DAC input (MSBs) |
@@ -77,11 +77,11 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | **Digital Clock Period / Freq** | `sky130_fd_sc_hd__tt_025C_1v80` | `6.25 ns` / `160 MHz` | [`openroad/constraints.sdc`](../openroad/constraints.sdc) |
 | **Digital Setup Slack (WNS)** | Post-route STA (`160 MHz`, `0.15 ns` uncert.) | `+0.44 ns` (`WNS = 0.00 ns`) | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
 | **Digital Core Power** | `160 MHz` (`2.84 mW` int. + `1.00 mW` sw.) | `3.84 mW` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
-| **Digital Loopback Dynamic Perf.** | `adc_dac_dig_core_pnr.v`, 1024-pt FFT | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
-| **OTA Post-Layout DC Gain** | `ota_3v3_mag.spice`, `200 fF` load | `25.86 dB` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
-| **OTA Post-Layout UGBW** | `ota_3v3_mag.spice`, `200 fF` load | `1.658 GHz` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
-| **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty | `vout_avg = 1.856 V`, `vout_pp = 74.5 mV` | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
-| **ADC Post-Layout Bitstream** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..500 ns`) | `bs_min = -0.072 V`, `bs_max = 1.885 V`, `bs_avg = 0.615 V` | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
+| **Digital-Only Loopback Dynamic Perf.** | `adc_dac_dig_core_pnr.v` (`dac_dsm2 -> adc_decim_sinc3`, 1024-pt FFT) | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
+| **OTA Post-Layout DC Gain** | `ota_3v3_mag.spice` (2-stage Miller), `200 fF` load | `65.70 dB` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
+| **OTA Post-Layout UGBW** | `ota_3v3_mag.spice` (2-stage Miller), `200 fF` load | `390.8 MHz` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
+| **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty | `vout_avg = 1.6586 V`, `vout_pp = 86.4 mV` (`55.8 pA` static) | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
+| **ADC Post-Layout DC Sweep** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..400 ns`) | `0.825 V -> 33.6%`, `1.65 V -> 55.9%`, `2.475 V -> 74.6%` duty | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
 
 ---
 
@@ -91,7 +91,7 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 |---|---|
 | **Macro Name** | `sky130_sd16_adcdac` |
 | **LEF Class / Symmetry** | `CLASS BLOCK` / `SYMMETRY X Y R90` |
-| **Origin & Outline** | `(0.000, 0.000)` to `(401.030, 161.240) um` |
+| **Origin & Outline** | `(0.000, 0.000)` to `(404.580, 161.240) um` |
 | **Digital Core Footprint** | `192.27 um x 107.55 um` (`16,525 um^2` cell area, `87%` util.) |
 | **ADC Analog Macro Footprint** | `171.16 um x 95.44 um` |
 | **DAC Analog Macro Footprint** | `72.70 um x 30.20 um` |

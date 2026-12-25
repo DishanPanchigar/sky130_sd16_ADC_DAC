@@ -1,0 +1,56 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_T6LV8J in circuit nand2_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_WNRN29 in circuit nand2_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_XX2EF7 in circuit comp_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_NQQZ82 in circuit comp_3v3 (0)(3 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V in circuit comp_3v3 (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_T6LV8J in circuit comp_3v3 (0)(2 instances)
+
+Subcircuit summary:
+Circuit 1: nand2_3v3                       |Circuit 2: nand2_3v3                       
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (2)           |sky130_fd_pr__pfet_g5v0d10v5 (2)           
+sky130_fd_pr__nfet_g5v0d10v5 (2)           |sky130_fd_pr__nfet_g5v0d10v5 (2)           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nand2_3v3                       |Circuit 2: nand2_3v3                       
+-------------------------------------------|-------------------------------------------
+b                                          |b                                          
+a                                          |a                                          
+y                                          |y                                          
+vssa                                       |vssa                                       
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nand2_3v3 and nand2_3v3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: comp_3v3                        |Circuit 2: comp_3v3                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (5)           |sky130_fd_pr__nfet_g5v0d10v5 (5)           
+nand2_3v3 (2)                              |nand2_3v3 (2)                              
+sky130_fd_pr__pfet_g5v0d10v5 (6)           |sky130_fd_pr__pfet_g5v0d10v5 (6)           
+Number of devices: 13                      |Number of devices: 13                      
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: comp_3v3                        |Circuit 2: comp_3v3                        
+-------------------------------------------|-------------------------------------------
+clk                                        |clk                                        
+inp                                        |inp                                        
+inn                                        |inn                                        
+vdda                                       |vdda                                       
+q                                          |q                                          
+qb                                         |qb                                         
+vssa                                       |vssa                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes comp_3v3 and comp_3v3 are equivalent.
+Circuits match uniquely.

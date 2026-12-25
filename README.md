@@ -25,20 +25,20 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 | Domain / Check | Result | Artifact / Script |
 |---|---|---|
-| **RTL / Gate-Level Loopback** | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`rtl/tb_dig.v`](rtl/tb_dig.v) |
-| **Digital P&R (`160 MHz`)** | `192.27 um x 107.55 um`, `WNS = 0.00 ns` (`+0.44 ns` slack), `3.84 mW`, `0` DRC | [`openroad/pnr.tcl`](openroad/pnr.tcl) |
-| **OTA Post-Layout (`ngspice`)** | `DC gain = 25.86 dB`, `UGBW = 1.658 GHz` (`200 fF` load) | [`ngspice/tb_ota_postlayout.spice`](ngspice/tb_ota_postlayout.spice) |
-| **DAC Post-Layout (`ngspice`)** | `vout_avg = 1.856 V`, `vout_pp = 74.5 mV` (`160 MHz` 50% duty) | [`ngspice/tb_dac_postlayout.spice`](ngspice/tb_dac_postlayout.spice) |
-| **ADC Post-Layout (`ngspice`)** | `adc_bs_1v8` toggles `0V <-> 1.8V` (`bs_min = -0.072 V`, `bs_max = 1.885 V`) | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
-| **Analog LVS (`Netgen`)** | All 7 subcells + `ota_3v3` + `dac_1b_3v3` pass uniquely; `adc_dsm2_3v3` matches 31/31 devices & nets topologically | [`build/adc_dsm2_3v3_lvs.rpt`](build/adc_dsm2_3v3_lvs.rpt) |
-| **Top-Level Die & KLayout DRC** | `401.03 um x 161.24 um` (`0.06466 mm^2`), **0** `sky130A_mr.drc` violations | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
-| **Hard Macro & BEOL Check** | `46 / 46` perimeter pins (`5.30 um` top pitch), **0** shorts, **0** DRC | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
+| **Digital-Only Loopback (`dac_dsm2 -> adc_decim_sinc3`)** | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` (digital core only) | [`rtl/tb_dig.v`](rtl/tb_dig.v) |
+| **Digital P&R (`160 MHz`)** | `195.20 um x 109.16 um` (die), `WNS = 0.00 ns`, `0` DRC, Sinc3 saturated at `65535` | [`openroad/pnr.tcl`](openroad/pnr.tcl) |
+| **OTA Post-Layout (`ngspice`)** | `DC gain = 65.70 dB`, `UGBW = 390.8 MHz` (`200 fF` load, 2-stage Miller) | [`ngspice/tb_ota_postlayout.spice`](ngspice/tb_ota_postlayout.spice) |
+| **DAC Post-Layout (`ngspice`)** | `vout_avg = 1.6586 V`, `vout_pp = 86.4 mV` (`55.8 pA` static, non-inverting) | [`ngspice/tb_dac_postlayout.spice`](ngspice/tb_dac_postlayout.spice) |
+| **ADC Post-Layout (`ngspice`)** | DC sweep tracks input: `0.825 V -> 33.6%`, `1.65 V -> 55.9%`, `2.475 V -> 74.6%` | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
+| **Analog LVS (`Netgen`)** | `ota_3v3`, `dac_1b_3v3`, `comp_3v3`, and `adc_dsm2_3v3` (`31/31` devices & nets) match uniquely (`0` property errors) | [`build/adc_dsm2_3v3_lvs.out`](build/adc_dsm2_3v3_lvs.out) |
+| **Top-Level Die & KLayout DRC** | `404.58 um x 161.24 um` (`0.06523 mm^2`), **0** `sky130A_mr.drc` violations | [`build/klayout_drc_final.lyrdb`](build/klayout_drc_final.lyrdb) |
+| **Hard Macro & BEOL Check** | `46 / 46` perimeter pins (`5.30 um` top pitch), `vccd` wired to ADC & DAC, **0** shorts, **0** DRC | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
 
 ---
 
 ## Physical Layout & Output Characteristics
 
-### Full Macro Layout (`401.030 um x 161.240 um`)
+### Full Macro Layout (`404.580 um x 161.240 um`)
 *1.8V digital core (left), 18 um 3-stripe isolation moat (center), 3.3V DAC & ADC analog macros (right), outer double guard rings, and 46 perimeter-exposed pins:*
 
 ![Full Macro Physical Layout](docs/images/macro_layout.png)

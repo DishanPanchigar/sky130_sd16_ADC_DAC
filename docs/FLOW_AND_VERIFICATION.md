@@ -52,6 +52,5 @@ make assemble drc
 
 ## 3. Tapeout Readiness Notes
 Before submitting to a foundry shuttle (e.g., Caravel / Tiny Tapeout / MPW):
-1. Upgrade `ota_3v3` DC gain from `~26 dB` to `50-60+ dB` (e.g., folded-cascode or two-stage Miller OTA) if >12-14 ENOB analog linearity is required.
-2. Run a long (4096+ cycle) transistor-level mixed-signal FFT and PVT/Monte Carlo corners (`ss`/`ff`/`sf`/`fs`, `-40C..125C`).
-3. Add an ESD/I/O padframe (`sky130_fd_io`), sealring, metal density fill, antenna checks, and full-chip Netgen LVS.
+1. Run a long (4096+ cycle) transistor-level mixed-signal co-simulation FFT (`adc_dsm2_3v3` + `dac_1b_3v3` + digital core) to characterize full analog+digital ENOB/SNDR, plus PVT/Monte Carlo corners (`ss`/`ff`/`sf`/`fs`, `-40C..125C`).
+2. Add an ESD/I/O padframe (`sky130_fd_io`), sealring, metal density fill, antenna checks, and full-chip Netgen LVS.

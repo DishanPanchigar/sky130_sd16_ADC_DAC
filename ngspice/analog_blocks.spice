@@ -71,14 +71,17 @@ XM_p a phib b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=8.0 nf=1 m=1
 .ends tgate_3v3
 
 * -----------------------------------------------------------------------------
-* 3.3V High-Speed 5T OTA (GBW > 800 MHz for 160 MHz SC settling)
+* 3.3V High-Speed Two-Stage Miller OTA (DC Gain ~59 dB, UGBW > 600 MHz)
 * -----------------------------------------------------------------------------
 .subckt ota_3v3 inp inn out vbias vdda vssa
-XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
-XM_in1  n_d1   inn   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
-XM_in2  out    inp   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
-XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
-XM_ld2  out    n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+XM_in1  n_d1   inn   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+XM_in2  n_s1   inp   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+XM_ld2  n_s1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+XM_outp out    n_s1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=36.0 nf=6 m=1
+XM_outn out    vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+XC_c    n_s1   out   sky130_fd_pr__cap_mim_m3_1 W=5.0 L=5.0 MF=1 m=1
 .ends ota_3v3
 
 * -----------------------------------------------------------------------------
@@ -99,9 +102,9 @@ XM_ln1 n_op n_on n_dp vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
 XM_ln2 n_on n_op n_dn vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
 XM_lp1 n_op n_on vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
 XM_lp2 n_on n_op vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=3.0 nf=1 m=1
-* NAND SR latch to hold decision across full 6.25 ns cycle
-X_sr1 n_on qb q  vdda vssa nand2_3v3
-X_sr2 n_op q  qb vdda vssa nand2_3v3
+* NAND SR latch to hold decision across full 6.25 ns cycle (n_op=0 sets q=1 when inp>inn)
+X_sr1 n_op qb q  vdda vssa nand2_3v3
+X_sr2 n_on q  qb vdda vssa nand2_3v3
 .ends comp_3v3
 
 * -----------------------------------------------------------------------------
@@ -112,21 +115,21 @@ X_sr2 n_op q  qb vdda vssa nand2_3v3
 X_ls_clk clk_1v8 clk_3v3 vccd vdda vssa ls_lv2hv_1v8_3v3
 X_nonov clk_3v3 phi1 phi2 phi1b phi2b vdda vssa nonov_clk_3v3
 
-* Bias generator for OTAs (diode-connected NMOS with 20k xhigh_po)
-XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po W=1.0 L=10.0 mult=1 m=1
-XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0 nf=4 m=1
+* Bias generator for OTAs (diode-connected NMOS with xhigh_po)
+XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_0p69 l=3.0 m=1
+XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
 
-* Integrator 1: Cs1 = 100fF (W=7, L=7), Cf1 = 200fF (W=10, L=10)
+* Integrator 1: Cs1 = 50fF (W=5, L=5), Cf1 = 200fF (W=10, L=10)
 X_sw_in1  vin   n_s1a phi1 phi1b vdda vssa tgate_3v3
 X_sw_fb1p vrefp n_s1a phi2_y1 phi2_y1b vdda vssa tgate_3v3
 X_sw_fb1n vrefn n_s1a phi2_y0 phi2_y0b vdda vssa tgate_3v3
 X_sw_cm1  vcm   n_s1b phi1 phi1b vdda vssa tgate_3v3
 X_sw_int1 n_s1b n_sum1 phi2 phi2b vdda vssa tgate_3v3
-XC_s1 n_s1a n_s1b sky130_fd_pr__cap_mim_m3_1 W=7.0 L=7.0 MF=1 m=1
+XC_s1 n_s1a n_s1b sky130_fd_pr__cap_mim_m3_1 W=5.0 L=5.0 MF=1 m=1
 XC_f1 n_sum1 int1_out sky130_fd_pr__cap_mim_m3_1 W=10.0 L=10.0 MF=1 m=1
 X_ota1 vcm n_sum1 int1_out vbias vdda vssa ota_3v3
 
-* Integrator 2: Cs2 = 50fF (W=5, L=5), Cf2 = 100fF (W=7, L=7), Cfb2 = 100fF
+* Integrator 2: Cs2 = 50fF (W=5, L=5), Cf2 = 100fF (W=7, L=7), Cfb2 = 50fF (W=5, L=5)
 X_sw_in2  int1_out n_s2a phi1 phi1b vdda vssa tgate_3v3
 X_sw_cm2a vcm      n_s2a phi2 phi2b vdda vssa tgate_3v3
 X_sw_cm2b vcm      n_s2b phi1 phi1b vdda vssa tgate_3v3
@@ -138,7 +141,7 @@ X_sw_fb2p  vrefp n_f2a phi2_y1 phi2_y1b vdda vssa tgate_3v3
 X_sw_fb2n  vrefn n_f2a phi2_y0 phi2_y0b vdda vssa tgate_3v3
 X_sw_fb2b  vcm   n_f2b phi1 phi1b vdda vssa tgate_3v3
 X_sw_fb2i  n_f2b n_sum2 phi2 phi2b vdda vssa tgate_3v3
-XC_fb2 n_f2a n_f2b sky130_fd_pr__cap_mim_m3_1 W=7.0 L=7.0 MF=1 m=1
+XC_fb2 n_f2a n_f2b sky130_fd_pr__cap_mim_m3_1 W=5.0 L=5.0 MF=1 m=1
 
 XC_f2 n_sum2 int2_out sky130_fd_pr__cap_mim_m3_1 W=7.0 L=7.0 MF=1 m=1
 X_ota2 vcm n_sum2 int2_out vbias vdda vssa ota_3v3
@@ -169,8 +172,8 @@ XM_dn n_drv bs_3v3 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=2 m=1
 XM_dp2 n_drv2 n_drv vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=10.0 nf=2 m=1
 XM_dn2 n_drv2 n_drv vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=4.0 nf=2 m=1
 * 2nd-order compact on-chip RC reconstruction filter (fc ~ 1.5 MHz)
-XR_lpf1 n_drv2 n_rc1 vssa sky130_fd_pr__res_xhigh_po W=1.0 L=25.0 mult=1 m=1
+XR_lpf1 n_drv2 n_rc1 vssa sky130_fd_pr__res_xhigh_po_0p69 l=20.0 m=1
 XC_lpf1 n_rc1  vssa  sky130_fd_pr__cap_mim_m3_1 W=20.0 L=20.0 MF=1 m=1
-XR_lpf2 n_rc1  dac_vout_3v3 vssa sky130_fd_pr__res_xhigh_po W=1.0 L=25.0 mult=1 m=1
+XR_lpf2 n_rc1  dac_vout_3v3 vssa sky130_fd_pr__res_xhigh_po_0p69 l=20.0 m=1
 XC_lpf2 dac_vout_3v3 vssa sky130_fd_pr__cap_mim_m3_1 W=20.0 L=20.0 MF=1 m=1
 .ends dac_1b_3v3

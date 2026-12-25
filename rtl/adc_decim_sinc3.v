@@ -75,9 +75,11 @@ module adc_decim_sinc3 (
                 strobe_d2 <= 1'b0;
             end
 
-            // Stage 3
-            if (strobe_d2) begin
-                adc_data  <= (comb2_r - diff3_d) >> 8;
+            // Stage 3 (with saturation at 2^24 -> 65535 so all-ones bitstream never wraps to 0)
+            if (strobe_d2) begin : comb3_blk
+                reg [24:0] comb3_val;
+                comb3_val = comb2_r - diff3_d;
+                adc_data  <= comb3_val[24] ? 16'hFFFF : comb3_val[23:8];
                 diff3_d   <= comb2_r;
                 adc_valid <= 1'b1;
             end else begin

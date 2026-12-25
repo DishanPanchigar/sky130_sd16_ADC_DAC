@@ -1,0 +1,31 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_39V6EX in circuit ota_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_Q5A8D5 in circuit ota_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_U5SXC8 in circuit ota_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_CLYL73 in circuit ota_3v3 (0)(4 instances)
+Class ota_3v3:  Merged 23 devices.
+
+Subcircuit summary:
+Circuit 1: ota_3v3                         |Circuit 2: ota_3v3                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (3)           |sky130_fd_pr__pfet_g5v0d10v5 (3)           
+sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
+sky130_fd_pr__nfet_g5v0d10v5 (4)           |sky130_fd_pr__nfet_g5v0d10v5 (4)           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: ota_3v3                         |Circuit 2: ota_3v3                         
+-------------------------------------------|-------------------------------------------
+inp                                        |inp                                        
+inn                                        |inn                                        
+vbias                                      |vbias                                      
+out                                        |out                                        
+vssa                                       |vssa                                       
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ota_3v3 and ota_3v3 are equivalent.
+Circuits match uniquely.

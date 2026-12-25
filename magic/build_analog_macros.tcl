@@ -81,18 +81,30 @@ proc nf2_pins {inst type} {
 proc drop_viali {x y} {
     box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+15}] [expr {int($y)+15}]
     paint mcon
+    box [expr {int($x)-22}] [expr {int($y)-17}] [expr {int($x)+22}] [expr {int($y)+17}]
+    paint met1
 }
 proc drop_via1 {x y} {
     box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+15}] [expr {int($y)+15}]
     paint m2c
+    box [expr {int($x)-19}] [expr {int($y)-15}] [expr {int($x)+19}] [expr {int($y)+15}]
+    paint met2
 }
 proc drop_via2 {x y} {
     box [expr {int($x)-18}] [expr {int($y)-18}] [expr {int($x)+18}] [expr {int($y)+18}]
     paint via2
+    box [expr {int($x)-23}] [expr {int($y)-18}] [expr {int($x)+23}] [expr {int($y)+18}]
+    paint met2
+    box [expr {int($x)-21}] [expr {int($y)-18}] [expr {int($x)+21}] [expr {int($y)+18}]
+    paint met3
 }
 proc drop_via3 {x y} {
     box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
     paint via3
+    box [expr {int($x)-25}] [expr {int($y)-25}] [expr {int($x)+25}] [expr {int($y)+25}]
+    paint met3
+    box [expr {int($x)-25}] [expr {int($y)-25}] [expr {int($x)+25}] [expr {int($y)+25}]
+    paint met4
 }
 
 proc route_v_m2 {x y1 y2 {w 30}} {
@@ -137,217 +149,204 @@ proc connect_to_hbus {px py bx by} {
 # ============================================================================
 proc build_ota_3v3 {} {
     # Flush any stale cell definitions from prior runs
-    foreach cname {ota_3v3 M_tail M_in1 M_in2 M_ld1 M_ld2} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/ota_3v3.mag /home/dishan0701/ADC_DAC/magic/ota_3v3.ext
+    foreach cname {ota_3v3 M_tail M_in1 M_in2 M_ld1 M_ld2 M_outp M_outn C_c} {
         catch {cellname delete $cname -force}
     }
 
     load ota_3v3 -force
     box 0 0 0 0
 
-    # Hardcoded pin offsets from probe (lambda relative to placement corner):
-    # NFET nf=4: S1_off=(147,897), D2_off=(226,897), G_off=(107,1724), B_off=(226,0)
-    # PFET nf=4: S1_off=(146,901), D2_off=(225,901), G_off=(107,1733), B_off=(225,0)
-    # Bbox: NFET ~515w x 1858h lambda, PFET ~545w x 1897h lambda
-    # Additional source finger at S1_off + (158, 0) [pitch between S/D groups = 79 lambda]
+    # Two-stage Miller OTA (total widths match ngspice/analog_blocks.spice:
+    #   M_tail, M_in1, M_in2, M_ld1, M_ld2, M_outn: w=4.0 l=0.80 nf=4 (16u total)
+    #   M_outp: w=6.0 l=0.80 nf=6 (36u total), C_c: w=5.0 l=5.0 (50 fF))
+    set tail_x  120; set tail_y 200
+    set outn_x 1000; set outn_y 200
+    set in1_x   120; set in1_y  1400
+    set in2_x  1000; set in2_y  1400
+    set ld1_x   120; set ld1_y  2600
+    set ld2_x  1000; set ld2_y  2600
+    set outp_x  120; set outp_y 4300
+    set cc_x   1050; set cc_y   4300
 
-    # Placement (x,y) in lambda. Devices arranged in 3 rows:
-    # Row 0 (y=200):  M_tail (nfet)
-    # Row 1 (y=2200): M_in1 (nfet, x=300), M_in2 (nfet, x=1700)
-    # Row 2 (y=4200): M_ld1 (pfet, x=300), M_ld2 (pfet, x=1700)
-
-    set tail_x  650; set tail_y 200
-    set in1_x   250; set in1_y  2200
-    set in2_x  1050; set in2_y  2200
-    set ld1_x   250; set ld1_y  4200
-    set ld2_x  1050; set ld2_y  4200
-
-    # Place gencells (box takes lambda)
     box $tail_x $tail_y $tail_x $tail_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_tail w 16.0 l 0.50 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_tail w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box $outn_x $outn_y $outn_x $outn_y
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_outn w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box $in1_x  $in1_y  $in1_x  $in1_y
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in1  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box $in2_x  $in2_y  $in2_x  $in2_y
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in2  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box $ld1_x  $ld1_y  $ld1_x  $ld1_y
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld1  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box $ld2_x  $ld2_y  $ld2_x  $ld2_y
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld2  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    box $outp_x $outp_y $outp_x $outp_y
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_outp w 6.0 l 0.80 nf 6 m 1 conn_gates 1 full_metal 1
+    box $cc_x   $cc_y   $cc_x   $cc_y
+    magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1   C_c    w 5.0 l 5.0 mf 1
 
-    box $in1_x $in1_y $in1_x $in1_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in1 w 16.0 l 0.50 nf 4 m 1 conn_gates 1 full_metal 1
-
-    box $in2_x $in2_y $in2_x $in2_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in2 w 16.0 l 0.50 nf 4 m 1 conn_gates 1 full_metal 1
-
-    box $ld1_x $ld1_y $ld1_x $ld1_y
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld1 w 16.0 l 0.50 nf 4 m 1 conn_gates 1 full_metal 1
-
-    box $ld2_x $ld2_y $ld2_x $ld2_y
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld2 w 16.0 l 0.50 nf 4 m 1 conn_gates 1 full_metal 1
-
-    # -------------------------------------------------------------------------
-    # Hardcoded pin positions (lambda) using placement offset + device offsets.
-    # Try pin_xy first; if it fails (degenerate bbox), use hardcoded fallback.
-    # -------------------------------------------------------------------------
-    proc get_pin_or_hc {inst pin_candidates hc_x hc_y} {
-        set r [pin_xy $inst $pin_candidates]
-        if {$r ne "" && [lindex $r 0] > 10} {
-            # Additional sanity: x must be > 10 lambda (not degenerate)
-            return $r
-        }
-        return [list $hc_x $hc_y]
-    }
-
-    # NFET offsets from placement: S1=(147,897), D2=(226,897), G=(107,1724), B=(226,0)
-    # M_tail (placed at x=1000, y=200)
-    set td_x [lindex [get_pin_or_hc M_tail {D2} [expr {$tail_x+226}] [expr {$tail_y+897}]] 0]
-    set td_y [lindex [get_pin_or_hc M_tail {D2} [expr {$tail_x+226}] [expr {$tail_y+897}]] 1]
-    set ts_x [lindex [get_pin_or_hc M_tail {S1} [expr {$tail_x+147}] [expr {$tail_y+897}]] 0]
-    set ts_y [lindex [get_pin_or_hc M_tail {S1} [expr {$tail_x+147}] [expr {$tail_y+897}]] 1]
-    set tg_x [lindex [get_pin_or_hc M_tail {G}  [expr {$tail_x+107}] [expr {$tail_y+1724}]] 0]
-    set tg_y [lindex [get_pin_or_hc M_tail {G}  [expr {$tail_x+107}] [expr {$tail_y+1724}]] 1]
-    set tb_x [lindex [get_pin_or_hc M_tail {B}  [expr {$tail_x+226}] [expr {$tail_y+0}]] 0]
-    set tb_y [lindex [get_pin_or_hc M_tail {B}  [expr {$tail_x+226}] [expr {$tail_y+0}]] 1]
-
-    # M_in1 (placed at x=300, y=2200)
-    set i1s_x [lindex [get_pin_or_hc M_in1 {S1} [expr {$in1_x+147}] [expr {$in1_y+897}]] 0]
-    set i1s_y [lindex [get_pin_or_hc M_in1 {S1} [expr {$in1_x+147}] [expr {$in1_y+897}]] 1]
-    set i1d_x [lindex [get_pin_or_hc M_in1 {D2} [expr {$in1_x+226}] [expr {$in1_y+897}]] 0]
-    set i1d_y [lindex [get_pin_or_hc M_in1 {D2} [expr {$in1_x+226}] [expr {$in1_y+897}]] 1]
-    set i1g_x [lindex [get_pin_or_hc M_in1 {G}  [expr {$in1_x+107}] [expr {$in1_y+1724}]] 0]
-    set i1g_y [lindex [get_pin_or_hc M_in1 {G}  [expr {$in1_x+107}] [expr {$in1_y+1724}]] 1]
-    set i1b_x [lindex [get_pin_or_hc M_in1 {B}  [expr {$in1_x+226}] [expr {$in1_y+0}]] 0]
-    set i1b_y [lindex [get_pin_or_hc M_in1 {B}  [expr {$in1_x+226}] [expr {$in1_y+0}]] 1]
-
-    # M_in2 (placed at x=1700, y=2200)
-    set i2s_x [lindex [get_pin_or_hc M_in2 {S1} [expr {$in2_x+147}] [expr {$in2_y+897}]] 0]
-    set i2s_y [lindex [get_pin_or_hc M_in2 {S1} [expr {$in2_x+147}] [expr {$in2_y+897}]] 1]
-    set i2d_x [lindex [get_pin_or_hc M_in2 {D2} [expr {$in2_x+226}] [expr {$in2_y+897}]] 0]
-    set i2d_y [lindex [get_pin_or_hc M_in2 {D2} [expr {$in2_x+226}] [expr {$in2_y+897}]] 1]
-    set i2g_x [lindex [get_pin_or_hc M_in2 {G}  [expr {$in2_x+107}] [expr {$in2_y+1724}]] 0]
-    set i2g_y [lindex [get_pin_or_hc M_in2 {G}  [expr {$in2_x+107}] [expr {$in2_y+1724}]] 1]
-    set i2b_x [lindex [get_pin_or_hc M_in2 {B}  [expr {$in2_x+226}] [expr {$in2_y+0}]] 0]
-    set i2b_y [lindex [get_pin_or_hc M_in2 {B}  [expr {$in2_x+226}] [expr {$in2_y+0}]] 1]
-
-    # PFET offsets from placement: S1=(146,901), D2=(225,901), G=(107,1733), B=(225,0)
-    # M_ld1 (placed at x=300, y=4200)
-    set l1s_x [lindex [get_pin_or_hc M_ld1 {S1} [expr {$ld1_x+146}] [expr {$ld1_y+901}]] 0]
-    set l1s_y [lindex [get_pin_or_hc M_ld1 {S1} [expr {$ld1_x+146}] [expr {$ld1_y+901}]] 1]
-    set l1d_x [lindex [get_pin_or_hc M_ld1 {D2} [expr {$ld1_x+225}] [expr {$ld1_y+901}]] 0]
-    set l1d_y [lindex [get_pin_or_hc M_ld1 {D2} [expr {$ld1_x+225}] [expr {$ld1_y+901}]] 1]
-    set l1g_x [lindex [get_pin_or_hc M_ld1 {G}  [expr {$ld1_x+107}] [expr {$ld1_y+1733}]] 0]
-    set l1g_y [lindex [get_pin_or_hc M_ld1 {G}  [expr {$ld1_x+107}] [expr {$ld1_y+1733}]] 1]
-    # B is at BOTTOM of PFET (y=yplace+0), NOT top
-    set l1b_x [lindex [get_pin_or_hc M_ld1 {B}  [expr {$ld1_x+225}] [expr {$ld1_y+0}]] 0]
-    set l1b_y [lindex [get_pin_or_hc M_ld1 {B}  [expr {$ld1_x+225}] [expr {$ld1_y+0}]] 1]
-
-    # M_ld2 (placed at x=1700, y=4200)
-    set l2s_x [lindex [get_pin_or_hc M_ld2 {S1} [expr {$ld2_x+146}] [expr {$ld2_y+901}]] 0]
-    set l2s_y [lindex [get_pin_or_hc M_ld2 {S1} [expr {$ld2_x+146}] [expr {$ld2_y+901}]] 1]
-    set l2d_x [lindex [get_pin_or_hc M_ld2 {D2} [expr {$ld2_x+225}] [expr {$ld2_y+901}]] 0]
-    set l2d_y [lindex [get_pin_or_hc M_ld2 {D2} [expr {$ld2_x+225}] [expr {$ld2_y+901}]] 1]
-    set l2g_x [lindex [get_pin_or_hc M_ld2 {G}  [expr {$ld2_x+107}] [expr {$ld2_y+1733}]] 0]
-    set l2g_y [lindex [get_pin_or_hc M_ld2 {G}  [expr {$ld2_x+107}] [expr {$ld2_y+1733}]] 1]
-    set l2b_x [lindex [get_pin_or_hc M_ld2 {B}  [expr {$ld2_x+225}] [expr {$ld2_y+0}]] 0]
-    set l2b_y [lindex [get_pin_or_hc M_ld2 {B}  [expr {$ld2_x+225}] [expr {$ld2_y+0}]] 1]
-
-    puts "DEBUG tail S=($ts_x,$ts_y) D=($td_x,$td_y) G=($tg_x,$tg_y) B=($tb_x,$tb_y)"
-    puts "DEBUG in1  S=($i1s_x,$i1s_y) D=($i1d_x,$i1d_y)"
-    puts "DEBUG ld1  S=($l1s_x,$l1s_y) D=($l1d_x,$l1d_y) G=($l1g_x,$l1g_y) B=($l1b_x,$l1b_y)"
-    puts "DEBUG ld2  S=($l2s_x,$l2s_y) D=($l2d_x,$l2d_y) G=($l2g_x,$l2g_y) B=($l2b_x,$l2b_y)"
-
-    # -------------------------------------------------------------------------
-    # Finger strapping: connect multi-finger contacts on each FET.
-    # NMOS: source goes DOWN (s_off=-80), drain goes UP (d_off=+80)
-    # PFET: source goes UP (s_off=+80), drain goes DOWN (d_off=-80)
-    # For PFET, S1 is at MIDDLE height (y=901 rel), not top. So +80 strap goes
-    # to y=981 (rel) and the separate vdda connect brings it to y=6160.
-    # Additional S finger (S3) at x=Sx+158; additional D fingers at Dx-158, Dx+158.
-    # -------------------------------------------------------------------------
-    foreach {sx sy dx dy s_off d_off} [list \
-        $ts_x  $ts_y  $td_x  $td_y  -80  80 \
-        $i1s_x $i1s_y $i1d_x $i1d_y -80  80 \
-        $i2s_x $i2s_y $i2d_x $i2d_y -80  80 \
-        $l1s_x $l1s_y $l1d_x $l1d_y  80 -80 \
-        $l2s_x $l2s_y $l2d_x $l2d_y  80 -80] {
+    # Strap nf=4 FETs (pitch 109 lambda: D0=S1-109, S1, D2=S1+109, S3=S1+218, D4=S1+327)
+    foreach {inst bx by s_off d_off} [list \
+        M_tail $tail_x $tail_y -80  80 \
+        M_outn $outn_x $outn_y -80  80 \
+        M_in1  $in1_x  $in1_y  -80  80 \
+        M_in2  $in2_x  $in2_y  -80  80 \
+        M_ld1  $ld1_x  $ld1_y   80 -80 \
+        M_ld2  $ld2_x  $ld2_y   80 -80] {
+        lassign [pin_xy $inst {S1}] sx sy
+        lassign [pin_xy $inst {D2}] dx dy
         set sy_s [expr {int($sy) + $s_off}]
-        drop_via1 $sx $sy; route_v_m2 $sx $sy $sy_s
-        drop_via1 [expr {$sx + 158}] $sy; route_v_m2 [expr {$sx + 158}] $sy $sy_s
-        box [expr {int($sx)-15}] [expr {$sy_s-15}] [expr {int($sx)+158+15}] [expr {$sy_s+15}]; paint met2
-
         set dy_s [expr {int($dy) + $d_off}]
-        drop_via1 [expr {$dx - 158}] $dy; route_v_m2 [expr {$dx - 158}] $dy $dy_s
+        drop_via1 $sx $sy; route_v_m2 $sx $sy $sy_s
+        drop_via1 [expr {int($sx) + 218}] $sy; route_v_m2 [expr {int($sx) + 218}] $sy $sy_s
+        box [expr {int($sx)-15}] [expr {$sy_s-15}] [expr {int($sx)+218+15}] [expr {$sy_s+15}]; paint met2
+
+        drop_via1 [expr {int($dx) - 218}] $dy; route_v_m2 [expr {int($dx) - 218}] $dy $dy_s
         drop_via1 $dx $dy; route_v_m2 $dx $dy $dy_s
-        drop_via1 [expr {$dx + 158}] $dy; route_v_m2 [expr {$dx + 158}] $dy $dy_s
-        box [expr {int($dx)-158-15}] [expr {$dy_s-15}] [expr {int($dx)+158+15}] [expr {$dy_s+15}]; paint met2
+        drop_via1 [expr {int($dx) + 218}] $dy; route_v_m2 [expr {int($dx) + 218}] $dy $dy_s
+        box [expr {int($dx)-218-15}] [expr {$dy_s-15}] [expr {int($dx)+218+15}] [expr {$dy_s+15}]; paint met2
     }
 
-    # =========================================================================
-    # Power rails
-    # =========================================================================
+    # Strap nf=6 M_outp (S1, S3=S1+218, S5=S1+436; D0=D2-218, D2, D4=D2+218, D6=D2+436)
+    lassign [pin_xy M_outp {S1}] ops_x ops_y
+    lassign [pin_xy M_outp {D2}] opd_x opd_y
+    set opsy_s [expr {int($ops_y) + 80}]
+    set opdy_s [expr {int($opd_y) - 80}]
+    foreach sx_o [list $ops_x [expr {int($ops_x)+218}] [expr {int($ops_x)+436}]] {
+        drop_via1 $sx_o $ops_y; route_v_m2 $sx_o $ops_y $opsy_s
+    }
+    box [expr {int($ops_x)-15}] [expr {$opsy_s-15}] [expr {int($ops_x)+436+15}] [expr {$opsy_s+15}]; paint met2
+    foreach dx_o [list [expr {int($opd_x)-218}] $opd_x [expr {int($opd_x)+218}] [expr {int($opd_x)+436}]] {
+        drop_via1 $dx_o $opd_y; route_v_m2 $dx_o $opd_y $opdy_s
+    }
+    box [expr {int($opd_x)-218-15}] [expr {$opdy_s-15}] [expr {int($opd_x)+436+15}] [expr {$opdy_s+15}]; paint met2
 
-    # 1. VSSA rail (y=60) — NMOS sources and bodies
+    # Pin coordinates
+    lassign [pin_xy M_tail {S1}] ts_x ts_y; lassign [pin_xy M_tail {D2}] td_x td_y
+    lassign [pin_xy M_tail {G}]  tg_x tg_y; lassign [pin_xy M_tail {B}]  tb_x tb_y
+    lassign [pin_xy M_outn {S1}] ons_x ons_y; lassign [pin_xy M_outn {D2}] ond_x ond_y
+    lassign [pin_xy M_outn {G}]  ong_x ong_y; lassign [pin_xy M_outn {B}]  onb_x onb_y
+    lassign [pin_xy M_in1  {S1}] i1s_x i1s_y; lassign [pin_xy M_in1  {D2}] i1d_x i1d_y
+    lassign [pin_xy M_in1  {G}]  i1g_x i1g_y; lassign [pin_xy M_in1  {B}]  i1b_x i1b_y
+    lassign [pin_xy M_in2  {S1}] i2s_x i2s_y; lassign [pin_xy M_in2  {D2}] i2d_x i2d_y
+    lassign [pin_xy M_in2  {G}]  i2g_x i2g_y; lassign [pin_xy M_in2  {B}]  i2b_x i2b_y
+    lassign [pin_xy M_ld1  {S1}] l1s_x l1s_y; lassign [pin_xy M_ld1  {D2}] l1d_x l1d_y
+    lassign [pin_xy M_ld1  {G}]  l1g_x l1g_y; lassign [pin_xy M_ld1  {B}]  l1b_x l1b_y
+    lassign [pin_xy M_ld2  {S1}] l2s_x l2s_y; lassign [pin_xy M_ld2  {D2}] l2d_x l2d_y
+    lassign [pin_xy M_ld2  {G}]  l2g_x l2g_y; lassign [pin_xy M_ld2  {B}]  l2b_x l2b_y
+    lassign [pin_xy M_outp {G}]  opg_x opg_y; lassign [pin_xy M_outp {B}]  opb_x opb_y
+    lassign [pin_xy C_c    {C1}] cc1_x cc1_y; lassign [pin_xy C_c    {C2}] cc2_x cc2_y
+
+    # 1. VSSA rail (y=60)
     route_h_m3 0 1800 60 120
     label vssa FreeSans 0.3 0 0 0 c met3; port make 1
-    connect_to_hbus $ts_x $ts_y 900 60
-    drop_viali $tb_x $tb_y;  connect_to_hbus $tb_x $tb_y 900 60
-    drop_viali $i1b_x $i1b_y; connect_to_hbus $i1b_x $i1b_y 450 60
-    drop_viali $i2b_x $i2b_y; connect_to_hbus $i2b_x $i2b_y 1300 60
+    # M_tail.S (y=416) & M_outn.S (y=416) down to y=60
+    drop_via2 [expr {int($ts_x)}] [expr {int($ts_y)-80}]; route_v_m2 [expr {int($ts_x)}] [expr {int($ts_y)-80}] 60; drop_via2 [expr {int($ts_x)}] 60
+    drop_via2 [expr {int($ons_x)}] [expr {int($ons_y)-80}]; route_v_m2 [expr {int($ons_x)}] [expr {int($ons_y)-80}] 60; drop_via2 [expr {int($ons_x)}] 60
+    # Body taps for M_tail, M_outn (y=200) & M_in1, M_in2 (y=1400) via dedicated met2/met4 channels
+    foreach {bx by cx} [list $tb_x $tb_y 360 $onb_x $onb_y 1240] {
+        drop_viali $bx $by
+        box [expr {min(int($bx),$cx)-19}] [expr {int($by)-19}] [expr {max(int($bx),$cx)+19}] [expr {int($by)+19}]; paint met1
+        drop_via1 $cx $by; route_v_m2 $cx $by 60; drop_via2 $cx 60
+    }
+    foreach {bx by cx} [list $i1b_x $i1b_y 110 $i2b_x $i2b_y 940] {
+        drop_viali $bx $by
+        box [expr {min(int($bx),$cx)-19}] [expr {int($by)-19}] [expr {max(int($bx),$cx)+19}] [expr {int($by)+19}]; paint met1
+        drop_via1 $cx $by; drop_via2 $cx $by; drop_via3 $cx $by
+        box [expr {$cx-20}] 60 [expr {$cx+20}] [expr {int($by)+20}]; paint met4
+        drop_via3 $cx 60; drop_via2 $cx 60
+    }
 
-    # 2. VDDA rail (y=6160) — PFET sources AND bodies
+    # 2. VDDA rail (y=6160)
     route_h_m3 0 1800 6160 120
     label vdda FreeSans 0.3 0 0 0 c met3; port make 2
+    # M_outp.S (y=4781) directly up on met2 at x=300
+    route_v_m2 300 [expr {int($ops_y)+80}] 6160; drop_via2 300 6160
+    # M_ld1.S (y=2981) -> met4 at x=240 up to y=6160 (avoids M_outp met2 straps)
+    drop_via2 296 [expr {int($l1s_y)+80}]; route_h_m3 240 296 [expr {int($l1s_y)+80}]
+    drop_via3 240 [expr {int($l1s_y)+80}]; box 220 [expr {int($l1s_y)+60}] 260 6180; paint met4
+    drop_via3 240 6160; drop_via2 240 6160
+    # M_ld2.S (y=2981) -> met4 at x=960 up to y=6160 (avoids C_c)
+    drop_via2 1176 [expr {int($l2s_y)+80}]; route_h_m3 960 1176 [expr {int($l2s_y)+80}]
+    drop_via3 960 [expr {int($l2s_y)+80}]; box 940 [expr {int($l2s_y)+60}] 980 6180; paint met4
+    drop_via3 960 6160; drop_via2 960 6160
+    # Body taps for M_ld1 (y=2600), M_ld2 (y=2600), M_outp (y=4300) via met4 at x=20, 880, 60
+    foreach {bx by col} [list $l1b_x $l1b_y 20 $l2b_x $l2b_y 880 $opb_x $opb_y 60] {
+        drop_viali $bx $by
+        box [expr {min($col,int($bx))-19}] [expr {int($by)-19}] [expr {max($col,int($bx))+19}] [expr {int($by)+19}]; paint met1
+        drop_via1 $col $by; drop_via2 $col $by; drop_via3 $col $by
+        box [expr {$col-20}] [expr {int($by)-20}] [expr {$col+20}] 6180; paint met4
+        drop_via3 $col 6160; drop_via2 $col 6160
+    }
 
-    # PFET source (S1 at y≈5101): route via met2 UP to y=6160
-    connect_to_hbus $l1s_x $l1s_y 450  6160
-    connect_to_hbus $l2s_x $l2s_y 1300 6160
-    # Also connect S3 (second source group at Sx+158) to vdda
-    connect_to_hbus [expr {$l1s_x + 158}] $l1s_y 450  6160
-    connect_to_hbus [expr {$l2s_x + 158}] $l2s_y 1300 6160
+    # 3. n_tail bus (y=1100): M_tail.D (y=576) -> M_in1.S (y=1616), M_in2.S (y=1616)
+    route_h_m3 297 1177 1100
+    route_v_m2 406 [expr {int($td_y)+80}] 1100; drop_via2 406 1100
+    route_v_m2 297 [expr {int($i1s_y)-80}] 1100; drop_via2 297 1100
+    route_v_m2 1177 [expr {int($i2s_y)-80}] 1100; drop_via2 1177 1100
 
-    # PFET body (B at BOTTOM: y=4200): route LEFT on met1 to clear column, then UP on met2 to vdda rail
-    set l1b_col 180
-    set l2b_col 980
-    drop_viali $l1b_x $l1b_y
-    box [expr {$l1b_col-15}] [expr {int($l1b_y)-15}] [expr {int($l1b_x)+15}] [expr {int($l1b_y)+15}]; paint met1
-    drop_via1 $l1b_col $l1b_y
-    route_v_m2 $l1b_col $l1b_y 6160
-    drop_via2 $l1b_col 6160
+    # 4. n_d1 bus (y=2350): M_in1.D (y=1776) -> M_ld1.D (y=2821), M_ld1.G (y=3133), M_ld2.G (y=3133)
+    route_h_m3 160 960 2350
+    route_v_m2 406 [expr {int($i1d_y)+80}] 2350; drop_via2 406 2350
+    route_v_m2 405 [expr {int($l1d_y)-80}] 2350; drop_via2 405 2350
+    # M_ld1.G -> left to x=160 on met2, down to y=2350
+    drop_via1 $l1g_x $l1g_y
+    box 145 [expr {int($l1g_y)-15}] [expr {int($l1g_x)+15}] [expr {int($l1g_y)+15}]; paint met2
+    route_v_m2 160 $l1g_y 2350; drop_via2 160 2350
+    # M_ld2.G -> left to x=960 on met2, down to y=2350
+    drop_via1 $l2g_x $l2g_y
+    box 945 [expr {int($l2g_y)-15}] [expr {int($l2g_x)+15}] [expr {int($l2g_y)+15}]; paint met2
+    route_v_m2 960 $l2g_y 2350; drop_via2 960 2350
 
-    drop_viali $l2b_x $l2b_y
-    box [expr {$l2b_col-15}] [expr {int($l2b_y)-15}] [expr {int($l2b_x)+15}] [expr {int($l2b_y)+15}]; paint met1
-    drop_via1 $l2b_col $l2b_y
-    route_v_m2 $l2b_col $l2b_y 6160
-    drop_via2 $l2b_col 6160
+    # 5. n_s1 bus (y=3500): M_in2.D (y=1776) -> M_ld2.D (y=2821), M_outp.G (y=5033), C_c.C1 (met4)
+    route_h_m3 1020 1600 3500
+    # M_in2.D (x=1286..1504, y=1776) -> right to x=1600, up to y=3500
+    box 1500 [expr {int($i2d_y)+80-15}] 1615 [expr {int($i2d_y)+80+15}]; paint met2
+    route_v_m2 1600 [expr {int($i2d_y)+80}] 3500; drop_via2 1600 3500
+    # M_ld2.D (x=1067..1503, y=2821) -> right to x=1600 (joins n_s1 riser!)
+    box 1500 [expr {int($l2d_y)-80-15}] 1615 [expr {int($l2d_y)-80+15}]; paint met2
+    # M_outp.G (y=5033) -> met3 right to x=1020 (jumps over M_outp.S met2@x=300), down on met2 to y=3500
+    drop_via1 $opg_x $opg_y; drop_via2 $opg_x $opg_y
+    route_h_m3 $opg_x 1020 $opg_y
+    drop_via2 1020 $opg_y; route_v_m2 1020 $opg_y 3500; drop_via2 1020 3500
+    # C_c.C1 (met4) -> down on met4 to y=3500, via3 + via2
+    drop_via2 $cc1_x 3500; drop_via3 $cc1_x 3500
+    box [expr {int($cc1_x)-20}] 3480 [expr {int($cc1_x)+20}] [expr {int($cc1_y)+20}]; paint met4
 
-    # 3. n_tail bus (y=2050): M_tail.D → M_in1.S, M_in2.S
-    connect_to_hbus $td_x  $td_y  900 2050
-    connect_to_hbus $i1s_x $i1s_y 900 2050
-    connect_to_hbus $i2s_x $i2s_y 900 2050
-
-    # 4. n_d1 bus (y=4080): M_in1.D → M_ld1.D, M_ld1.G, M_ld2.G (diode-connected load)
-    connect_to_hbus $i1d_x $i1d_y 450 4080
-    connect_to_hbus $l1d_x $l1d_y 450 4080
-    drop_via1 $l1g_x $l1g_y; drop_via2 $l1g_x $l1g_y
-    route_h_m3 100 $l1g_x $l1g_y
-    drop_via2 100 $l1g_y; route_v_m2 100 $l1g_y 4080; drop_via2 100 4080
-    route_h_m3 100 450 4080
-
-    drop_via1 $l2g_x $l2g_y; drop_via2 $l2g_x $l2g_y
-    route_h_m3 900 $l2g_x $l2g_y
-    drop_via2 900 $l2g_y; route_v_m2 900 $l2g_y 4080; drop_via2 900 4080
-    route_h_m3 900 450 4080
-
-    # 5. out bus (y=3920): M_in2.D → M_ld2.D → port
-    connect_to_hbus $i2d_x $i2d_y 1740 3920
-    connect_to_hbus $l2d_x $l2d_y 1740 3920
+    # 6. out bus (y=3920): M_outp.D (y=4621) + M_outn.D (y=576) + C_c.C2 -> port out (1800, 3920)
+    route_h_m3 405 1800 3920
+    route_v_m2 405 [expr {int($opd_y)-80}] 3920; drop_via2 405 3920
+    # M_outn.D (x=1068..1504, y=576) -> right to x=1760, up to y=3920
+    box 1500 [expr {int($ond_y)+80-15}] 1775 [expr {int($ond_y)+80+15}]; paint met2
+    route_v_m2 1760 [expr {int($ond_y)+80}] 3920; drop_via2 1760 3920
+    # C_c.C2 (met3) -> drop via2, down on met2 to y=3920
+    drop_via2 $cc2_x $cc2_y; route_v_m2 $cc2_x $cc2_y 3920; drop_via2 $cc2_x 3920
     box 1680 3860 1800 3980; paint met3
     label out FreeSans 0.25 0 0 0 c met3; port make 6
 
-    # 6. Signal ports (route inn/inp horizontally at y=3720 so met3 ports don't touch out at y=3920)
-    connect_to_hbus $i1g_x $i1g_y 60 3720
+    # 7. Signal ports: inn (0,3720) -> M_in1.G, inp (1800,3720) -> M_in2.G, vbias (0,1900) -> M_tail.G + M_outn.G
+    # inn -> x=80 met2 down to M_in1.G (242.5, 1924)
     box 0 3660 120 3780; paint met3
     label inn FreeSans 0.25 0 0 0 c met3; port make 3
+    drop_via2 90 3720; route_v_m2 90 3720 $i1g_y
+    drop_via1 $i1g_x $i1g_y
+    box 75 [expr {int($i1g_y)-15}] [expr {int($i1g_x)+15}] [expr {int($i1g_y)+15}]; paint met2
 
-    connect_to_hbus $i2g_x $i2g_y 1740 3720
+    # inp -> x=1700 met2 down to M_in2.G (1122.5, 1924) via met3 jump over x=1600
     box 1680 3660 1800 3780; paint met3
     label inp FreeSans 0.25 0 0 0 c met3; port make 4
+    drop_via2 1700 3720; route_v_m2 1700 3720 $i2g_y; drop_via2 1700 $i2g_y
+    route_h_m3 $i2g_x 1700 $i2g_y
+    drop_via2 $i2g_x $i2g_y; drop_via1 $i2g_x $i2g_y
 
-    connect_to_hbus $tg_x $tg_y 60 1900
+    # vbias -> x=40 met2 down to y=724, met3 right to M_tail.G + M_outn.G (jumps over M_tail.D met2@x=406)
     box 0 1840 120 1960; paint met3
     label vbias FreeSans 0.25 0 0 0 c met3; port make 5
+    drop_via2 40 1900; route_v_m2 40 1900 $tg_y; drop_via2 40 $tg_y
+    route_h_m3 40 $ong_x $tg_y
+    drop_via2 $tg_x $tg_y; drop_via1 $tg_x $tg_y
+    drop_via2 $ong_x $ong_y; drop_via1 $ong_x $ong_y
 
     drc check; drc catchup
     puts "=== ota_3v3 DRC count: [drc count] ==="
@@ -369,89 +368,62 @@ proc build_ota_3v3 {} {
 # ============================================================================
 proc build_dac_1b_3v3 {} {
     # Flush stale cells
-    foreach cname {dac_1b_3v3 M_n1 M_n2 M_p1 M_p2 M_dn M_dp R_lpf1 R_lpf2 C_lpf1 C_lpf2} {
+    file delete -force /home/dishan0701/ADC_DAC/magic/dac_1b_3v3.mag /home/dishan0701/ADC_DAC/magic/dac_1b_3v3.ext
+    foreach cname {dac_1b_3v3 ls_lv2hv_1v8_3v3 M_dn M_dp M_dn2 M_dp2 R_lpf1 R_lpf2 C_lpf1 C_lpf2} {
         catch {cellname delete $cname -force}
     }
     load dac_1b_3v3 -force
     box 0 0 0 0
 
-    # Layout floorplan (lambda):
-    #  Col 0 x=200: M_n1(nfet nf=2 w=6)  Col 1 x=900:  M_n2(nfet nf=2 w=6)
-    #  Col 2 x=1600: M_dn(nfet nf=2 w=4)
-    #  Col 0 x=200: M_p1(pfet nf=2 w=3)  Col 1 x=900:  M_p2(pfet nf=2 w=3) [y=1600 row]
-    #  Col 2 x=1600: M_dp(pfet nf=2 w=10)
-    #  Resistors: R_lpf1 x=2500, R_lpf2 x=3100  Caps: C_lpf1 x=3700, C_lpf2 x=6200
+    # 1.8V -> 3.3V cross-coupled level shifter (bbox ~ -40..2200 x 20..1720 relative)
+    box 120 100 120 100
+    getcell /home/dishan0701/ADC_DAC/magic/ls_lv2hv_1v8_3v3.mag
 
-    # NFET nf=2 placement offsets (from nf2_pins measurements at y=0):
-    #   S: (+147, +397), D: (+226, +397), G: (+107, +924), B: (+147, +0)
-    # PFET nf=2 placement offsets (from nf2_pins at y=0):
-    #   S: (+147, +401), D: (+226, +401), G: (+107, +933), B: (+147, +0)
-
-    # Row 0 NMOS at y=220 (450 lambda pitch)
-    set n1x 200;  set ny 220
-    set n2x 650
-    set dnx 1100
-    box $n1x $ny $n1x $ny
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_n1 w 6.0 l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
-    box $n2x $ny $n2x $ny
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_n2 w 6.0 l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
+    # Driver stage 1 (M_dn/M_dp at x=2500) + stage 2 (M_dn2/M_dp2 at x=3050)
+    set dnx  2500; set dn2x 3050; set ny 220
+    set dpx  2500; set dp2x 3050; set py 1300
     box $dnx $ny $dnx $ny
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_dn w 4.0 l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
-
-    # Row 1 PMOS at y=1300 — M_p1/M_p2 nf=2 w=3.0, M_dp nf=2 w=10.0
-    set p1x 200;  set py 1300
-    set p2x 650
-    set dpx 1100
-    box $p1x $py $p1x $py
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_p1 w 3.0 l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
-    box $p2x $py $p2x $py
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_p2 w 3.0 l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_dn  w 2.0  l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
+    box $dn2x $ny $dn2x $ny
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_dn2 w 2.0  l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
     box $dpx $py $dpx $py
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_dp w 10.0 l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_dp  w 5.0  l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
+    box $dp2x $py $dp2x $py
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_dp2 w 5.0  l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
+    # Merge M_dp and M_dp2 nwells (both on vdda) to avoid nwell.2a spacing
+    box 2400 1200 3400 2200; paint nwell
 
-    # Resistors (packed at x=1650 and x=2050, y=250)
-    set r1x 1650; set r2x 2050; set ry 250
+    # Resistors (packed at x=3650 and x=4050, y=250)
+    set r1x 3650; set r2x 4050; set ry 250
     box $r1x $ry $r1x $ry
     magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 R_lpf1 w 0.69 l 20.0 m 1
     box $r2x $ry $r2x $ry
     magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 R_lpf2 w 0.69 l 20.0 m 1
 
-    # MiM caps (packed at x=2450 and x=4850, y=250)
-    set c1x 2450; set c2x 4850; set cy 250
+    # MiM caps (packed at x=4450 and x=6850, y=250)
+    set c1x 4450; set c2x 6850; set cy 250
     box $c1x $cy $c1x $cy
     magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_lpf1 w 20.0 l 20.0 mf 1
     box $c2x $cy $c2x $cy
     magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_lpf2 w 20.0 l 20.0 mf 1
 
-    # --- Gather pin coordinates via nf2_pins (all transistors now nf=2) ---
-    lassign [nf2_pins M_n1 nfet] n1s_x n1s_y n1d_x n1d_y n1g_x n1g_y n1b_x n1b_y
-    lassign [nf2_pins M_n2 nfet] n2s_x n2s_y n2d_x n2d_y n2g_x n2g_y n2b_x n2b_y
-    lassign [nf2_pins M_dn nfet] dns_x dns_y dnd_x dnd_y dng_x dng_y dnb_x dnb_y
-    lassign [nf2_pins M_p1 pfet] p1s_x p1s_y p1d_x p1d_y p1g_x p1g_y p1b_x p1b_y
-    lassign [nf2_pins M_p2 pfet] p2s_x p2s_y p2d_x p2d_y p2g_x p2g_y p2b_x p2b_y
-    lassign [nf2_pins M_dp pfet] dps_x dps_y dpd_x dpd_y dpg_x dpg_y dpb_x dpb_y
+    # Gather pin coordinates
+    lassign [nf2_pins M_dn  nfet] dns_x  dns_y  dnd_x  dnd_y  dng_x  dng_y  dnb_x  dnb_y
+    lassign [nf2_pins M_dn2 nfet] dn2s_x dn2s_y dn2d_x dn2d_y dn2g_x dn2g_y dn2b_x dn2b_y
+    lassign [nf2_pins M_dp  pfet] dps_x  dps_y  dpd_x  dpd_y  dpg_x  dpg_y  dpb_x  dpb_y
+    lassign [nf2_pins M_dp2 pfet] dp2s_x dp2s_y dp2d_x dp2d_y dp2g_x dp2g_y dp2b_x dp2b_y
 
-    # Resistor terminals: R1=top, R2=bottom, B=body
-    lassign [pin_xy R_lpf1 {R1}] r1t_x r1t_y
-    lassign [pin_xy R_lpf1 {R2}] r1b_x r1b_y
-    lassign [pin_xy R_lpf1 {B}]  r1bdy_x r1bdy_y
-    lassign [pin_xy R_lpf2 {R1}] r2t_x r2t_y
-    lassign [pin_xy R_lpf2 {R2}] r2b_x r2b_y
-    lassign [pin_xy R_lpf2 {B}]  r2bdy_x r2bdy_y
-    # MiM caps: C1=top-plate, C2=bottom-plate
-    lassign [pin_xy C_lpf1 {C1}] c1t_x c1t_y
-    lassign [pin_xy C_lpf1 {C2}] c1b_x c1b_y
-    lassign [pin_xy C_lpf2 {C1}] c2t_x c2t_y
-    lassign [pin_xy C_lpf2 {C2}] c2b_x c2b_y
+    lassign [pin_xy R_lpf1 {R1}] r1t_x r1t_y; lassign [pin_xy R_lpf1 {R2}] r1b_x r1b_y; lassign [pin_xy R_lpf1 {B}] r1bdy_x r1bdy_y
+    lassign [pin_xy R_lpf2 {R1}] r2t_x r2t_y; lassign [pin_xy R_lpf2 {R2}] r2b_x r2b_y; lassign [pin_xy R_lpf2 {B}] r2bdy_x r2bdy_y
+    lassign [pin_xy C_lpf1 {C1}] c1t_x c1t_y; lassign [pin_xy C_lpf1 {C2}] c1b_x c1b_y
+    lassign [pin_xy C_lpf2 {C1}] c2t_x c2t_y; lassign [pin_xy C_lpf2 {C2}] c2b_x c2b_y
 
-    # --- Strap nf=2 drain fingers (D0 at Sx-79, D2 at Sx+79) on met2 ---
+    # Strap nf=2 drain fingers on met2
     foreach {sx sy d_off} [list \
-        $n1s_x $n1s_y  80 \
-        $n2s_x $n2s_y  80 \
-        $dns_x $dns_y  80 \
-        $p1s_x $p1s_y -80 \
-        $p2s_x $p2s_y -80 \
-        $dps_x $dps_y -80] {
+        $dns_x  $dns_y   80 \
+        $dn2s_x $dn2s_y  80 \
+        $dps_x  $dps_y  -80 \
+        $dp2s_x $dp2s_y -80] {
         set d0x [expr {int($sx) - 79}]; set d2x [expr {int($sx) + 79}]
         set dy_strap [expr {int($sy) + $d_off}]
         drop_via1 $d0x $sy; route_v_m2 $d0x $sy $dy_strap
@@ -459,43 +431,48 @@ proc build_dac_1b_3v3 {} {
         box [expr {$d0x-15}] [expr {$dy_strap-15}] [expr {$d2x+15}] [expr {$dy_strap+15}]; paint met2
     }
 
-    # --- Power rails: vssa y=60, vdda y=2960 ---
+    # Power rails: vssa y=60, vdda y=2960 (width 9150)
     set yvss 60
     set yvdd 2960
-    route_h_m3 0 7150 $yvss 120; label vssa FreeSans 0.3 0 0 0 c met3; port make 1
-    route_h_m3 0 7150 $yvdd 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 2
+    route_h_m3 0 9150 $yvss 120; label vssa FreeSans 0.3 0 0 0 c met3; port make 1
+    route_h_m3 0 9150 $yvdd 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 2
 
-    # --- NMOS sources and bodies → VSSA (drop_viali needed for body li1→met1) ---
-    foreach {px py} [list $n1s_x $n1s_y $n2s_x $n2s_y $dns_x $dns_y] {
+    # Connect ls_lv2hv_1v8_3v3 power pins (placed at 120, 100):
+    # vssa at (200, 160) -> yvss=60 on met3
+    box 140 60 260 200; paint met3
+    # vdda at (1000, 1780) -> met4 up to yvdd=2960
+    drop_via3 1000 1780; box 970 1760 1030 2980; paint met4
+    drop_via3 1000 $yvdd
+    # vccd at (120..520, 1780) -> port vccd at (60, 1780) on met3
+    route_h_m3 0 160 1780 80
+    box 0 1720 120 1840; paint met3
+    label vccd FreeSans 0.25 0 0 0 c met3; port make 5
+
+    # Driver NMOS sources and bodies -> VSSA
+    foreach {px py} [list $dns_x $dns_y $dn2s_x $dn2s_y] {
         connect_to_hbus $px $py $px $yvss
     }
-    foreach {bx by} [list $n1b_x $n1b_y $n2b_x $n2b_y $dnb_x $dnb_y] {
+    foreach {bx by} [list $dnb_x $dnb_y $dn2b_x $dn2b_y] {
         drop_viali $bx $by
         connect_to_hbus $bx $by $bx $yvss
     }
 
-    # --- PMOS sources → VDDA ---
-    foreach {px py} [list $p1s_x $p1s_y $p2s_x $p2s_y $dps_x $dps_y] {
+    # Driver PMOS sources & bodies -> VDDA
+    foreach {px py} [list $dps_x $dps_y $dp2s_x $dp2s_y] {
         connect_to_hbus $px $py $px $yvdd
     }
-
-    # --- PMOS bodies → VDDA via drop_viali + met1 horizontal jog + via1→met2 up ---
-    # For nf=2 pfet, body (B) is at y = placement_y (bottom of device bbox).
-    # Jog left by 150 lambda (clears d0x-15 = sx-94) then route up to vdda rail.
-    foreach {bx by} [list $p1b_x $p1b_y $p2b_x $p2b_y $dpb_x $dpb_y] {
+    foreach {bx by} [list $dpb_x $dpb_y $dp2b_x $dp2b_y] {
         set jx [expr {int($bx) - 150}]
         drop_viali $bx $by
         box $jx [expr {int($by)-12}] [expr {int($bx)+12}] [expr {int($by)+12}]; paint met1
-        drop_via1 $jx $by
-        route_v_m2 $jx $by $yvdd
-        drop_via2 $jx $yvdd
+        drop_via1 $jx $by; route_v_m2 $jx $by $yvdd; drop_via2 $jx $yvdd
     }
 
-    # --- Resistor bodies → VSSA ---
+    # Resistor bodies -> VSSA
     if {$r1bdy_x ne ""} { drop_viali $r1bdy_x $r1bdy_y; connect_to_hbus $r1bdy_x $r1bdy_y $r1bdy_x $yvss }
     if {$r2bdy_x ne ""} { drop_viali $r2bdy_x $r2bdy_y; connect_to_hbus $r2bdy_x $r2bdy_y $r2bdy_x $yvss }
 
-    # --- Cap bottom plates → VSSA ---
+    # Cap bottom plates -> VSSA
     if {$c1b_x ne ""} {
         drop_via2 $c1b_x $c1b_y; route_v_m2 $c1b_x $c1b_y $yvss; drop_via2 $c1b_x $yvss
     }
@@ -505,94 +482,52 @@ proc build_dac_1b_3v3 {} {
         drop_via2 $c2b_jx $c2b_y; route_v_m2 $c2b_jx $c2b_y $yvss; drop_via2 $c2b_jx $yvss
     }
 
-    # =========================================================================
-    # Cross-coupled level-shifter wiring
-    # n_a bus: M_n1.D + M_p1.D + M_p2.G + M_n2.G  → met3 horizontal at yA
-    # n_b bus: M_n2.D + M_p2.D + M_p1.G + M_dn.G + M_dp.G → met3 at yB
-    # =========================================================================
-    set yA 1000
-    set yB 1140
-
-    # n_a: bring each signal up to met2 then across met3 at yA
-    # n_a anchored at n1d_x column
-    connect_to_hbus $n1d_x $n1d_y $n1d_x $yA        ;# M_n1.D → yA
-
-    # M_p1.D (PFET drain) → yA:  pfet nf2_pins D = S+79; pfet D at p1d_x,p1d_y
-    drop_via1 $p1d_x $p1d_y; route_v_m2 $p1d_x $p1d_y $yA; drop_via2 $p1d_x $yA
-    route_h_m3 $p1d_x $n1d_x $yA                     ;# met3 to anchor
-
-    # M_p2.G → yA (jog right on met3 to p2x+290 so met2 doesn't cross M_p2 drain strap)
-    set p2g_jx [expr {int($p2x) + 290}]
-    drop_via1 $p2g_x $p2g_y; drop_via2 $p2g_x $p2g_y
-    route_h_m3 $p2g_x $p2g_jx $p2g_y
-    drop_via2 $p2g_jx $p2g_y; route_v_m2 $p2g_jx $p2g_y $yA; drop_via2 $p2g_jx $yA
-    route_h_m3 $p2g_jx $n1d_x $yA                     ;# met3 to anchor
-
-    # M_n2.G → yA
-    drop_via1 $n2g_x $n2g_y; route_v_m2 $n2g_x $n2g_y $yA; drop_via2 $n2g_x $yA
-    route_h_m3 $n2g_x $n1d_x $yA                     ;# met3 to anchor
-
-    # n_b: anchored at n2d_x column
-    connect_to_hbus $n2d_x $n2d_y $n2d_x $yB        ;# M_n2.D → yB
-
-    # M_p2.D → yB
-    drop_via1 $p2d_x $p2d_y; route_v_m2 $p2d_x $p2d_y $yB; drop_via2 $p2d_x $yB
-    route_h_m3 $p2d_x $n2d_x $yB
-
-    # M_p1.G → vssa (ratioed pull-up on n_a so n_a unlatches when dac_bs_1v8=0; M_n1 w=12 overpowers M_p1 w=6)
-    set p1g_jx [expr {int($p1x) + 290}]
-    drop_via1 $p1g_x $p1g_y; drop_via2 $p1g_x $p1g_y
-    route_h_m3 $p1g_x $p1g_jx $p1g_y
-    drop_via2 $p1g_jx $p1g_y; route_v_m2 $p1g_jx $p1g_y $yvss; drop_via2 $p1g_jx $yvss
-
-    # M_dn.G → yB (NMOS driver gate)
-    drop_via1 $dng_x $dng_y; route_v_m2 $dng_x $dng_y $yB; drop_via2 $dng_x $yB
-    route_h_m3 $dng_x $n2d_x $yB
-
-    # M_dp.G → yB (PMOS driver gate; jog right to dpx+330 to clear drain strap & R_lpf1)
-    set dpg_jx [expr {int($dpx) + 330}]
+    # bs_3v3: ls.out_3v3 (2240, 840) -> met3@y=1020 -> M_dn.G + M_dp.G
+    set yBs 1020
+    drop_via2 2240 840; route_v_m2 2240 840 $yBs; drop_via2 2240 $yBs
+    route_h_m3 2240 2860 $yBs
+    drop_via1 $dng_x $dng_y; route_v_m2 $dng_x $dng_y $yBs; drop_via2 $dng_x $yBs
+    route_h_m3 $dng_x 2860 $yBs
+    set dpg_jx [expr {int($dpx) + 360}]
     drop_via1 $dpg_x $dpg_y; drop_via2 $dpg_x $dpg_y
     route_h_m3 $dpg_x $dpg_jx $dpg_y
-    drop_via2 $dpg_jx $dpg_y; route_v_m2 $dpg_jx $dpg_y $yB; drop_via2 $dpg_jx $yB
-    route_h_m3 $dpg_jx $n2d_x $yB
+    drop_via2 $dpg_jx $dpg_y; route_v_m2 $dpg_jx $dpg_y $yBs; drop_via2 $dpg_jx $yBs
 
-    # =========================================================================
-    # Push-pull driver (M_dn.D + M_dp.D) → n_drv → R_lpf1.R2 (bottom of R)
-    # =========================================================================
-    set yDrv 880
-    # M_dn.D (NFET drain) up to yDrv
-    drop_via1 $dnd_x $dnd_y; route_v_m2 $dnd_x $dnd_y $yDrv; drop_via2 $dnd_x $yDrv
-    drop_via1 $dpd_x $dpd_y; route_v_m2 $dpd_x $dpd_y $yDrv; drop_via2 $dpd_x $yDrv
-    # Connect both to R_lpf1.R2 via met3 at yDrv
+    # n_drv: M_dn.D + M_dp.D -> met3@y=1140 -> M_dn2.G + M_dp2.G
+    set yDrv1 1140
+    drop_via1 $dnd_x $dnd_y; route_v_m2 $dnd_x $dnd_y $yDrv1; drop_via2 $dnd_x $yDrv1
+    drop_via1 $dpd_x $dpd_y; route_v_m2 $dpd_x $dpd_y $yDrv1; drop_via2 $dpd_x $yDrv1
+    route_h_m3 $dnd_x 3410 $yDrv1
+    drop_via1 $dn2g_x $dn2g_y; route_v_m2 $dn2g_x $dn2g_y $yDrv1; drop_via2 $dn2g_x $yDrv1
+    set dp2g_jx [expr {int($dp2x) + 360}]
+    drop_via1 $dp2g_x $dp2g_y; drop_via2 $dp2g_x $dp2g_y
+    route_h_m3 $dp2g_x $dp2g_jx $dp2g_y
+    drop_via2 $dp2g_jx $dp2g_y; route_v_m2 $dp2g_jx $dp2g_y $yDrv1; drop_via2 $dp2g_jx $yDrv1
+
+    # n_drv2: M_dn2.D + M_dp2.D -> met3@y=880 -> R_lpf1.R2
+    set yDrv2 880
+    drop_via1 $dn2d_x $dn2d_y; route_v_m2 $dn2d_x $dn2d_y $yDrv2; drop_via2 $dn2d_x $yDrv2
+    drop_via1 $dp2d_x $dp2d_y; route_v_m2 $dp2d_x $dp2d_y $yDrv2; drop_via2 $dp2d_x $yDrv2
     if {$r1b_x ne ""} {
-        route_h_m3 $dnd_x $r1b_x $yDrv
-        drop_via1 $r1b_x $r1b_y; route_v_m2 $r1b_x $r1b_y $yDrv; drop_via2 $r1b_x $yDrv
+        route_h_m3 $dn2d_x $r1b_x $yDrv2
+        drop_via1 $r1b_x $r1b_y; route_v_m2 $r1b_x $r1b_y $yDrv2; drop_via2 $r1b_x $yDrv2
     }
 
-    # =========================================================================
-    # R_lpf1.R1 (top) ↔ R_lpf2.R1 (top) ↔ C_lpf1.C1 (top-plate)
-    # Intermediate node n_rc1 on met3 at yMid
-    # =========================================================================
+    # R_lpf1.R1 <-> R_lpf2.R1 <-> C_lpf1.C1 (n_rc1)
     set yMid 2540
     if {$r1t_x ne "" && $r2t_x ne "" && $c1t_x ne ""} {
-        # R1 tops up to met3 at yMid
         drop_via1 $r1t_x $r1t_y; route_v_m2 $r1t_x $r1t_y $yMid; drop_via2 $r1t_x $yMid
         drop_via1 $r2t_x $r2t_y; route_v_m2 $r2t_x $r2t_y $yMid; drop_via2 $r2t_x $yMid
         route_h_m3 $r1t_x $r2t_x $yMid
-        # met4 bridge across to C_lpf1.C1
         drop_via2 $r2t_x $yMid; drop_via3 $r2t_x $yMid
         route_h_m4 $r2t_x $c1t_x $yMid 34
-        # vertical met4 stub at cap pin
         box [expr {int($c1t_x)-20}] [expr {int($c1t_y)-10}] \
             [expr {int($c1t_x)+20}] [expr {int($yMid)+20}]; paint met4
     }
 
-    # =========================================================================
-    # R_lpf2.R2 (bottom) → C_lpf2.C1 (top-plate) → dac_vout_3v3
-    # =========================================================================
+    # R_lpf2.R2 -> C_lpf2.C1 -> dac_vout_3v3
     set yCap2 2720
     if {$r2b_x ne "" && $c2t_x ne ""} {
-        # R2 bottom up to met3 at yCap2, jog right, met4 to cap
         set r2b_jx [expr {int($r2b_x) + 150}]
         drop_via1 $r2b_x $r2b_y
         box [expr {int($r2b_x)-15}] [expr {int($r2b_y)-15}] [expr {$r2b_jx+15}] [expr {int($r2b_y)+15}]; paint met2
@@ -601,7 +536,6 @@ proc build_dac_1b_3v3 {} {
         route_h_m4 $r2b_jx $c2t_x $yCap2 34
         box [expr {int($c2t_x)-20}] [expr {int($c2t_y)-10}] \
             [expr {int($c2t_x)+20}] [expr {int($yCap2)+20}]; paint met4
-        # Output port at right edge (inside 7150)
         set vout_x [expr {int($c2t_x) + 400}]
         route_h_m4 $c2t_x $vout_x $yCap2 34
         drop_via3 $vout_x $yCap2; drop_via2 $vout_x $yCap2
@@ -610,15 +544,14 @@ proc build_dac_1b_3v3 {} {
         label dac_vout_3v3 FreeSans 0.25 0 0 0 c met3; port make 4
     }
 
-    # =========================================================================
-    # Input port: dac_bs_1v8 connects to M_n1.G
-    # =========================================================================
-    # M_n1.G is at n1g_x, n1g_y (~1144); route to yIn=1020? No, yA=1000! Route to yIn=880
+    # Input port: dac_bs_1v8 at (60, 880) -> met4 up to (60, 1060) -> right to ls.in_1v8 (160, 1060)
     set yIn 880
-    drop_via1 $n1g_x $n1g_y; route_v_m2 $n1g_x $n1g_y $yIn; drop_via2 $n1g_x $yIn
-    route_h_m3 $n1g_x 60 $yIn
     box 0 [expr {$yIn-60}] 120 [expr {$yIn+60}]; paint met3
     label dac_bs_1v8 FreeSans 0.25 0 0 0 c met3; port make 3
+    drop_via3 60 $yIn
+    box 40 [expr {$yIn-20}] 80 1080; paint met4
+    route_h_m4 60 160 1060 34
+    drop_via3 160 1060
 
     drc check; drc catchup
     puts "=== dac_1b_3v3 DRC count: [drc count] ==="

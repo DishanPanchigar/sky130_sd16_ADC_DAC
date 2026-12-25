@@ -287,6 +287,29 @@ def main():
     top.shapes(met5).insert(pya.Box(nw_guard_x - 800, adc_vdda_y - 800, adc_x + 800, adc_vdda_y + 800))
     top.shapes(met4).insert(pya.Box(nw_guard_x - 300, dac_vdda_y - 300, dac_x + 300, dac_vdda_y + 300))
 
+    # 6. Connect digital VPWR (1.8V vccd) to ADC (adc_x+105000, adc_y+34400) and DAC (dac_x+600, dac_y+17800)
+    #    Tap right-most VPWR met4 stripe (dig_x + 177300) at y = dig_y + 100000, cross moat on met5,
+    #    jump under met5 adc_bs/dac_bs on met4 to DAC vccd, and route on met5 at y=adc_y+79000 to ADC vccd.
+    vpwr_x = snap5(dig_x + 177300)
+    vpwr_y = snap5(dig_y + 100000)
+    moat_vccd_x = snap5(dac_x - 3000)
+    drop_via_stack(vpwr_x, vpwr_y, "met4", "met5")
+    top.shapes(met5).insert(pya.Box(vpwr_x - 600, vpwr_y - 600, moat_vccd_x + 600, vpwr_y + 600))
+    # Branch A: DAC vccd (jumps under met5 adc_bs/dac_bs via met4)
+    dac_vccd_x, dac_vccd_y = snap5(dac_x + 600), snap5(dac_y + 17800)
+    drop_via_stack(moat_vccd_x, vpwr_y, "met4", "met5")
+    top.shapes(met4).insert(pya.Box(moat_vccd_x - 400, min(vpwr_y, dac_vccd_y) - 400, moat_vccd_x + 400, max(vpwr_y, dac_vccd_y) + 400))
+    drop_via_stack(moat_vccd_x, dac_vccd_y, "met3", "met4")
+    top.shapes(met3).insert(pya.Box(moat_vccd_x - 400, dac_vccd_y - 400, dac_vccd_x + 400, dac_vccd_y + 400))
+    # Branch B: ADC vccd on met5 (y = adc_y + 79000, clear of adc_vdda@61600 and adc_bs@130918)
+    adc_vccd_x, adc_vccd_y = snap5(adc_x + 105000), snap5(adc_y + 34400)
+    adc_vccd_bus_y = snap5(adc_y + 79000)
+    top.shapes(met5).insert(pya.Box(moat_vccd_x - 600, min(vpwr_y, adc_vccd_bus_y) - 600, moat_vccd_x + 600, max(vpwr_y, adc_vccd_bus_y) + 600))
+    top.shapes(met5).insert(pya.Box(moat_vccd_x - 600, adc_vccd_bus_y - 600, adc_vccd_x + 600, adc_vccd_bus_y + 600))
+    top.shapes(met5).insert(pya.Box(adc_vccd_x - 600, min(adc_vccd_bus_y, adc_vccd_y) - 600, adc_vccd_x + 600, max(adc_vccd_bus_y, adc_vccd_y) + 600))
+    drop_via_stack(adc_vccd_x, adc_vccd_y, "met3", "met5")
+    print(f"  Connected vccd: dig({vpwr_x},{vpwr_y},met4) -> dac({dac_vccd_x},{dac_vccd_y},met3) & adc({adc_vccd_x},{adc_vccd_y},met3)")
+
     # Compute minimum die bounding box
     top_bb = top.bbox()
     w_um = top_bb.width() * layout.dbu
