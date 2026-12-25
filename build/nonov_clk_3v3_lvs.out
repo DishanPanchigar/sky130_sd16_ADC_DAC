@@ -17,11 +17,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nand2_3v3                       |Circuit 2: nand2_3v3                       
 -------------------------------------------|-------------------------------------------
-vdda                                       |vdda                                       
-y                                          |y                                          
-vssa                                       |vssa                                       
 b                                          |b                                          
 a                                          |a                                          
+y                                          |y                                          
+vssa                                       |vssa                                       
+vdda                                       |vdda                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nand2_3v3 and nand2_3v3 are equivalent.

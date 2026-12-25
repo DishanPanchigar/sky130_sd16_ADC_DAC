@@ -79,31 +79,32 @@ proc nf2_pins {inst type} {
 # Routing helpers
 # ---------------------------------------------------------------------------
 proc drop_viali {x y} {
-    box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+15}] [expr {int($y)+15}]
+    box [expr {int($x)-8}] [expr {int($y)-8}] [expr {int($x)+9}] [expr {int($y)+9}]
     paint mcon
-    box [expr {int($x)-22}] [expr {int($y)-17}] [expr {int($x)+22}] [expr {int($y)+17}]
+    box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+16}] [expr {int($y)+16}]
+    paint li1
     paint met1
 }
 proc drop_via1 {x y} {
-    box [expr {int($x)-15}] [expr {int($y)-15}] [expr {int($x)+15}] [expr {int($y)+15}]
+    box [expr {int($x)-7}] [expr {int($y)-7}] [expr {int($x)+8}] [expr {int($y)+8}]
     paint m2c
-    box [expr {int($x)-19}] [expr {int($y)-15}] [expr {int($x)+19}] [expr {int($y)+15}]
+    box [expr {int($x)-17}] [expr {int($y)-17}] [expr {int($x)+18}] [expr {int($y)+18}]
+    paint met1
     paint met2
 }
 proc drop_via2 {x y} {
-    box [expr {int($x)-18}] [expr {int($y)-18}] [expr {int($x)+18}] [expr {int($y)+18}]
+    box [expr {int($x)-10}] [expr {int($y)-10}] [expr {int($x)+10}] [expr {int($y)+10}]
     paint via2
-    box [expr {int($x)-23}] [expr {int($y)-18}] [expr {int($x)+23}] [expr {int($y)+18}]
+    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
     paint met2
-    box [expr {int($x)-21}] [expr {int($y)-18}] [expr {int($x)+21}] [expr {int($y)+18}]
+    box [expr {int($x)-25}] [expr {int($y)-25}] [expr {int($x)+25}] [expr {int($y)+25}]
     paint met3
 }
 proc drop_via3 {x y} {
-    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
+    box [expr {int($x)-10}] [expr {int($y)-10}] [expr {int($x)+10}] [expr {int($y)+10}]
     paint via3
-    box [expr {int($x)-25}] [expr {int($y)-25}] [expr {int($x)+25}] [expr {int($y)+25}]
+    box [expr {int($x)-20}] [expr {int($y)-20}] [expr {int($x)+20}] [expr {int($y)+20}]
     paint met3
-    box [expr {int($x)-25}] [expr {int($y)-25}] [expr {int($x)+25}] [expr {int($y)+25}]
     paint met4
 }
 
@@ -314,7 +315,7 @@ proc build_ota_3v3 {} {
     route_v_m2 960 $l2g_y 2350; drop_via2 960 2350
 
     # 5. n_s1 bus (y=3500): M_in2.D (y=1776) -> M_ld2.D (y=2821), M_outp.G (y=5033), R_z.R1 (met1/m2)
-    route_h_m3 1020 1600 3500 44
+    route_h_m3 1020 1600 3500 50
     # M_in2.D (x=1286..1504, y=1776) -> right to x=1600, up to y=3500
     box 1500 [expr {int($i2d_y)+80-15}] 1615 [expr {int($i2d_y)+80+15}]; paint met2
     route_v_m2 1600 [expr {int($i2d_y)+80}] 3500; drop_via2 1600 3500
@@ -412,8 +413,9 @@ proc build_dac_1b_3v3 {} {
     magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_dp  w 5.0  l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
     box $dp2x $py $dp2x $py
     magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_dp2 w 5.0  l 0.50 nf 2 m 1 conn_gates 1 full_metal 1
-    # Merge M_dp and M_dp2 nwells (both on vdda) to avoid nwell.2a spacing
+    # Merge M_dp, M_dp2, and ls_lv2hv vdda nwells to eliminate nwell.2a spacing
     box 2400 1200 3400 2200; paint nwell
+    box 2050 1050 2600 2200; paint nwell
 
     # Resistors (packed at x=3650 and x=4050, y=250)
     set r1x 3650; set r2x 4050; set ry 250
