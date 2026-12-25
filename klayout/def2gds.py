@@ -43,7 +43,7 @@ def main():
     opt.lefdef_config.produce_routing = True
     opt.lefdef_config.produce_special_routing = True
     opt.lefdef_config.produce_labels = True
-    opt.lefdef_config.macro_resolution_mode = 1
+    opt.lefdef_config.macro_resolution_mode = 2
     opt.lefdef_config.macro_layout_files = [sc_gds]
 
     layout = pya.Layout()

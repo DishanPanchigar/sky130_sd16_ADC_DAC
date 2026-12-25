@@ -26,20 +26,20 @@
   - `dac_1b_3v3` (`92.70 um x 30.20 um`, `ls_lv2hv_1v8_3v3` + 2-stage CMOS driver + LPF): Netgen LVS **PASS** (`Circuits match uniquely`, `0` property errors).
   - `adc_dsm2_3v3` (`171.78 um x 97.94 um`, full 9-port 2nd-order SC modulator with `XR_bias l=10.0 um`): **10/10** hierarchical cells match **uniquely** with `0` property errors against `ngspice/analog_blocks.spice`.
 - **Post-Layout Simulations (Magic-extracted SPICE & P&R Verilog)**:
-  - `nonov_clk_3v3` (`160 MHz`, `20 fF`): **`DEAD_12 = +536.3 ps`**, **`DEAD_21 = +535.8 ps`** (zero overlap).
-  - `ota_3v3` (`ngspice/tb_ota_postlayout.spice`, real on-chip bias `1.046 V`, `229.3 uA`): DC gain = **`65.83 dB`**, UGBW = **`316.2 MHz`**, **PM = `+57.4°`** at `200 fF` load.
+  - `nonov_clk_3v3` (`160 MHz`, `20 fF`): **`DEAD_12 = +534.4 ps`**, **`DEAD_21 = +533.7 ps`** (`tt`); `+358.7..+883.6 ps` across PVT; MC `N=20` min `+527.0 ps` (zero overlaps).
+  - `ota_3v3` (`ngspice/tb_ota_postlayout.spice`, real `1p41` on-chip bias `1.048 V`, `230.2 uA`): DC gain = **`65.87 dB`**, UGBW = **`281.4 MHz`**, **PM = `+63.49°`** at `200 fF` load; PVT `62.4–68.2 dB`, `PM +35.6°..+69.5°`; closed-loop MC `N=20`: `66.03 ± 0.11 dB`, `Vos = +0.03 ± 4.22 mV`, `PM = +64.47 ± 0.95°`.
   - `dac_1b_3v3` (`ngspice/tb_dac_postlayout.spice`, `800..1000 ns`): `vout_avg = 1.729 V`, **`vout_pp = 4.42 mV`**; static DC: `0 V -> 0.000 V`, `1.8 V -> 3.300 V`, `I(Vdda) = 54.2 pA`.
   - `adc_dsm2_3v3` (`ngspice/tb_adc_postlayout.spice`): `160 MHz` DC sweep (`50..400 ns`) tracks input monotonically: `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty.
   - Full-chain PWL mixed-signal co-sim (P&R `dac_dsm2 -> dac_1b_3v3(t) -> adc_dsm2_3v3 ->` P&R `Sinc3`): 5-point sweep `R² = 0.9952`, slope `0.6923` (ideal `0.7500`), max fit err `2.34% FS` (see [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md)).
   - Digital-only P&R gate-level loopback (`build/adc_dac_dig_core_pnr.v` + `rtl/tb_dig.v`, 1024-pt FFT): `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` (digital modulator + decimator only).
 - **KLayout Combo Die (`build/sky130_sd16_adcdac.gds`)**:
-  - Total Die: `404.58 um x 163.74 um` (**`66,245.9 um^2 = 0.06625 mm^2`**).
+  - Total Die: `409.61 um x 196.70 um` (**`80,570.3 um^2 = 0.08057 mm^2`**).
   - **Guard Rings & Mixed-Signal Noise Isolation (`klayout/assemble_chip.py`)**:
     - Outer double guard ring around the entire die perimeter (`1.50 um` wide `tap`/`li1`/`met1` with 3 parallel `licon`/`mcon` contact rows): inner `p+` substrate tap ring (tied to analog `vssa`) + outer `2.60 um`-wide `nwell`/`n+` guard ring (tied to analog `vdda`).
     - `18 um` isolation moat between 1.8V digital (`adc_dac_dig_core`) and 3.3V analog (`adc_dsm2_3v3`, `dac_1b_3v3`) housing a 3-stripe substrate barrier (`digital p+` collector | `nwell`/`n+` reverse-biased PN barrier tied to `vdda` | `analog p+` collector tied to `vssa`).
     - Dedicated `10 um` bottom routing channel so 160 MHz `clk` routes on `met5` outside `adc_dsm2_3v3` with a coplanar `met5` `vssa` shield; **`adc_bs` routes above `dig_core` (`y = 139.0 um`)** giving **6 distinct non-overlapping `met5` polygons** (`0` shorts).
     - Separate analog `vssa`/`vdda` distribution (`met3`/`met4`/`met5`), isolated from digital `vssd`/`vccd`.
-  - KLayout `sky130A_mr.drc`: **0** default violations (`build/klayout_drc_final.lyrdb`), **220** full `feol/beol/offgrid` items (`95.0%` reduction from `4,431`; dig core `3,686 -> 1`, `ota_3v3` `5 -> 1`, `dac_1b_3v3` `124 -> 17`).
+  - KLayout `sky130A_mr.drc`: **0** default violations (`build/klayout_drc_final.lyrdb`), **0** full `feol/beol/offgrid` violations (`build/klayout_drc_full.lyrdb`, down from `4,431`; real `sky130_fd_sc_hd.gds` silicon embedded via `macro_resolution_mode = 2`).
 - **Reusable Hard Macro (`macro/sky130_sd16_adcdac/`)**:
-  - Perimeter-exposed `46`-pin GDS + LEF (`404.580 um x 163.740 um`), Verilog blackbox stub, and Liberty timing stub (`area : 66245.9`, all `9` `VPWR` + `10` `VGND` stripes, `dac_vout_3v3` aligned to `dac_x + 82.30 um`).
-  - Top-edge digital I/O pins fanned out to `5.30 um` pitch (`x = 13.35..198.92 um`), `0` default DRC, **220** full `feol/beol/offgrid` items (**`+0`** added by `export_macro.py`), and **63/63 pin shapes contacting metal** (`46` unique pins, `0` top-level shorts).
+  - Perimeter-exposed `46`-pin GDS + LEF (`409.610 um x 196.700 um`), Verilog blackbox stub, and Liberty timing stub (`area : 80570.3`, all `9` `VPWR` + `10` `VGND` stripes, `dac_vout_3v3` aligned to `dac_x + 86.85 um`).
+  - Top-edge digital I/O pins fanned out to `5.30 um` pitch (`x = 13.35..198.92 um`), **`0` default DRC, `0` full `feol/beol/offgrid` DRC**, and **63/63 pin shapes contacting metal** (`46` unique pins, `0` top-level shorts).

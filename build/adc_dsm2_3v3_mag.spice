@@ -8,13 +8,13 @@ X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.
 X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.5
 .ends
 
-.subckt tgate_3v3 a b phi vssa phib vdda
+.subckt tgate_3v3 a b phi phib vssa vdda
 XXM_n vssa a b phi sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
 XXM_p vdda a b phib sky130_fd_pr__pfet_g5v0d10v5_743QT4
 .ends
 
-.subckt sky130_fd_pr__res_xhigh_po_0p69_W2MLRS B R1 R2
-X0 R1 R2 B sky130_fd_pr__res_xhigh_po_0p69 l=10
+.subckt sky130_fd_pr__res_xhigh_po_1p41_BW9JS2 B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_1p41 l=20.4
 .ends
 
 .subckt sky130_fd_pr__pfet_g5v0d10v5_BRC6X7 B D S G
@@ -63,7 +63,7 @@ X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.
 X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.725 pd=5.58 as=0.725 ps=5.58 w=2.5 l=0.5
 .ends
 
-.subckt nand2_3v3 b vdda a y vssa
+.subckt nand2_3v3 a b y vdda vssa
 XXM_p1 vdda y vdda a sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
 XXM_p2 vdda y vdda b sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
 XXM_n1 vssa y XM_n2/D a sky130_fd_pr__nfet_g5v0d10v5_WNRN29
@@ -78,30 +78,30 @@ X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=5 w=5
 X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.435 pd=3.58 as=0.435 ps=3.58 w=1.5 l=0.5
 .ends
 
-.subckt inv_3v3 y a vdda vssa
+.subckt inv_3v3 a y vdda vssa
 XXM_n vssa y vssa a sky130_fd_pr__nfet_g5v0d10v5_KWF89R
 XXM_p vdda y vdda a sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
 .ends
 
 .subckt nonov_clk_3v3 clk phi1 phi2 phi1b phi2b vdda vssa
-Xnand2_3v3_0 phi2b vdda clk inv_3v3_1/a vssa nand2_3v3
-Xnand2_3v3_1 phi1b vdda inv_3v3_0/y inv_3v3_5/a vssa nand2_3v3
-Xinv_3v3_0 inv_3v3_0/y clk vdda vssa inv_3v3
-Xinv_3v3_1 inv_3v3_2/a inv_3v3_1/a vdda vssa inv_3v3
-Xinv_3v3_2 inv_3v3_3/a inv_3v3_2/a vdda vssa inv_3v3
-Xinv_3v3_3 phi1 inv_3v3_3/a vdda vssa inv_3v3
-Xinv_3v3_5 inv_3v3_6/a inv_3v3_5/a vdda vssa inv_3v3
-Xinv_3v3_4 phi1b phi1 vdda vssa inv_3v3
-Xinv_3v3_6 inv_3v3_7/a inv_3v3_6/a vdda vssa inv_3v3
-Xinv_3v3_7 phi2 inv_3v3_7/a vdda vssa inv_3v3
-Xinv_3v3_8 phi2b phi2 vdda vssa inv_3v3
+Xnand2_3v3_0 clk phi2b inv_3v3_1/a vdda vssa nand2_3v3
+Xnand2_3v3_1 inv_3v3_0/y phi1b inv_3v3_5/a vdda vssa nand2_3v3
+Xinv_3v3_0 clk inv_3v3_0/y vdda vssa inv_3v3
+Xinv_3v3_1 inv_3v3_1/a inv_3v3_2/a vdda vssa inv_3v3
+Xinv_3v3_2 inv_3v3_2/a inv_3v3_3/a vdda vssa inv_3v3
+Xinv_3v3_3 inv_3v3_3/a phi1 vdda vssa inv_3v3
+Xinv_3v3_5 inv_3v3_5/a inv_3v3_6/a vdda vssa inv_3v3
+Xinv_3v3_4 phi1 phi1b vdda vssa inv_3v3
+Xinv_3v3_6 inv_3v3_6/a inv_3v3_7/a vdda vssa inv_3v3
+Xinv_3v3_7 inv_3v3_7/a phi2 vdda vssa inv_3v3
+Xinv_3v3_8 phi2 phi2b vdda vssa inv_3v3
 .ends
 
 .subckt comp_3v3 inp inn clk q qb vdda vssa
 XXM_ln1 vssa XM_pr3/D XM_ip/D XM_pr4/D sky130_fd_pr__nfet_g5v0d10v5_XX2EF7
 XXM_ln2 vssa XM_pr4/D XM_in/D XM_pr3/D sky130_fd_pr__nfet_g5v0d10v5_XX2EF7
-Xnand2_3v3_0 qb vdda XM_pr3/D q vssa nand2_3v3
-Xnand2_3v3_1 q vdda XM_pr4/D qb vssa nand2_3v3
+Xnand2_3v3_0 XM_pr3/D qb q vdda vssa nand2_3v3
+Xnand2_3v3_1 XM_pr4/D q qb vdda vssa nand2_3v3
 XXM_in vssa XM_in/D XM_ip/S inn sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
 XXM_ip vssa XM_ip/D XM_ip/S inp sky130_fd_pr__nfet_g5v0d10v5_NQQZ82
 XXM_pr1 vdda XM_ip/D vdda clk sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V
@@ -113,8 +113,8 @@ XXM_lp1 vdda XM_pr3/D vdda XM_pr4/D sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
 XXM_lp2 vdda XM_pr4/D vdda XM_pr3/D sky130_fd_pr__pfet_g5v0d10v5_T6LV8J
 .ends
 
-.subckt sky130_fd_pr__cap_mim_m3_1_EAEJBG C2 C1
-X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=10 w=10
+.subckt sky130_fd_pr__cap_mim_m3_1_UHQCA8 C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=14 w=14
 .ends
 
 .subckt sky130_fd_pr__cap_mim_m3_1_VCJ9A3 C2 C1
@@ -144,8 +144,8 @@ X4 D2 G S1 B sky130_fd_pr__pfet_g5v0d10v5 ad=0.87 pd=6.29 as=0.87 ps=6.29 w=6 l=
 X5 S5 G D4 B sky130_fd_pr__pfet_g5v0d10v5 ad=0.87 pd=6.29 as=0.87 ps=6.29 w=6 l=0.8
 .ends
 
-.subckt sky130_fd_pr__res_xhigh_po_0p69_ZJDNK8 B R1 R2
-X0 R1 R2 B sky130_fd_pr__res_xhigh_po_0p69 l=1.5
+.subckt sky130_fd_pr__res_xhigh_po_1p41_KJ8GXJ B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_1p41 l=3.07
 .ends
 
 .subckt sky130_fd_pr__pfet_g5v0d10v5_Q5A8D5 G B D0 S1 D2 S3 a_407_n400#
@@ -159,9 +159,9 @@ X3 S3 G D2 B sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=
 X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=12 w=12
 .ends
 
-.subckt ota_3v3 vdda inn inp vbias out vssa
+.subckt ota_3v3 vdda inn inp out vbias vssa
 XM_outp vdda out R_z/R1 vdda out vdda out vdda out sky130_fd_pr__pfet_g5v0d10v5_39V6EX
-XR_z vssa R_z/R1 R_z/R2 sky130_fd_pr__res_xhigh_po_0p69_ZJDNK8
+XR_z vssa R_z/R1 R_z/R2 sky130_fd_pr__res_xhigh_po_1p41_KJ8GXJ
 XM_ld1 M_ld2/G vdda M_ld2/G vdda M_ld2/G vdda M_ld2/G sky130_fd_pr__pfet_g5v0d10v5_Q5A8D5
 XM_ld2 M_ld2/G vdda R_z/R1 vdda R_z/R1 vdda R_z/R1 sky130_fd_pr__pfet_g5v0d10v5_Q5A8D5
 XC_c out R_z/R2 sky130_fd_pr__cap_mim_m3_1_SB3G6M
@@ -172,37 +172,37 @@ XM_outn vbias vssa out vssa out vssa out sky130_fd_pr__nfet_g5v0d10v5_CLYL73
 .ends
 
 .subckt adc_dsm2_3v3 vin vcm vrefp vrefn clk_1v8 adc_bs_1v8 vccd vdda vssa
-Xtgate_3v3_10 C_f1/C2 C_s2/C1 comp_3v3_0/clk vssa tgate_3v3_6/phib vdda tgate_3v3
-XXR_bias vssa vdda XM_bias/G sky130_fd_pr__res_xhigh_po_0p69_W2MLRS
-Xtgate_3v3_12 vcm C_s2/C1 nand2_3v3_1/a vssa tgate_3v3_8/phib vdda tgate_3v3
-Xtgate_3v3_11 vcm C_fb2/C2 comp_3v3_0/clk vssa tgate_3v3_6/phib vdda tgate_3v3
-Xtgate_3v3_13 C_fb2/C2 C_f2/C1 nand2_3v3_1/a vssa tgate_3v3_8/phib vdda tgate_3v3
+Xtgate_3v3_10 C_f1/C2 C_s2/C1 comp_3v3_0/clk tgate_3v3_6/phib vssa vdda tgate_3v3
+XXR_bias vssa vdda XM_bias/G sky130_fd_pr__res_xhigh_po_1p41_BW9JS2
+Xtgate_3v3_12 vcm C_s2/C1 nand2_3v3_1/a tgate_3v3_8/phib vssa vdda tgate_3v3
+Xtgate_3v3_11 vcm C_fb2/C2 comp_3v3_0/clk tgate_3v3_6/phib vssa vdda tgate_3v3
+Xtgate_3v3_13 C_fb2/C2 C_f2/C1 nand2_3v3_1/a tgate_3v3_8/phib vssa vdda tgate_3v3
 Xls_lv2hv_1v8_3v3_0 clk_1v8 nonov_clk_3v3_0/clk vccd vdda vssa ls_lv2hv_1v8_3v3
-Xnand2_3v3_0 comp_3v3_0/q vdda nand2_3v3_1/a inv_3v3_0/a vssa nand2_3v3
+Xnand2_3v3_0 nand2_3v3_1/a comp_3v3_0/q inv_3v3_0/a vdda vssa nand2_3v3
 XC_s1 C_s1/C2 C_s1/C1 sky130_fd_pr__cap_mim_m3_1_U5SXC8
-Xnand2_3v3_1 nand2_3v3_1/b vdda nand2_3v3_1/a inv_3v3_1/a vssa nand2_3v3
+Xnand2_3v3_1 nand2_3v3_1/a nand2_3v3_1/b inv_3v3_1/a vdda vssa nand2_3v3
 XC_s2 C_s2/C2 C_s2/C1 sky130_fd_pr__cap_mim_m3_1_U5SXC8
-Xtgate_3v3_0 vin C_s1/C1 comp_3v3_0/clk vssa tgate_3v3_6/phib vdda tgate_3v3
-Xtgate_3v3_1 vcm C_s2/C2 comp_3v3_0/clk vssa tgate_3v3_6/phib vdda tgate_3v3
-Xtgate_3v3_2 vrefp C_s1/C1 inv_3v3_0/y vssa inv_3v3_0/a vdda tgate_3v3
-Xtgate_3v3_3 C_s2/C2 C_f2/C1 nand2_3v3_1/a vssa tgate_3v3_8/phib vdda tgate_3v3
+Xtgate_3v3_0 vin C_s1/C1 comp_3v3_0/clk tgate_3v3_6/phib vssa vdda tgate_3v3
+Xtgate_3v3_1 vcm C_s2/C2 comp_3v3_0/clk tgate_3v3_6/phib vssa vdda tgate_3v3
+Xtgate_3v3_2 vrefp C_s1/C1 inv_3v3_0/y inv_3v3_0/a vssa vdda tgate_3v3
+Xtgate_3v3_3 C_s2/C2 C_f2/C1 nand2_3v3_1/a tgate_3v3_8/phib vssa vdda tgate_3v3
 Xnonov_clk_3v3_0 nonov_clk_3v3_0/clk comp_3v3_0/clk nand2_3v3_1/a tgate_3v3_6/phib
 + tgate_3v3_8/phib vdda vssa nonov_clk_3v3
-Xtgate_3v3_5 vcm C_fb2/C1 comp_3v3_0/clk vssa tgate_3v3_6/phib vdda tgate_3v3
-Xtgate_3v3_4 vrefn C_s1/C1 inv_3v3_1/y vssa inv_3v3_1/a vdda tgate_3v3
+Xtgate_3v3_5 vcm C_fb2/C1 comp_3v3_0/clk tgate_3v3_6/phib vssa vdda tgate_3v3
+Xtgate_3v3_4 vrefn C_s1/C1 inv_3v3_1/y inv_3v3_1/a vssa vdda tgate_3v3
 Xcomp_3v3_0 C_f2/C2 vcm comp_3v3_0/clk comp_3v3_0/q nand2_3v3_1/b vdda vssa comp_3v3
-Xtgate_3v3_6 vcm C_s1/C2 comp_3v3_0/clk vssa tgate_3v3_6/phib vdda tgate_3v3
-Xtgate_3v3_7 vrefp C_fb2/C1 inv_3v3_0/y vssa inv_3v3_0/a vdda tgate_3v3
-Xtgate_3v3_8 C_s1/C2 C_f1/C1 nand2_3v3_1/a vssa tgate_3v3_8/phib vdda tgate_3v3
-XC_f1 C_f1/C2 C_f1/C1 sky130_fd_pr__cap_mim_m3_1_EAEJBG
-Xtgate_3v3_9 vrefn C_fb2/C1 inv_3v3_1/y vssa inv_3v3_1/a vdda tgate_3v3
+Xtgate_3v3_6 vcm C_s1/C2 comp_3v3_0/clk tgate_3v3_6/phib vssa vdda tgate_3v3
+Xtgate_3v3_7 vrefp C_fb2/C1 inv_3v3_0/y inv_3v3_0/a vssa vdda tgate_3v3
+Xtgate_3v3_8 C_s1/C2 C_f1/C1 nand2_3v3_1/a tgate_3v3_8/phib vssa vdda tgate_3v3
+XC_f1 C_f1/C2 C_f1/C1 sky130_fd_pr__cap_mim_m3_1_UHQCA8
+Xtgate_3v3_9 vrefn C_fb2/C1 inv_3v3_1/y inv_3v3_1/a vssa vdda tgate_3v3
 XC_f2 C_f2/C2 C_f2/C1 sky130_fd_pr__cap_mim_m3_1_VCJ9A3
-Xinv_3v3_0 inv_3v3_0/y inv_3v3_0/a vdda vssa inv_3v3
+Xinv_3v3_0 inv_3v3_0/a inv_3v3_0/y vdda vssa inv_3v3
 XXM_bias XM_bias/G vssa XM_bias/G vssa XM_bias/G vssa XM_bias/G sky130_fd_pr__nfet_g5v0d10v5_CLYL73
-Xinv_3v3_1 inv_3v3_1/y inv_3v3_1/a vdda vssa inv_3v3
+Xinv_3v3_1 inv_3v3_1/a inv_3v3_1/y vdda vssa inv_3v3
 Xls_hv2lv_3v3_1v8_0 comp_3v3_0/q adc_bs_1v8 vccd vssa ls_hv2lv_3v3_1v8
 XC_fb2 C_fb2/C2 C_fb2/C1 sky130_fd_pr__cap_mim_m3_1_U5SXC8
-Xota_3v3_0 vdda C_f1/C1 vcm XM_bias/G C_f1/C2 vssa ota_3v3
-Xota_3v3_1 vdda C_f2/C1 vcm XM_bias/G C_f2/C2 vssa ota_3v3
+Xota_3v3_0 vdda C_f1/C1 vcm C_f1/C2 XM_bias/G vssa ota_3v3
+Xota_3v3_1 vdda C_f2/C1 vcm C_f2/C2 XM_bias/G vssa ota_3v3
 .ends
 

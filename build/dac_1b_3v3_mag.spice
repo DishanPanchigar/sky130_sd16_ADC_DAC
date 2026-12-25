@@ -52,8 +52,8 @@ X0 a_129_n200# G S1 B sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.29 ps=2.
 X1 S1 G D0 B sky130_fd_pr__nfet_g5v0d10v5 ad=0.29 pd=2.29 as=0.58 ps=4.58 w=2 l=0.5
 .ends
 
-.subckt sky130_fd_pr__res_xhigh_po_0p69_XG4NHY B R1 R2
-X0 R1 R2 B sky130_fd_pr__res_xhigh_po_0p69 l=20
+.subckt sky130_fd_pr__res_xhigh_po_1p41_SNV2Q3 B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_1p41 l=40.8
 .ends
 
 .subckt dac_1b_3v3 vssa vdda dac_bs_1v8 dac_vout_3v3 vccd
@@ -64,7 +64,7 @@ XM_dp2 M_dp2/G vdda M_dp2/D0 vdda M_dp2/D0 sky130_fd_pr__pfet_g5v0d10v5_T5LBLN
 XM_dn2 M_dp2/G vssa M_dp2/D0 vssa M_dp2/D0 sky130_fd_pr__nfet_g5v0d10v5_4J9RX9
 XM_dn M_dp/G vssa M_dp2/G vssa M_dp2/G sky130_fd_pr__nfet_g5v0d10v5_4J9RX9
 XM_dp M_dp/G vdda M_dp2/G vdda M_dp2/G sky130_fd_pr__pfet_g5v0d10v5_T5LBLN
-XR_lpf1 vssa R_lpf2/R1 M_dp2/D0 sky130_fd_pr__res_xhigh_po_0p69_XG4NHY
-XR_lpf2 vssa R_lpf2/R1 dac_vout_3v3 sky130_fd_pr__res_xhigh_po_0p69_XG4NHY
+XR_lpf1 vssa R_lpf2/R1 M_dp2/D0 sky130_fd_pr__res_xhigh_po_1p41_SNV2Q3
+XR_lpf2 vssa R_lpf2/R1 dac_vout_3v3 sky130_fd_pr__res_xhigh_po_1p41_SNV2Q3
 .ends
 

@@ -1,5 +1,5 @@
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_39V6EX in circuit ota_3v3 (0)(1 instance)
-Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_0p69_ZJDNK8 in circuit ota_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_1p41_KJ8GXJ in circuit ota_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_Q5A8D5 in circuit ota_3v3 (0)(2 instances)
 Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_SB3G6M in circuit ota_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_CLYL73 in circuit ota_3v3 (0)(4 instances)
@@ -9,7 +9,7 @@ Subcircuit summary:
 Circuit 1: ota_3v3                         |Circuit 2: ota_3v3                         
 -------------------------------------------|-------------------------------------------
 sky130_fd_pr__pfet_g5v0d10v5 (3)           |sky130_fd_pr__pfet_g5v0d10v5 (3)           
-sky130_fd_pr__res_xhigh_po_0p69 (1)        |sky130_fd_pr__res_xhigh_po_0p69 (1)        
+sky130_fd_pr__res_xhigh_po_1p41 (1)        |sky130_fd_pr__res_xhigh_po_1p41 (1)        
 sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
 sky130_fd_pr__nfet_g5v0d10v5 (4)           |sky130_fd_pr__nfet_g5v0d10v5 (4)           
 Number of devices: 9                       |Number of devices: 9                       

@@ -203,8 +203,8 @@ def main():
         add_pin(name, "INPUT", "ANALOG", [("met4", route_x - 200, 0, route_x + 200, 1500)])
 
     #    - dac_vout_3v3: route right on met3 from DAC output to right perimeter edge (x=w_nm)
-    dac_out_x = snap5(dac_x + 82300)
-    dac_out_y = snap5(dac_y + 27200)
+    dac_out_x = snap5(dac_x + 86850)
+    dac_out_y = snap5(dac_y + 51000)
     top.shapes(met3).insert(pya.Box(dac_out_x - 200, dac_out_y - 300, w_nm, dac_out_y + 300))
     add_pin("dac_vout_3v3", "OUTPUT", "ANALOG", [("met3", w_nm - 1500, dac_out_y - 300, w_nm, dac_out_y + 300)])
 

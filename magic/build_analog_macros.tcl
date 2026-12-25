@@ -169,7 +169,7 @@ proc build_ota_3v3 {} {
     set ld2_x  1000; set ld2_y  2600
     set outp_x  120; set outp_y 4300
     set rz_x   1150; set rz_y   4300
-    set cc_x    350; set cc_y   5350
+    set cc_x    350; set cc_y   5550
 
     box $tail_x $tail_y $tail_x $tail_y
     magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_tail w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
@@ -186,7 +186,7 @@ proc build_ota_3v3 {} {
     box $outp_x $outp_y $outp_x $outp_y
     magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_outp w 6.0 l 0.80 nf 6 m 1 conn_gates 1 full_metal 1
     box $rz_x   $rz_y   $rz_x   $rz_y
-    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 R_z w 0.69 l 1.5
+    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_1p41 R_z w 1.41 l 3.07
     box $cc_x   $cc_y   $cc_x   $cc_y
     magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1   C_c    w 12.0 l 12.0 mf 1
 
@@ -273,8 +273,8 @@ proc build_ota_3v3 {} {
     box 1640 60 1680 [expr {int($rzb_y)+20}]; paint met4
     drop_via3 1660 60; drop_via2 1660 60
 
-    # 2. VDDA rail (y=6850, clear above C_c 12x12 @ y=5350..6590)
-    route_h_m3 0 1800 6850 120
+    # 2. VDDA rail (y=7050, clear above C_c 12x12 @ y=5550..6790)
+    route_h_m3 0 1800 7050 120
     label vdda FreeSans 0.3 0 0 0 c met3; port make 2
     # Single shared met4 riser at x=240 for M_ld1.S + M_ld2.S + M_outp.S (clear of C_c @ x=350..1766)
     drop_via2 296 [expr {int($l1s_y)+80}]
@@ -284,16 +284,16 @@ proc build_ota_3v3 {} {
     drop_via2 300 [expr {int($ops_y)+80}]
     route_h_m3 240 300 [expr {int($ops_y)+80}] 44
     drop_via3 240 [expr {int($ops_y)+80}]
-    box 220 [expr {int($l1s_y)+60}] 260 6870; paint met4
-    drop_via3 240 6850; drop_via2 240 6850
+    box 220 [expr {int($l1s_y)+60}] 260 7070; paint met4
+    drop_via3 240 7050; drop_via2 240 7050
     # Single shared met4 riser at x=20 for all 3 PMOS body taps (M_ld1.B, M_ld2.B, M_outp.B)
     foreach {bx by} [list $l1b_x $l1b_y $l2b_x $l2b_y $opb_x $opb_y] {
         drop_viali $bx $by
         box 1 [expr {int($by)-19}] [expr {int($bx)+19}] [expr {int($by)+19}]; paint met1
         drop_via1 20 $by; drop_via2 20 $by; drop_via3 20 $by
     }
-    box 0 2580 40 6870; paint met4
-    drop_via3 20 6850; drop_via2 20 6850
+    box 0 2580 40 7070; paint met4
+    drop_via3 20 7050; drop_via2 20 7050
 
     # 3. n_tail bus (y=1100): M_tail.D (y=576) -> M_in1.S (y=1616), M_in2.S (y=1616)
     route_h_m3 297 1177 1100
@@ -330,12 +330,12 @@ proc build_ota_3v3 {} {
     box 1075 [expr {int($rz1_y)-15}] [expr {int($rz1_x)+15}] [expr {int($rz1_y)+15}]; paint met2
     route_v_m2 1090 3500 $rz1_y; drop_via2 1090 3500
 
-    # 5b. n_cz: R_z.R2 -> C_c.C1 (top plate met4) via met2@x=1450 up to y=5180 (clear of C_c capm.2b_a), met4 left to cc1_x, up to C_c bottom edge
+    # 5b. n_cz: R_z.R2 -> C_c.C1 (top plate met4) via met2@x=1450 up to y=5380 (clear of R_z 1p41 & C_c capm.2b_a), met4 left to cc1_x, up to C_c bottom edge
     drop_via1 $rz2_x $rz2_y
     box [expr {int($rz2_x)-15}] [expr {int($rz2_y)-15}] 1465 [expr {int($rz2_y)+15}]; paint met2
-    route_v_m2 1450 $rz2_y 5180; drop_via2 1450 5180; drop_via3 1450 5180
-    route_h_m4 $cc1_x 1450 5180
-    box [expr {int($cc1_x)-20}] 5160 [expr {int($cc1_x)+20}] [expr {int($cc1_y)+20}]; paint met4
+    route_v_m2 1450 $rz2_y 5380; drop_via2 1450 5380; drop_via3 1450 5380
+    route_h_m4 $cc1_x 1450 5380
+    box [expr {int($cc1_x)-20}] 5360 [expr {int($cc1_x)+20}] [expr {int($cc1_y)+20}]; paint met4
 
     # 6. out bus (y=3920): M_outp.D (y=4621) + M_outn.D (y=576) + C_c.C2 -> port out (1800, 3920)
     route_h_m3 405 1800 3920
@@ -398,9 +398,9 @@ proc build_dac_1b_3v3 {} {
     load dac_1b_3v3 -force
     box 0 0 0 0
 
-    # 1.8V -> 3.3V cross-coupled level shifter (bbox ~ -40..2200 x 20..1720 relative)
+    # 1.8V -> 3.3V cross-coupled level shifter (exact origin alignment via child 0 0)
     box 120 100 120 100
-    getcell /home/dishan0701/ADC_DAC/magic/ls_lv2hv_1v8_3v3.mag
+    getcell /home/dishan0701/ADC_DAC/magic/ls_lv2hv_1v8_3v3.mag child 0 0
 
     # Driver stage 1 (M_dn/M_dp at x=2500) + stage 2 (M_dn2/M_dp2 at x=3050)
     set dnx  2500; set dn2x 3050; set ny 220
@@ -417,15 +417,15 @@ proc build_dac_1b_3v3 {} {
     box 2400 1200 3400 2200; paint nwell
     box 2050 1050 2600 2200; paint nwell
 
-    # Resistors (packed at x=3650 and x=4050, y=250)
-    set r1x 3650; set r2x 4050; set ry 250
+    # Resistors (urpm.1a-clean 1p41 w=1.41 l=40.8, ~280 x 4635 lambda each)
+    set r1x 3650; set r2x 4250; set ry 250
     box $r1x $ry $r1x $ry
-    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 R_lpf1 w 0.69 l 20.0 m 1
+    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_1p41 R_lpf1 w 1.41 l 40.8 m 1
     box $r2x $ry $r2x $ry
-    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_0p69 R_lpf2 w 0.69 l 20.0 m 1
+    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_1p41 R_lpf2 w 1.41 l 40.8 m 1
 
-    # MiM caps (packed at x=4450 and x=6850, y=250)
-    set c1x 4450; set c2x 6850; set cy 250
+    # MiM caps (placed clear of 1p41 resistors)
+    set c1x 4900; set c2x 7300; set cy 250
     box $c1x $cy $c1x $cy
     magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1 C_lpf1 w 20.0 l 20.0 mf 1
     box $c2x $cy $c2x $cy
@@ -455,17 +455,17 @@ proc build_dac_1b_3v3 {} {
         box [expr {$d0x-15}] [expr {$dy_strap-15}] [expr {$d2x+15}] [expr {$dy_strap+15}]; paint met2
     }
 
-    # Power rails: vssa y=60, vdda y=2960 (width 9150)
+    # Power rails: vssa y=60, vdda y=5300 (clear above 1p41 resistors & yCap2, width 9950)
     set yvss 60
-    set yvdd 2960
-    route_h_m3 0 9150 $yvss 120; label vssa FreeSans 0.3 0 0 0 c met3; port make 1
-    route_h_m3 0 9150 $yvdd 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 2
+    set yvdd 5300
+    route_h_m3 0 9950 $yvss 120; label vssa FreeSans 0.3 0 0 0 c met3; port make 1
+    route_h_m3 0 9950 $yvdd 120; label vdda FreeSans 0.3 0 0 0 c met3; port make 2
 
     # Connect ls_lv2hv_1v8_3v3 power pins (placed at 120, 100):
     # vssa at (200, 160) -> yvss=60 on met3
     box 140 60 260 200; paint met3
-    # vdda at (1000, 1780) -> met4 up to yvdd=2960
-    drop_via3 1000 1780; box 970 1760 1030 2980; paint met4
+    # vdda at (1000, 1780) -> met4 up to yvdd=5250
+    drop_via3 1000 1780; box 970 1760 1030 [expr {$yvdd+20}]; paint met4
     drop_via3 1000 $yvdd
     # vccd at (120..520, 1780) -> port vccd at (60, 1780) on met3
     route_h_m3 0 160 1780 80
@@ -481,9 +481,11 @@ proc build_dac_1b_3v3 {} {
         connect_to_hbus $bx $by $bx $yvss
     }
 
-    # Driver PMOS sources & bodies -> VDDA
+    # Driver PMOS sources & bodies -> VDDA via met4 (completely clears G/D met2 and m2.2!)
     foreach {px py} [list $dps_x $dps_y $dp2s_x $dp2s_y] {
-        connect_to_hbus $px $py $px $yvdd
+        drop_via1 $px $py; drop_via2 $px $py; drop_via3 $px $py
+        box [expr {int($px)-20}] [expr {int($py)-20}] [expr {int($px)+20}] [expr {$yvdd+20}]; paint met4
+        drop_via3 $px $yvdd
     }
     foreach {bx by} [list $dpb_x $dpb_y $dp2b_x $dp2b_y] {
         set jx [expr {int($bx) - 150}]
@@ -538,7 +540,7 @@ proc build_dac_1b_3v3 {} {
     }
 
     # R_lpf1.R1 <-> R_lpf2.R1 <-> C_lpf1.C1 (n_rc1)
-    set yMid 2540
+    set yMid 4980
     if {$r1t_x ne "" && $r2t_x ne "" && $c1t_x ne ""} {
         drop_via1 $r1t_x $r1t_y; route_v_m2 $r1t_x $r1t_y $yMid; drop_via2 $r1t_x $yMid
         drop_via1 $r2t_x $r2t_y; route_v_m2 $r2t_x $r2t_y $yMid; drop_via2 $r2t_x $yMid
@@ -550,7 +552,7 @@ proc build_dac_1b_3v3 {} {
     }
 
     # R_lpf2.R2 -> C_lpf2.C1 -> dac_vout_3v3
-    set yCap2 2720
+    set yCap2 5100
     if {$r2b_x ne "" && $c2t_x ne ""} {
         set r2b_jx [expr {int($r2b_x) + 150}]
         drop_via1 $r2b_x $r2b_y

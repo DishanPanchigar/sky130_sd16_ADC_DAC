@@ -226,22 +226,31 @@ def main():
 
     dig_pins = parse_def_pins("/home/dishan0701/ADC_DAC/build/adc_dac_dig_core.def", ["clk", "adc_bs", "dac_bs"])
 
+    def step_dig_pin_up_m2(x, y, pin_layer):
+        """Step a top-edge dig_core met2 pin straight up on 140 nm met2 clear of internal met3."""
+        x, y = snap5(x), snap5(y)
+        via_y = snap5(dig_y + dig_bb.height() + 800)
+        if pin_layer == "met2":
+            top.shapes(met2).insert(pya.Box(x - 70, y - 100, x + 70, via_y + 200))
+        return x, via_y
+
     # 1. Connect digital dac_bs -> DAC dac_bs_1v8 (local (600, 8800) nm on met3)
     if "dac_bs" in dig_pins:
         dx, dy, dl = dig_pins["dac_bs"]
-        dig_dac_x, dig_dac_y = dig_x + dx, dig_y + dy
+        dig_dac_x, dig_dac_y = step_dig_pin_up_m2(dig_x + dx, dig_y + dy, dl)
         ana_dac_x, ana_dac_y = dac_x + 600, dac_y + 8800
         route_m5_path([(dig_dac_x, dig_dac_y), (dig_dac_x, ana_dac_y), (ana_dac_x, ana_dac_y)], dl, "met3")
         print(f"  Connected dac_bs: dig({dig_dac_x},{dig_dac_y},{dl}) -> dac({ana_dac_x},{ana_dac_y},met3)")
 
     # 2. Connect ADC adc_bs_1v8 (local (109300, 26500) nm on met3) -> digital adc_bs
-    #    Route UP above dig_core (y = dig_top + 7840 = 139000) to stay completely clear of
-    #    dac_bs (y = dac_y + 8800 = 134740) and clk (y <= dig_clk_y = 130917)!
+    #    Step adc_bs_1v8 right +400 nm on met3 (to local 109700) so met4 pad clears internal phi2_y1b met4@108670!
     if "adc_bs" in dig_pins:
         ax, ay, al = dig_pins["adc_bs"]
-        dig_adc_x, dig_adc_y = dig_x + ax, dig_y + ay
-        ana_adc_x, ana_adc_y = adc_x + 109300, adc_y + 26500
-        adc_bs_bus_y = snap5(dig_y + dig_bb.height() + 7840)
+        dig_adc_x, dig_adc_y = step_dig_pin_up_m2(dig_x + ax, dig_y + ay, al)
+        ana_adc_port_x, ana_adc_y = adc_x + 109300, adc_y + 26500
+        ana_adc_x = adc_x + 109800
+        top.shapes(met3).insert(pya.Box(ana_adc_port_x - 200, ana_adc_y - 250, ana_adc_x + 250, ana_adc_y + 250))
+        adc_bs_bus_y = snap5(max(dig_y + dig_bb.height() + 7840, dac_y + 8800 + 4800))
         route_m5_path(
             [(dig_adc_x, dig_adc_y), (dig_adc_x, adc_bs_bus_y), (ana_adc_x, adc_bs_bus_y), (ana_adc_x, ana_adc_y)],
             al,
@@ -250,15 +259,14 @@ def main():
         print(f"  Connected adc_bs: adc({ana_adc_x},{ana_adc_y},met3) -> bus(y={adc_bs_bus_y}) -> dig({dig_adc_x},{dig_adc_y},{al})")
 
     # 3. Connect digital clk -> ADC clk_1v8 (local (103100, 9600) nm on met3)
-    #    Step clk_1v8 on met3 to local (103400, 11200) where met4 is clear, then route
-    #    down to bottom routing channel (y = core_y0 + 5000) OUTSIDE adc_dsm2_3v3.
+    #    Step clk_1v8 on met3 to local (103600, 11200) so met4 pad clears internal vssa met4@102570!
     if "clk" in dig_pins:
         cx, cy, cl = dig_pins["clk"]
-        dig_clk_x, dig_clk_y = dig_x + cx, dig_y + cy
+        dig_clk_x, dig_clk_y = step_dig_pin_up_m2(dig_x + cx, dig_y + cy, cl)
         ana_clk_port_x, ana_clk_port_y = adc_x + 103100, adc_y + 9600
-        ana_clk_x, ana_clk_y = adc_x + 103400, adc_y + 11200
-        top.shapes(met3).insert(pya.Box(ana_clk_port_x - 150, ana_clk_port_y - 150, ana_clk_port_x + 150, ana_clk_y + 150))
-        top.shapes(met3).insert(pya.Box(ana_clk_port_x - 150, ana_clk_y - 150, ana_clk_x + 150, ana_clk_y + 150))
+        ana_clk_x, ana_clk_y = adc_x + 103600, adc_y + 11200
+        top.shapes(met3).insert(pya.Box(ana_clk_port_x - 150, ana_clk_port_y - 150, ana_clk_port_x + 150, ana_clk_y + 300))
+        top.shapes(met3).insert(pya.Box(ana_clk_port_x - 150, ana_clk_y - 300, ana_clk_x + 300, ana_clk_y + 300))
         chan_y = snap5(core_y0 + 5000)
         route_m5_path([(dig_clk_x, dig_clk_y), (dig_clk_x, chan_y), (ana_clk_x, chan_y), (ana_clk_x, ana_clk_y)], cl, "met3")
         # Coplanar met5 ground shield parallel to clk horizontal run in bottom channel (tied to analog vssa)
@@ -283,8 +291,8 @@ def main():
 
     # 5. Tie center nwell isolation stripe & outer nwell ring to analog vdda on met4,
     #    and bridge horizontally to adc_dsm2_3v3 on met5 (flying over met3 vssa & met4 analog buses)
-    adc_vdda_y = snap5(adc_y + 68500)
-    dac_vdda_y = snap5(dac_y + 29600)
+    adc_vdda_y = snap5(adc_y + 70500)
+    dac_vdda_y = snap5(dac_y + 53000)
     drop_via_stack(nw_guard_x, n_ring_y1, "met1", "met4")
     drop_via_stack(nw_guard_x, dac_vdda_y, "met1", "met4")
     drop_via_stack(nw_guard_x, adc_vdda_y, "met1", "met5")
@@ -307,9 +315,9 @@ def main():
     top.shapes(met4).insert(pya.Box(moat_vccd_x - 400, min(vpwr_y, dac_vccd_y) - 400, moat_vccd_x + 400, max(vpwr_y, dac_vccd_y) + 400))
     drop_via_stack(moat_vccd_x, dac_vccd_y, "met3", "met4")
     top.shapes(met3).insert(pya.Box(moat_vccd_x - 400, dac_vccd_y - 400, dac_vccd_x + 400, dac_vccd_y + 400))
-    # Branch B: ADC vccd on met5 (y = adc_y + 81000, clear of adc_vdda@68500 and adc_bs@139000)
+    # Branch B: ADC vccd on met5 (y = adc_y + 93500, clear of adc top@90400, adc_vdda@70500, and adc_bs!)
     adc_vccd_x, adc_vccd_y = snap5(adc_x + 105000), snap5(adc_y + 34400)
-    adc_vccd_bus_y = snap5(adc_y + 81000)
+    adc_vccd_bus_y = snap5(adc_y + 93500)
     top.shapes(met5).insert(pya.Box(moat_vccd_x - 800, min(vpwr_y, adc_vccd_bus_y) - 800, moat_vccd_x + 800, max(vpwr_y, adc_vccd_bus_y) + 800))
     top.shapes(met5).insert(pya.Box(moat_vccd_x - 800, adc_vccd_bus_y - 800, adc_vccd_x + 800, adc_vccd_bus_y + 800))
     top.shapes(met5).insert(pya.Box(adc_vccd_x - 800, min(adc_vccd_bus_y, adc_vccd_y) - 800, adc_vccd_x + 800, max(adc_vccd_bus_y, adc_vccd_y) + 800))
