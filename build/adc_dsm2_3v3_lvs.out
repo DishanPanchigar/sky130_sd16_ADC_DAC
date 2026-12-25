@@ -17,10 +17,11 @@ Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_T6LV8J in circuit comp
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_T6LV8J in circuit ls_hv2lv_3v3_1v8 (0)(2 instances)
 Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_KWF89R in circuit ls_hv2lv_3v3_1v8 (0)(2 instances)
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_39V6EX in circuit ota_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_0p69_ZJDNK8 in circuit ota_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_Q5A8D5 in circuit ota_3v3 (0)(2 instances)
-Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_U5SXC8 in circuit ota_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_SB3G6M in circuit ota_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_CLYL73 in circuit ota_3v3 (0)(4 instances)
-Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_0p69_FQSH43 in circuit adc_dsm2_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_0p69_W2MLRS in circuit adc_dsm2_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_U5SXC8 in circuit adc_dsm2_3v3 (0)(3 instances)
 Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_EAEJBG in circuit adc_dsm2_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_VCJ9A3 in circuit adc_dsm2_3v3 (0)(1 instance)
@@ -40,11 +41,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nand2_3v3                       |Circuit 2: nand2_3v3                       
 -------------------------------------------|-------------------------------------------
-b                                          |b                                          
-a                                          |a                                          
+vdda                                       |vdda                                       
 y                                          |y                                          
 vssa                                       |vssa                                       
-vdda                                       |vdda                                       
+b                                          |b                                          
+a                                          |a                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nand2_3v3 and nand2_3v3 are equivalent.
@@ -112,9 +113,9 @@ Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3
 -------------------------------------------|-------------------------------------------
 in_1v8                                     |in_1v8                                     
 vssa                                       |vssa                                       
+vdda                                       |vdda                                       
 vccd                                       |vccd                                       
 out_3v3                                    |out_3v3                                    
-vdda                                       |vdda                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ls_lv2hv_1v8_3v3 and ls_lv2hv_1v8_3v3 are equivalent.
@@ -133,13 +134,13 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nonov_clk_3v3                   |Circuit 2: nonov_clk_3v3                   
 -------------------------------------------|-------------------------------------------
-phi2                                       |phi2                                       
-phi1                                       |phi1                                       
+vdda                                       |vdda                                       
+vssa                                       |vssa                                       
 clk                                        |clk                                        
 phi1b                                      |phi1b                                      
 phi2b                                      |phi2b                                      
-vdda                                       |vdda                                       
-vssa                                       |vssa                                       
+phi1                                       |phi1                                       
+phi2                                       |phi2                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nonov_clk_3v3 and nonov_clk_3v3 are equivalent.
@@ -184,10 +185,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: ls_hv2lv_3v3_1v8                |Circuit 2: ls_hv2lv_3v3_1v8                
 -------------------------------------------|-------------------------------------------
-in_3v3                                     |in_3v3                                     
-out_1v8                                    |out_1v8                                    
 vccd                                       |vccd                                       
 vssa                                       |vssa                                       
+in_3v3                                     |in_3v3                                     
+out_1v8                                    |out_1v8                                    
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ls_hv2lv_3v3_1v8 and ls_hv2lv_3v3_1v8 are equivalent.
@@ -197,10 +198,11 @@ Subcircuit summary:
 Circuit 1: ota_3v3                         |Circuit 2: ota_3v3                         
 -------------------------------------------|-------------------------------------------
 sky130_fd_pr__pfet_g5v0d10v5 (3)           |sky130_fd_pr__pfet_g5v0d10v5 (3)           
+sky130_fd_pr__res_xhigh_po_0p69 (1)        |sky130_fd_pr__res_xhigh_po_0p69 (1)        
 sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
 sky130_fd_pr__nfet_g5v0d10v5 (4)           |sky130_fd_pr__nfet_g5v0d10v5 (4)           
-Number of devices: 8                       |Number of devices: 8                       
-Number of nets: 9                          |Number of nets: 9                          
+Number of devices: 9                       |Number of devices: 9                       
+Number of nets: 10                         |Number of nets: 10                         
 ---------------------------------------------------------------------------------------
 Circuits match uniquely.
 Netlists match uniquely.
@@ -211,8 +213,8 @@ Circuit 1: ota_3v3                         |Circuit 2: ota_3v3
 inp                                        |inp                                        
 inn                                        |inn                                        
 vbias                                      |vbias                                      
-out                                        |out                                        
 vssa                                       |vssa                                       
+out                                        |out                                        
 vdda                                       |vdda                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

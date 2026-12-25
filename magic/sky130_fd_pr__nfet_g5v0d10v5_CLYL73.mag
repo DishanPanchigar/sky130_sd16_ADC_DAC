@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1798204866
+timestamp 1798222738
 << pwell >>
 rect -637 -658 637 658
 << mvnmos >>
@@ -192,21 +192,21 @@ rect 33 -478 185 -472
 rect 251 -478 403 -472
 << labels >>
 rlabel mvpsubdiffcont 0 -593 0 -593 0 B
-port 42 nsew
+port 37 nsew
 rlabel mvndiffc -436 0 -436 0 0 D0
-port 43 nsew
+port 38 nsew
 rlabel polycont -327 455 -327 455 0 G
 port 3 nsew
 rlabel mvndiffc -218 0 -218 0 0 S1
-port 44 nsew
+port 39 nsew
 rlabel polycont -109 455 -109 455 0 G
 port 3 nsew
 rlabel mvndiffc 0 0 0 0 0 D2
-port 45 nsew
+port 40 nsew
 rlabel polycont 109 455 109 455 0 G
 port 3 nsew
 rlabel mvndiffc 218 0 218 0 0 S3
-port 46 nsew
+port 41 nsew
 rlabel polycont 327 455 327 455 0 G
 port 3 nsew
 << properties >>

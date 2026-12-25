@@ -6,10 +6,10 @@ Self-contained hard macro IP package for integrating the 16-bit 160 MHz Sigma-De
 
 | File | Purpose |
 |---|---|
-| [`gds/sky130_sd16_adcdac.gds`](gds/sky130_sd16_adcdac.gds) | Full GDSII shifted to `(0, 0)` origin (`401.030 um x 161.240 um`) with 46 pin geometries & labels (`0` KLayout DRC errors) |
-| [`lef/sky130_sd16_adcdac.lef`](lef/sky130_sd16_adcdac.lef) | Abstract LEF (`CLASS BLOCK`, `SIZE 401.030 BY 161.240`, 46 `PIN`s, `OBS` on `li1..met5`) |
+| [`gds/sky130_sd16_adcdac.gds`](gds/sky130_sd16_adcdac.gds) | Full GDSII shifted to `(0, 0)` origin (`404.580 um x 163.740 um`) with 46 pin geometries & labels (`0` default DRC, `4,467` full `feol/beol/offgrid` items) |
+| [`lef/sky130_sd16_adcdac.lef`](lef/sky130_sd16_adcdac.lef) | Abstract LEF (`CLASS BLOCK`, `SIZE 404.580 BY 163.740`, 46 `PIN`s, `OBS` on `li1..met5`) |
 | [`verilog/sky130_sd16_adcdac_stub.v`](verilog/sky130_sd16_adcdac_stub.v) | Synthesizable `(* blackbox *)` Verilog stub (`USE_POWER_PINS` supported) |
-| [`lib/sky130_sd16_adcdac.lib`](lib/sky130_sd16_adcdac.lib) | Liberty timing/power stub (`160 MHz` `clk`, `pg_pin`s for `vccd`/`vssd`/`vdda`/`vssa`) |
+| [`lib/sky130_sd16_adcdac.lib`](lib/sky130_sd16_adcdac.lib) | Liberty timing/power stub (`area : 66245.9`, `160 MHz` `clk`, `rst_n` `recovery_rising`/`removal_rising`, `pg_pin`s for `vccd`/`vssd`/`vdda`/`vssa`) |
 | [`scripts/export_macro.py`](scripts/export_macro.py) | Reproducible KLayout `pya` script to regenerate GDS + LEF from `build/sky130_sd16_adcdac.gds` |
 
 ---
@@ -19,9 +19,9 @@ Self-contained hard macro IP package for integrating the 16-bit 160 MHz Sigma-De
 | Domain | Pins | Layer | Edge / Access |
 |---|---|---|---|
 | **1.8V Digital** | `clk`, `rst_n`, `adc_en`, `dac_en`, `dac_data[15:0]`, `adc_data[15:0]`, `adc_valid` | `met3` | Top (`36` pins spread across `x = 13.35..198.92 um` at `5.30 um` pitch) & bottom (`dac_data[0]`), flying over `met1` guard rings |
-| **3.3V Analog** | `vin`, `vcm`, `vrefp`, `vrefn` | `met4` | Bottom edge (`x = 216.32..219.82 um`, `1.0 um` pitch) in the open moat channel on the analog side |
-| **3.3V Analog Out** | `dac_vout_3v3` | `met3` | Right edge (`x = 399.53..401.03 um`) |
-| **Digital Power** | `vccd` (`1.8 V`), `vssd` (`0 V`) | `met4` | Top (`5` `1.2 um` stripes) & bottom (`6` `1.2 um` stripes) |
+| **3.3V Analog** | `vin`, `vcm`, `vrefp`, `vrefn` | `met4` | Bottom edge (open moat channel on the analog side) |
+| **3.3V Analog Out** | `dac_vout_3v3` | `met3` | Right edge (`x = 403.08..404.58 um`, connected at `dac_x + 82.30 um`) |
+| **Digital Power** | `vccd` (`1.8 V`), `vssd` (`0 V`) | `met4` | Top (**all `9`** `1.2 um` stripes) & bottom (**all `10`** `1.2 um` stripes) |
 | **Analog Power** | `vdda` (`3.3 V`), `vssa` (`0 V`) | `met4` / `met3` | Top (`vdda`) & bottom (`vssa`) edges, isolated from digital `vccd`/`vssd` |
 
 ---

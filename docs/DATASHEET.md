@@ -1,9 +1,9 @@
 # Datasheet: `sky130_sd16_adcdac`
 ## 16-Bit 160 MHz Mixed-Signal Sigma-Delta ADC + DAC Hard Macro (SKY130A)
 
-**Document Version**: 1.1  
+**Document Version**: 1.2  
 **Technology**: SkyWater 130 nm (`sky130A`: `sky130_fd_sc_hd` 1.8 V + `g5v0d10v5` 3.3 V)  
-**Macro Dimensions**: `404.580 um x 161.240 um` (`65,234.5 um^2 = 0.06523 mm^2`)  
+**Macro Dimensions**: `404.580 um x 163.740 um` (`66,245.9 um^2 = 0.06625 mm^2`)  
 
 ---
 
@@ -24,9 +24,9 @@ The macro integrates a 2nd-order `3.3 V` switched-capacitor $\Delta\Sigma$ ADC m
   - `1.50 um` outer `p+` tap ring + `2.60 um` outer `nwell`/`n+` guard ring around the full perimeter.
   - `10 um` dedicated bottom `clk` routing channel with coplanar `met5` `vssa` ground shield.
 - **SoC-Ready Hard Macro (`macro/sky130_sd16_adcdac/`)**:
-  - `46` perimeter-exposed pins outside guard rings (`5.30 um` top digital I/O pitch).
+  - `46` perimeter-exposed pins outside guard rings (`5.30 um` top digital I/O pitch, all `9` `VPWR` + `10` `VGND` stripes).
   - Provided with GDSII, abstract LEF (`CLASS BLOCK`), Liberty (`.lib`), and Verilog `(* blackbox *)` stub.
-  - `0` KLayout `sky130A_mr.drc` violations and `46/46` distinct external pin nets (`0` shorts).
+  - `6` distinct non-overlapping `met5` inter-block nets, `46/46` perimeter pins contacting metal (`0` shorts), `0` default KLayout DRC (`4,467` full `feol/beol/offgrid` items — see [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md)).
 
 ---
 
@@ -78,10 +78,11 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | **Digital Setup Slack (WNS)** | Post-route STA (`160 MHz`, `0.15 ns` uncert.) | `+0.44 ns` (`WNS = 0.00 ns`) | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
 | **Digital Core Power** | `160 MHz` (`2.84 mW` int. + `1.00 mW` sw.) | `3.84 mW` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
 | **Digital-Only Loopback Dynamic Perf.** | `adc_dac_dig_core_pnr.v` (`dac_dsm2 -> adc_decim_sinc3`, 1024-pt FFT) | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
-| **OTA Post-Layout DC Gain** | `ota_3v3_mag.spice` (2-stage Miller), `200 fF` load | `65.70 dB` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
-| **OTA Post-Layout UGBW** | `ota_3v3_mag.spice` (2-stage Miller), `200 fF` load | `390.8 MHz` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
-| **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty | `vout_avg = 1.6586 V`, `vout_pp = 86.4 mV` (`55.8 pA` static) | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
-| **ADC Post-Layout DC Sweep** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..400 ns`) | `0.825 V -> 33.6%`, `1.65 V -> 55.9%`, `2.475 V -> 74.6%` duty | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
+| **Non-Overlapping Clock (`nonov_clk_3v3`)** | Post-layout @ `160 MHz` (`20 fF` load) | `DEAD_12 = +536.3 ps`, `DEAD_21 = +535.8 ps` (no overlap) | [`magic/build_adc_dsm2.tcl`](../magic/build_adc_dsm2.tcl) |
+| **OTA Post-Layout DC Gain / UGBW / PM** | `ota_3v3_mag.spice`, real bias `1.046 V`, `200 fF` | `65.83 dB` / `316.2 MHz` / **`+57.4°`** (`229.3 uA`) | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
+| **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty (`800..1000 ns`) | `vout_avg = 1.729 V`, `vout_pp = 4.42 mV` (`54.2 pA` static) | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
+| **ADC Post-Layout DC Sweep** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..400 ns`) | `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
+| **Full-Chain Mixed-Signal Co-Sim** | P&R `dac_dsm2` -> `dac_1b_3v3` -> `adc_dsm2_3v3` -> P&R `Sinc3` | 5-pt sweep `R² = 0.9959`, slope `0.6839` (ideal `0.7500`), max fit err `1.80% FS` | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
 
 ---
 
@@ -91,9 +92,9 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 |---|---|
 | **Macro Name** | `sky130_sd16_adcdac` |
 | **LEF Class / Symmetry** | `CLASS BLOCK` / `SYMMETRY X Y R90` |
-| **Origin & Outline** | `(0.000, 0.000)` to `(404.580, 161.240) um` |
-| **Digital Core Footprint** | `192.27 um x 107.55 um` (`16,525 um^2` cell area, `87%` util.) |
-| **ADC Analog Macro Footprint** | `171.16 um x 95.44 um` |
-| **DAC Analog Macro Footprint** | `72.70 um x 30.20 um` |
+| **Origin & Outline** | `(0.000, 0.000)` to `(404.580, 163.740) um` |
+| **Digital Core Footprint** | `195.20 um x 109.16 um` (`16,525 um^2` cell area, `87%` util.) |
+| **ADC Analog Macro Footprint** | `171.78 um x 97.94 um` |
+| **DAC Analog Macro Footprint** | `92.70 um x 30.20 um` |
 | **Obstructions (`OBS`)** | `li1`, `met1`, `met2`, `met5` full macro; `met3`, `met4` inset `1.600 um` from perimeter |
-| **Signoff DRC** | `0` violations (`sky130A_mr.drc`) |
+| **Signoff DRC** | `0` default `sky130A_mr.drc` (`4,467` full `feol/beol/offgrid` items on macro) |

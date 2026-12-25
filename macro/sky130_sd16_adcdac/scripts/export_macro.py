@@ -198,21 +198,21 @@ def main():
         add_pin(name, "INPUT", "ANALOG", [("met4", route_x - 200, 0, route_x + 200, 1500)])
 
     #    - dac_vout_3v3: route right on met3 from DAC output to right perimeter edge (x=w_nm)
-    dac_out_x = snap5(dac_x + 62300)
+    dac_out_x = snap5(dac_x + 82300)
     dac_out_y = snap5(dac_y + 27200)
     top.shapes(met3).insert(pya.Box(dac_out_x - 200, dac_out_y - 300, w_nm, dac_out_y + 300))
     add_pin("dac_vout_3v3", "OUTPUT", "ANALOG", [("met3", w_nm - 1500, dac_out_y - 300, w_nm, dac_out_y + 300)])
 
-    # 3. Power & ground rails extended outside guard rings to top/bottom perimeter edges
+    # 3. Power & ground rails extended outside guard rings to top/bottom perimeter edges (all 9 VPWR + 10 VGND stripes)
     vccd_rects = []
-    for xc in (77300, 117300, 137300, 157300, 177300):
+    for xc in (17300, 37300, 57300, 77300, 97300, 117300, 137300, 157300, 177300):
         px = snap5(dig_x + xc)
         y_start = snap5(dig_y + 103000)
         top.shapes(met4).insert(pya.Box(px - 600, y_start, px + 600, h_nm))
         vccd_rects.append(("met4", px - 600, h_nm - 1500, px + 600, h_nm))
 
     vssd_rects = []
-    for xc in (87300, 107300, 127300, 147300, 167300, 187300):
+    for xc in (7300, 27300, 47300, 67300, 87300, 107300, 127300, 147300, 167300, 187300):
         px = snap5(dig_x + xc)
         y_end = snap5(dig_y + 3000)
         top.shapes(met4).insert(pya.Box(px - 600, 0, px + 600, y_end))

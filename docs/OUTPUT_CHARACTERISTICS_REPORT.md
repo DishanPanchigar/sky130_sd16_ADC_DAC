@@ -16,27 +16,49 @@ This report summarizes all measured simulation outputs, physical DRC checks, LVS
 
 ---
 
-## 2. Analog Schematic vs. Post-Layout `ngspice` Characteristics (`tt`, `25°C`)
+## 2. Analog Post-Layout `ngspice` Characteristics (`tt`, `25°C`)
 
-| Block | Schematic (`ngspice/analog_blocks.spice`) | Post-Layout Extracted (`ngspice/tb_*_postlayout.spice`) |
+| Block | Post-Layout Extracted (`build/*_mag.spice`) | Key Conditions / Notes |
 |---|---|---|
-| **`ota_3v3`** (`200 fF` load) | `DC gain = 59.35 dB`, `UGBW = 630.7 MHz` (`67.92 dB` in `tb_analog.spice`) | `DC gain = 65.70 dB`, `UGBW = 390.8 MHz` |
-| **`dac_1b_3v3`** (`160 MHz`, 50% duty) | `dac_vout_avg = 1.6509 V` | `vout_avg = 1.6586 V`, `vout_pp = 86.4 mV` (`0V->1.67 nV`, `1.8V->3.300 V`, `55.8 pA` static) |
-| **`comp_3v3`** (`inp=2.0 V, inn=1.65 V`) | `q = 3.30 V`, `qb = 0 V` | `vq_hi = 3.3000 V`, `vqb_hi = 1.43 uV` |
-| **`adc_dsm2_3v3`** (`160 MHz` DC sweep) | `0.825 V -> 30.9%`, `1.65 V -> 58.4%`, `2.475 V -> 76.1%` duty | `0.825 V -> 33.6%`, `1.65 V -> 55.9%`, `2.475 V -> 74.6%` duty (`50..400 ns`) |
+| **`nonov_clk_3v3`** | **`DEAD_12 = +536.3 ps`**, **`DEAD_21 = +535.8 ps`** | `160 MHz`, `20 fF` load (`phi1_w = 2.53 ns`, `phi2_w = 2.65 ns`, zero overlap) |
+| **`ota_3v3`** (`200 fF` load) | **`DC gain = 65.83 dB`**, **`UGBW = 316.2 MHz`**, **`PM = +57.4°`** | Real on-chip bias (`XR_bias l=10.0` -> `vbias = 1.046 V`, `I_tot = 229.3 uA`), `C_c = 12x12 um`, `R_z = 1.5 um` |
+| **`dac_1b_3v3`** (`160 MHz`, 50% duty) | `vout_avg = 1.729 V`, **`vout_pp = 4.42 mV`** (`800..1000 ns`) | DC check: `0 V -> 0.000 V`, `1.8 V -> 3.300 V`, static `I_VDDA = 54.2 pA` |
+| **`comp_3v3`** | `inp=2.0 V -> q=3.300 V, qb=0.000 V`; `inp=1.3 V -> q=0.000 V, qb=3.300 V` | `inn = 1.65 V`, `160 MHz` StrongARM + SR latch |
+| **`adc_dsm2_3v3`** (`160 MHz` DC sweep) | `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty | `50..400 ns` (`350 ns` window), rail-to-rail `0..1.8 V` `adc_bs_1v8` |
+
+---
+
+## 2b. Full-Chain Post-Layout Mixed-Signal Co-Simulation
+
+End-to-end 5-point sweep chaining the real **gate-level P&R digital core** (`build/adc_dac_dig_core_pnr.v`) and **Magic-extracted post-layout SPICE macros** (`build/dac_1b_3v3_mag.spice`, `build/adc_dsm2_3v3_mag.spice`) at `160 MHz`:
+`dac_data[15:0]` → P&R `dac_dsm2` (`256` cyc) → post-layout `dac_1b_3v3` (`1.0–1.6 µs` avg) → post-layout `adc_dsm2_3v3` (`256` cyc) → P&R `adc_decim_sinc3` → `adc_data[15:0]`.
+
+| `dac_data` | `dac_duty` | `dac_vout_3v3` | `dac_vout_pp` | `adc_duty` | `adc_data` (`Sinc3`) | `int1` Swing | `int2` Swing |
+|---|---|---|---|---|---|---|---|
+| `0x2000` (`8192`) | `0.2148` | `0.738 V` | `56.8 mV` | `0.2266` | `14848` | `[-0.11, 1.98] V` | `[0.36, 2.39] V` |
+| `0x4000` (`16384`) | `0.3047` | `1.052 V` | `64.7 mV` | `0.3359` | `22015` | `[0.01, 2.12] V` | `[0.53, 2.43] V` |
+| `0x8000` (`32768`) | `0.4961` | `1.668 V` | `28.7 mV` | `0.5156` | `33792` | `[0.99, 2.64] V` | `[0.77, 2.59] V` |
+| `0xC000` (`49152`) | `0.6836` | `2.289 V` | `61.2 mV` | `0.6562` | `43007` | `[1.30, 3.21] V` | `[0.80, 2.78] V` |
+| `0xE000` (`57344`) | `0.7734` | `2.594 V` | `54.2 mV` | `0.7539` | `49407` | `[1.71, 3.26] V` | `[0.90, 2.57] V` |
+
+- **End-to-end linear fit (`dac_data -> adc_data`)**: slope = `0.6839` (ideal `0.7500`), offset = `+10204 LSB` (ideal `+8192`), `R² = 0.99593`, max deviation from linear fit = `1.80% FS`.
+- **Post-layout ADC linear fit (`dac_vout -> adc_duty`)**: slope = `0.2764 /V` (ideal `0.3030 /V`), offset = `+0.0367`, `R² = 0.99600`, max error vs ideal `V/3.3` = `3.73% FS`.
 
 ---
 
 ## 3. Physical DRC & Connectivity Verification
 
+> **DRC Mode Note**: KLayout `sky130A_mr.drc` defaults to `feol=false beol=false offgrid=false`. Both default and full signoff (`feol=true beol=true offgrid=true`) results are reported below.
+
 | Check | Tool / Rule Deck | Target | Result | Report / Artifact |
 |---|---|---|---|---|
 | **Digital Route DRC** | OpenROAD | `build/adc_dac_dig_core.def` | **0** violations | [`build/dig_route_drc.rpt`](../build/dig_route_drc.rpt) |
-| **Analog Macro Magic DRC** | Magic `sky130A.tech` | `ota_3v3`, `dac_1b_3v3`, `adc_dsm2_3v3` + 7 subcells | **0** errors, **0** port shorts | `magic/build_analog_macros.tcl` |
-| **ADC Macro KLayout DRC** | KLayout `sky130A_mr.drc` | `build/adc_dsm2_3v3.gds` | **0** violations | [`build/adc_dsm2_3v3_klayout_drc.lyrdb`](../build/adc_dsm2_3v3_klayout_drc.lyrdb) |
-| **Top-Level Die KLayout DRC** | KLayout `sky130A_mr.drc` | `build/sky130_sd16_adcdac.gds` | **0** violations | [`build/klayout_drc_final.lyrdb`](../build/klayout_drc_final.lyrdb) |
-| **Hard Macro KLayout DRC** | KLayout `sky130A_mr.drc` | `macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds` | **0** violations | [`macro/sky130_sd16_adcdac/macro_drc.lyrdb`](../macro/sky130_sd16_adcdac/macro_drc.lyrdb) |
-| **BEOL Pin Connectivity & Shorts** | KLayout `LayoutToNetlist` (`met1..met5`, `capm`-aware) | `macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds` | **46 / 46** distinct pin nets, **0** unconnected, **0** shorts | Verified via KLayout `l2n` |
+| **Analog `ota_3v3` Full DRC** | KLayout `sky130A_mr.drc` (full) | `build/ota_3v3.gds` | **1** item (PDK-only `urpm.1a`) | Verified via `drc-full` |
+| **Top-Level Die Default DRC** | KLayout `sky130A_mr.drc` (default) | `build/sky130_sd16_adcdac.gds` | **0** violations | [`build/klayout_drc_final.lyrdb`](../build/klayout_drc_final.lyrdb) |
+| **Top-Level Die Full DRC** | KLayout `sky130A_mr.drc` (full) | `build/sky130_sd16_adcdac.gds` | **4,431** items (`m3.4`: 1753, `via2.5`: 1235, `li.3`: 524, `npc.1`: 245, etc.) | `make drc-full` |
+| **Hard Macro Full DRC** | KLayout `sky130A_mr.drc` (full) | `macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds` | **4,467** items (`+36` vs die: `29 m3.2`, `6 m2.2`, `1` other) | `make macro` |
+| **`met5` Inter-Block Isolation** | KLayout `pya.Region(72,20).merged()` | Die & Macro GDS | **6 distinct polygons** (`clk`, `adc_bs`, `dac_bs`, `vccd`, `adc_vdda`, `shield`), **0** shorts | Verified directly |
+| **BEOL Pin Connectivity & Shorts** | KLayout `pya.Region` direct overlap | `macro/sky130_sd16_adcdac/gds/sky130_sd16_adcdac.gds` | **46 / 46** perimeter pins contacting metal, **0** top-level shorts | Verified directly |
 
 ---
 

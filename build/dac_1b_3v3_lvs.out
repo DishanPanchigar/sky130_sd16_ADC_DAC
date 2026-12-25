@@ -26,9 +26,9 @@ Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3
 -------------------------------------------|-------------------------------------------
 in_1v8                                     |in_1v8                                     
 vssa                                       |vssa                                       
+vdda                                       |vdda                                       
 vccd                                       |vccd                                       
 out_3v3                                    |out_3v3                                    
-vdda                                       |vdda                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ls_lv2hv_1v8_3v3 and ls_lv2hv_1v8_3v3 are equivalent.

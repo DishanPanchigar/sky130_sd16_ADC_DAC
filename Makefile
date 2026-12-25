@@ -1,8 +1,8 @@
 SKY130_PDK ?= /home/PDKs/sky130A
-MAGIC_TECH = $(SKY130_PDK)/libs.tech/magic/sky130A.tech
+MAGIC_RC = $(SKY130_PDK)/libs.tech/magic/sky130A.magicrc
 KLAYOUT_DRC = $(SKY130_PDK)/libs.tech/klayout/drc/sky130A_mr.drc
 
-.PHONY: all sim-rtl sim-analog synth pnr def2gds analog-layout sim-postlayout assemble drc macro clean
+.PHONY: all sim-rtl sim-analog synth pnr def2gds analog-layout sim-postlayout assemble drc drc-full macro clean
 
 all: assemble drc macro
 
@@ -20,12 +20,12 @@ pnr: synth
 	openroad -exit openroad/pnr.tcl
 
 def2gds:
-	magic -dnull -noconsole -T $(MAGIC_TECH) magic/def2gds.tcl
+	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/def2gds.tcl
 
 analog-layout:
-	rm -f magic/*.mag magic/*.ext
-	magic -dnull -noconsole -T $(MAGIC_TECH) magic/build_analog_macros.tcl
-	rm -f *.ext
+	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/build_analog_macros.tcl
+	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/build_adc_dsm2.tcl
+	rm -f *.ext magic/*.ext
 
 sim-postlayout:
 	ngspice -b ngspice/tb_ota_postlayout.spice
@@ -39,6 +39,12 @@ drc:
 	klayout -b -r $(KLAYOUT_DRC) \
 		-rd input=$(CURDIR)/build/sky130_sd16_adcdac.gds \
 		-rd report=$(CURDIR)/build/klayout_drc_final.lyrdb
+
+drc-full:
+	klayout -b -r $(KLAYOUT_DRC) \
+		-rd input=$(CURDIR)/build/sky130_sd16_adcdac.gds \
+		-rd report=$(CURDIR)/build/klayout_drc_full.lyrdb \
+		-rd feol=true -rd beol=true -rd offgrid=true
 
 macro:
 	klayout -b -r macro/sky130_sd16_adcdac/scripts/export_macro.py
