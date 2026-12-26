@@ -19,11 +19,11 @@ The `1.8 V` digital core operates at `160 MHz` (`6.25 ns` period) with an active
 
 ### 2.2 Analog Macros (`ngspice/analog_blocks.spice`, `magic/`)
 Both analog macros use `g5v0d10v5` thick-oxide `3.3 V` devices, `cap_mim_m3_1` MiM capacitors, and `urpm.1a`-clean `res_xhigh_po_1p41` high-sheet poly resistors:
-1. **`adc_dsm2_3v3` (`176.81 um x 107.50 um`)**:
+1. **`adc_dsm2_3v3` (`199.61 um x 113.50 um`)**:
    - Full 9-port (`vin`, `vcm`, `vrefp`, `vrefn`, `clk_1v8`, `adc_bs_1v8`, `vccd`, `vdda`, `vssa`) 2nd-order switched-capacitor modulator.
-   - Composed hierarchically of `2x ota_3v3` (2-stage Miller OTA with `12x12 um` `C_c` + `res_xhigh_po_1p41 l=3.07 um` nulling resistor `R_z`, `65.87 dB` gain, `281.4 MHz` UGBW, **`+63.49°` PM** at real on-chip bias `vbias = 1.048 V`), `5x cap_mim_m3_1` (`C_f1 = 14x14 um / 392 fF`), `tgate_3v3` switches, StrongARM `comp_3v3`, `nonov_clk_3v3` (**`+534.4 / +533.7 ps`** non-overlapping dead-time at `160 MHz`), `ls_lv2hv_1v8_3v3`, `ls_hv2lv_3v3_1v8`, and a `nfet_g5v0d10v5` + `res_xhigh_po_1p41` (`l=20.4 um`) bias generator.
+   - Composed hierarchically of `2x ota_3v3` (`W2_cc16_rz0.5`: `W=48 µm nf=8` diff-pair/loads/tail/outn, `W=128 µm nf=16` `M_outp`, `16x16 um` `C_c` + `res_xhigh_po_1p41 l=0.50 um` `R_z`; **`65.79 dB`**, **`344.84 MHz` LVS / `314.35 MHz` R+C PEX**, **`PM = +55.46°` LVS / `+50.81°` PEX**, all 7 PVT `PM >= +47.7°`), `5x cap_mim_m3_1` (`C_f1 = 14x14 um / 392 fF`), `tgate_3v3` switches, StrongARM `comp_3v3`, `nonov_clk_3v3` (`+537.4 / +536.7 ps` dead-time at `160 MHz`), `ls_lv2hv_1v8_3v3` (`7.0/3.5 µm nf=2`), `ls_hv2lv_3v3_1v8`, and matched `XM_bias (48 µm nf=8)` + `XR_bias (1p41 l=6.0 um)` bias generator.
 2. **`dac_1b_3v3` (`100.70 um x 53.60 um`)**:
-   - `1.8 V -> 3.3 V` cross-coupled level shifter (`ls_lv2hv_1v8_3v3`), 2-stage non-inverting `3.3 V` CMOS driver, and on-chip 2nd-order `res_xhigh_po_1p41` (`l=40.8 um`) + `cap_mim_m3_1` (`20x20 um`) low-pass reconstruction filter (`54.2 pA` static current, `4.45 mVpp` steady-state ripple at `tt`).
+   - Matched `1.8 V -> 3.3 V` cross-coupled level shifter (`ls_lv2hv_1v8_3v3`, `7.0/3.5 µm nf=2` input inverter cutting TT pulse-width skew from `+150.4 ps` to `+0.2 ps`), 2-stage non-inverting `3.3 V` CMOS driver, and on-chip 2nd-order `res_xhigh_po_1p41` (`l=40.8 um`) + `cap_mim_m3_1` (`20x20 um`) reconstruction filter (`54.2 pA` static, `4.30 mVpp` LVS / `4.87 mVpp` PEX ripple, **`65.44 dB / 10.58 b` LVS** & **`60.12 dB / 9.69 b` R+C PEX** sine FFT).
 
 ---
 
@@ -59,6 +59,6 @@ To prevent `160 MHz` digital switching transients from disturbing the `3.3 V` sw
 
 [`export_macro.py`](../macro/sky130_sd16_adcdac/scripts/export_macro.py) shifts the die to `(0.000, 0.000)`, extends all `46` external pins outside the guard rings (with 36 top digital I/O pins fanned out to a uniform `5.30 um` pitch across `x = 13.35..198.92 um`), and writes:
 - `gds/sky130_sd16_adcdac.gds`
-- `lef/sky130_sd16_adcdac.lef` (`CLASS BLOCK`, `SIZE 409.610 BY 196.700`)
+- `lef/sky130_sd16_adcdac.lef` (`CLASS BLOCK`, `SIZE 432.410 BY 202.700`)
 - `verilog/sky130_sd16_adcdac_stub.v` (`(* blackbox *)`)
-- `lib/sky130_sd16_adcdac.lib` (`area : 80570.3`, `rst_n` `recovery_rising`/`removal_rising`)
+- `lib/sky130_sd16_adcdac.lib` (`area : 87649.5`, `rst_n` `recovery_rising`/`removal_rising`)

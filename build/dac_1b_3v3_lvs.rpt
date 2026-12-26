@@ -1,20 +1,49 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_BRC6X7 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_XX2EF7 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YWS545 in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_NW4VKN in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_ED999E in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_82RNN3 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
 Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_TPVD7H in circuit dac_1b_3v3 (0)(2 instances)
-Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_HX9GUR in circuit dac_1b_3v3 (0)(2 instances)
-Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_4PDZR8 in circuit dac_1b_3v3 (0)(1 instance)
-Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_WBG9SE in circuit dac_1b_3v3 (0)(2 instances)
-Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_0p69_XG4NHY in circuit dac_1b_3v3 (0)(2 instances)
-Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_Y3K4NL in circuit dac_1b_3v3 (0)(1 instance)
-Class dac_1b_3v3:  Merged 6 devices.
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_T5LBLN in circuit dac_1b_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_4J9RX9 in circuit dac_1b_3v3 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_1p41_SNV2Q3 in circuit dac_1b_3v3 (0)(2 instances)
+Class ls_lv2hv_1v8_3v3:  Merged 4 devices.
+
+Subcircuit summary:
+Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3                
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (5)           |sky130_fd_pr__pfet_g5v0d10v5 (5)           
+sky130_fd_pr__nfet_g5v0d10v5 (5)           |sky130_fd_pr__nfet_g5v0d10v5 (5)           
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3                
+-------------------------------------------|-------------------------------------------
+in_1v8                                     |in_1v8                                     
+vssa                                       |vssa                                       
+vccd                                       |vccd                                       
+out_3v3                                    |out_3v3                                    
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ls_lv2hv_1v8_3v3 and ls_lv2hv_1v8_3v3 are equivalent.
+Class dac_1b_3v3:  Merged 4 devices.
 
 Subcircuit summary:
 Circuit 1: dac_1b_3v3                      |Circuit 2: dac_1b_3v3                      
 -------------------------------------------|-------------------------------------------
+ls_lv2hv_1v8_3v3 (1)                       |ls_lv2hv_1v8_3v3 (1)                       
 sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
-sky130_fd_pr__pfet_g5v0d10v5 (3)           |sky130_fd_pr__pfet_g5v0d10v5 (3)           
-sky130_fd_pr__nfet_g5v0d10v5 (3)           |sky130_fd_pr__nfet_g5v0d10v5 (3)           
-sky130_fd_pr__res_xhigh_po_0p69 (2)        |sky130_fd_pr__res_xhigh_po_0p69 (2)        
-Number of devices: 10                      |Number of devices: 10                      
-Number of nets: 8                          |Number of nets: 8                          
+sky130_fd_pr__pfet_g5v0d10v5 (2)           |sky130_fd_pr__pfet_g5v0d10v5 (2)           
+sky130_fd_pr__nfet_g5v0d10v5 (2)           |sky130_fd_pr__nfet_g5v0d10v5 (2)           
+sky130_fd_pr__res_xhigh_po_1p41 (2)        |sky130_fd_pr__res_xhigh_po_1p41 (2)        
+Number of devices: 9                       |Number of devices: 9                       
+Number of nets: 9                          |Number of nets: 9                          
 ---------------------------------------------------------------------------------------
 Circuits match uniquely.
 Netlists match uniquely.
@@ -22,10 +51,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: dac_1b_3v3                      |Circuit 2: dac_1b_3v3                      
 -------------------------------------------|-------------------------------------------
-dac_bs_1v8                                 |dac_bs_1v8                                 
-vdda                                       |vdda                                       
 dac_vout_3v3                               |dac_vout_3v3                               
 vssa                                       |vssa                                       
+vdda                                       |vdda                                       
+dac_bs_1v8                                 |dac_bs_1v8                                 
+vccd                                       |vccd                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes dac_1b_3v3 and dac_1b_3v3 are equivalent.

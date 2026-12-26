@@ -5,9 +5,9 @@
 * 1.8V -> 3.3V Level Shifter (Cross-Coupled)
 * -----------------------------------------------------------------------------
 .subckt ls_lv2hv_1v8_3v3 in_1v8 out_3v3 vccd vdda vssa
-* Input inverter on 1.8V domain
-XM_invp in_b in_1v8 vccd vccd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2.0 nf=1 m=1
-XM_invn in_b in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.0 nf=1 m=1
+* Input inverter on 1.8V domain (sized 7.0/3.5 nf=2 for ~0.2 ps TT pulse-width skew across PVT)
+XM_invp in_b in_1v8 vccd vccd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=7.0 nf=2 m=1
+XM_invn in_b in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=3.5 nf=2 m=1
 * Cross-coupled 3.3V stage
 XM_n1 n_l in_1v8 vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6.0 nf=2 m=1
 XM_n2 n_r in_b   vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6.0 nf=2 m=1
@@ -71,18 +71,18 @@ XM_p a phib b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=8.0 nf=1 m=1
 .ends tgate_3v3
 
 * -----------------------------------------------------------------------------
-* 3.3V High-Speed Two-Stage Miller OTA (DC Gain ~59 dB, UGBW > 600 MHz)
+* 3.3V High-Speed Two-Stage Miller OTA (W2_cc16_rz0.5: ~65.8 dB, ~352 MHz, PM>=50 deg across PVT)
 * -----------------------------------------------------------------------------
 .subckt ota_3v3 inp inn out vbias vdda vssa
-XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XM_in1  n_d1   inn   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XM_in2  n_s1   inp   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XM_ld2  n_s1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XM_outp out    n_s1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=36.0 nf=6 m=1
-XM_outn out    vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
-XR_z    n_s1   n_cz  vssa sky130_fd_pr__res_xhigh_po_1p41 l=3.07 m=1
-XC_c    n_cz   out   sky130_fd_pr__cap_mim_m3_1 W=12.0 L=12.0 MF=1 m=1
+XM_tail n_tail vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
+XM_in1  n_d1   inn   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
+XM_in2  n_s1   inp   n_tail vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
+XM_ld1  n_d1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
+XM_ld2  n_s1   n_d1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
+XM_outp out    n_s1  vdda vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.8 W=128.0 nf=16 m=1
+XM_outn out    vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
+XR_z    n_s1   n_cz  vssa sky130_fd_pr__res_xhigh_po_1p41 l=0.50 m=1
+XC_c    n_cz   out   sky130_fd_pr__cap_mim_m3_1 W=16.0 L=16.0 MF=1 m=1
 .ends ota_3v3
 
 * -----------------------------------------------------------------------------
@@ -116,9 +116,9 @@ X_sr2 n_on q  qb vdda vssa nand2_3v3
 X_ls_clk clk_1v8 clk_3v3 vccd vdda vssa ls_lv2hv_1v8_3v3
 X_nonov clk_3v3 phi1 phi2 phi1b phi2b vdda vssa nonov_clk_3v3
 
-* Bias generator for OTAs (diode-connected NMOS with urpm.1a-clean xhigh_po_1p41)
-XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_1p41 l=20.4 m=1
-XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=16.0 nf=4 m=1
+* Bias generator for OTAs (diode-connected NMOS matched to W2 48u nf=8, urpm.1a-clean xhigh_po_1p41)
+XR_bias vdda vbias vssa sky130_fd_pr__res_xhigh_po_1p41 l=6.0 m=1
+XM_bias vbias vbias vssa vssa sky130_fd_pr__nfet_g5v0d10v5 L=0.8 W=48.0 nf=8 m=1
 
 * Integrator 1: Cs1 = 50fF (W=5, L=5), Cf1 = 392fF (W=14, L=14, trimmed to keep int1 >= 0 V at low input)
 X_sw_in1  vin   n_s1a phi1 phi1b vdda vssa tgate_3v3

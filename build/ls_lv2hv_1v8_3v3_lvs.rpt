@@ -1,10 +1,10 @@
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_BRC6X7 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
 Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_XX2EF7 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
-Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_6ZCQGG in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
-Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_ZVBE2V in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YWS545 in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_NW4VKN in circuit ls_lv2hv_1v8_3v3 (0)(1 instance)
 Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_ED999E in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
 Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_82RNN3 in circuit ls_lv2hv_1v8_3v3 (0)(2 instances)
-Class ls_lv2hv_1v8_3v3:  Merged 2 devices.
+Class ls_lv2hv_1v8_3v3:  Merged 4 devices.
 
 Subcircuit summary:
 Circuit 1: ls_lv2hv_1v8_3v3                |Circuit 2: ls_lv2hv_1v8_3v3                

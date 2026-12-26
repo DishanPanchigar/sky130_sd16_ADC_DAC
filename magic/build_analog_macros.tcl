@@ -158,39 +158,42 @@ proc build_ota_3v3 {} {
     load ota_3v3 -force
     box 0 0 0 0
 
-    # Two-stage Miller OTA (total widths match ngspice/analog_blocks.spice:
-    #   M_tail, M_in1, M_in2, M_ld1, M_ld2, M_outn: w=4.0 l=0.80 nf=4 (16u total)
-    #   M_outp: w=6.0 l=0.80 nf=6 (36u total), C_c: w=5.0 l=5.0 (50 fF))
-    set tail_x  120; set tail_y 200
-    set outn_x 1000; set outn_y 200
-    set in1_x   120; set in1_y  1400
-    set in2_x  1000; set in2_y  1400
-    set ld1_x   120; set ld1_y  2600
-    set ld2_x  1000; set ld2_y  2600
-    set outp_x  120; set outp_y 4300
-    set rz_x   1150; set rz_y   4300
-    set cc_x    350; set cc_y   5550
+    # Two-stage Miller OTA (W2_cc16_rz0.5, matches ngspice/analog_blocks.spice:
+    #   M_tail, M_in1, M_in2, M_ld1, M_ld2, M_outn: w=6.0 l=0.80 nf=8 (48u total)
+    #   M_outp: w=8.0 l=0.80 nf=16 (128u total), R_z: 1p41 l=0.50, C_c: w=16.0 l=16.0)
+    # Cell span: x=0..2640, y=0..7660 (vssa@y=60, vdda@y=7600)
+    set tail_x  160; set tail_y 200
+    set outn_x 1360; set outn_y 200
+    set in1_x   160; set in1_y  1400
+    set in2_x  1360; set in2_y  1400
+    set ld1_x   160; set ld1_y  2600
+    set ld2_x  1360; set ld2_y  2600
+    set outp_x  160; set outp_y 4300
+    set rz_x   2200; set rz_y   4300
+    set cc_x    400; set cc_y   5700
 
     box $tail_x $tail_y $tail_x $tail_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_tail w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_tail w 6.0 l 0.80 nf 8 m 1 conn_gates 1 full_metal 1
     box $outn_x $outn_y $outn_x $outn_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_outn w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_outn w 6.0 l 0.80 nf 8 m 1 conn_gates 1 full_metal 1
     box $in1_x  $in1_y  $in1_x  $in1_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in1  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in1  w 6.0 l 0.80 nf 8 m 1 conn_gates 1 full_metal 1
     box $in2_x  $in2_y  $in2_x  $in2_y
-    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in2  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 M_in2  w 6.0 l 0.80 nf 8 m 1 conn_gates 1 full_metal 1
     box $ld1_x  $ld1_y  $ld1_x  $ld1_y
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld1  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld1  w 6.0 l 0.80 nf 8 m 1 conn_gates 1 full_metal 1
     box $ld2_x  $ld2_y  $ld2_x  $ld2_y
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld2  w 4.0 l 0.80 nf 4 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_ld2  w 6.0 l 0.80 nf 8 m 1 conn_gates 1 full_metal 1
+    # Merge same-domain vdda nwells of M_ld1 and M_ld2 (full height 2550..3450, eliminates nwell.2a!)
+    box 1150 2550 1350 3450; paint nwell
     box $outp_x $outp_y $outp_x $outp_y
-    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_outp w 6.0 l 0.80 nf 6 m 1 conn_gates 1 full_metal 1
+    magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 M_outp w 8.0 l 0.80 nf 16 m 1 conn_gates 1 full_metal 1
     box $rz_x   $rz_y   $rz_x   $rz_y
-    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_1p41 R_z w 1.41 l 3.07
+    magic::gencell sky130::sky130_fd_pr__res_xhigh_po_1p41 R_z w 1.41 l 0.50
     box $cc_x   $cc_y   $cc_x   $cc_y
-    magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1   C_c    w 12.0 l 12.0 mf 1
+    magic::gencell sky130::sky130_fd_pr__cap_mim_m3_1   C_c    w 16.0 l 16.0 mf 1
 
-    # Strap nf=4 FETs (pitch 109 lambda: D0=S1-109, S1, D2=S1+109, S3=S1+218, D4=S1+327)
+    # Strap nf=8 FETs (pitch 109 lambda: 4 sources S1,S3,S5,S7; 5 drains D0,D2,D4,D6,D8)
     foreach {inst bx by s_off d_off} [list \
         M_tail $tail_x $tail_y -80  80 \
         M_outn $outn_x $outn_y -80  80 \
@@ -202,29 +205,34 @@ proc build_ota_3v3 {} {
         lassign [pin_xy $inst {D2}] dx dy
         set sy_s [expr {int($sy) + $s_off}]
         set dy_s [expr {int($dy) + $d_off}]
-        drop_via1 $sx $sy; route_v_m2 $sx $sy $sy_s
-        drop_via1 [expr {int($sx) + 218}] $sy; route_v_m2 [expr {int($sx) + 218}] $sy $sy_s
-        box [expr {int($sx)-15}] [expr {$sy_s-15}] [expr {int($sx)+218+15}] [expr {$sy_s+15}]; paint met2
+        foreach k {0 1 2 3} {
+            set sxx [expr {int($sx) + $k * 218}]
+            drop_via1 $sxx $sy; route_v_m2 $sxx $sy $sy_s
+        }
+        box [expr {int($sx)-15}] [expr {$sy_s-15}] [expr {int($sx)+3*218+15}] [expr {$sy_s+15}]; paint met2
 
-        drop_via1 [expr {int($dx) - 218}] $dy; route_v_m2 [expr {int($dx) - 218}] $dy $dy_s
-        drop_via1 $dx $dy; route_v_m2 $dx $dy $dy_s
-        drop_via1 [expr {int($dx) + 218}] $dy; route_v_m2 [expr {int($dx) + 218}] $dy $dy_s
-        box [expr {int($dx)-218-15}] [expr {$dy_s-15}] [expr {int($dx)+218+15}] [expr {$dy_s+15}]; paint met2
+        foreach k {-1 0 1 2 3} {
+            set dxx [expr {int($dx) + $k * 218}]
+            drop_via1 $dxx $dy; route_v_m2 $dxx $dy $dy_s
+        }
+        box [expr {int($dx)-218-15}] [expr {$dy_s-15}] [expr {int($dx)+3*218+15}] [expr {$dy_s+15}]; paint met2
     }
 
-    # Strap nf=6 M_outp (S1, S3=S1+218, S5=S1+436; D0=D2-218, D2, D4=D2+218, D6=D2+436)
+    # Strap nf=16 M_outp (8 sources k=0..7, 9 drains k=-1..7)
     lassign [pin_xy M_outp {S1}] ops_x ops_y
     lassign [pin_xy M_outp {D2}] opd_x opd_y
     set opsy_s [expr {int($ops_y) + 80}]
     set opdy_s [expr {int($opd_y) - 80}]
-    foreach sx_o [list $ops_x [expr {int($ops_x)+218}] [expr {int($ops_x)+436}]] {
+    foreach k {0 1 2 3 4 5 6 7} {
+        set sx_o [expr {int($ops_x) + $k * 218}]
         drop_via1 $sx_o $ops_y; route_v_m2 $sx_o $ops_y $opsy_s
     }
-    box [expr {int($ops_x)-15}] [expr {$opsy_s-15}] [expr {int($ops_x)+436+15}] [expr {$opsy_s+15}]; paint met2
-    foreach dx_o [list [expr {int($opd_x)-218}] $opd_x [expr {int($opd_x)+218}] [expr {int($opd_x)+436}]] {
+    box [expr {int($ops_x)-15}] [expr {$opsy_s-15}] [expr {int($ops_x)+7*218+15}] [expr {$opsy_s+15}]; paint met2
+    foreach k {-1 0 1 2 3 4 5 6 7} {
+        set dx_o [expr {int($opd_x) + $k * 218}]
         drop_via1 $dx_o $opd_y; route_v_m2 $dx_o $opd_y $opdy_s
     }
-    box [expr {int($opd_x)-218-15}] [expr {$opdy_s-15}] [expr {int($opd_x)+436+15}] [expr {$opdy_s+15}]; paint met2
+    box [expr {int($opd_x)-218-15}] [expr {$opdy_s-15}] [expr {int($opd_x)+7*218+15}] [expr {$opdy_s+15}]; paint met2
 
     # Pin coordinates
     lassign [pin_xy M_tail {S1}] ts_x ts_y; lassign [pin_xy M_tail {D2}] td_x td_y
@@ -243,127 +251,123 @@ proc build_ota_3v3 {} {
     lassign [pin_xy R_z    {R1}] rz1_x rz1_y; lassign [pin_xy R_z    {R2}] rz2_x rz2_y; lassign [pin_xy R_z {B}] rzb_x rzb_y
     lassign [pin_xy C_c    {C1}] cc1_x cc1_y; lassign [pin_xy C_c    {C2}] cc2_x cc2_y
 
-    # 1. VSSA rail (y=60)
-    route_h_m3 0 1800 60 120
+    # 1. VSSA rail (y=60, width=2640)
+    route_h_m3 0 2640 60 120
     label vssa FreeSans 0.3 0 0 0 c met3; port make 1
-    # M_tail.S (y=416) & M_outn.S (y=416) down to y=60 (oversize met3 pad to satisfy m3.6 min area)
+    # M_tail.S & M_outn.S down to y=60
     drop_via2 [expr {int($ts_x)}] [expr {int($ts_y)-80}]
     box [expr {int($ts_x)-25}] [expr {int($ts_y)-80-25}] [expr {int($ts_x)+25}] [expr {int($ts_y)-80+25}]; paint met3
     route_v_m2 [expr {int($ts_x)}] [expr {int($ts_y)-80}] 60; drop_via2 [expr {int($ts_x)}] 60
     drop_via2 [expr {int($ons_x)}] [expr {int($ons_y)-80}]
     box [expr {int($ons_x)-25}] [expr {int($ons_y)-80-25}] [expr {int($ons_x)+25}] [expr {int($ons_y)-80+25}]; paint met3
     route_v_m2 [expr {int($ons_x)}] [expr {int($ons_y)-80}] 60; drop_via2 [expr {int($ons_x)}] 60
-    # Body taps for M_tail, M_outn (y=200) & M_in1, M_in2 (y=1400) via dedicated met2/met4 channels
-    foreach {bx by cx} [list $tb_x $tb_y 360 $onb_x $onb_y 1240] {
+    # Body taps for M_tail, M_outn (y=200) & M_in1, M_in2 (y=1400)
+    foreach {bx by cx} [list $tb_x $tb_y 600 $onb_x $onb_y 1800] {
         drop_viali $bx $by
         box [expr {min(int($bx),$cx)-19}] [expr {int($by)-19}] [expr {max(int($bx),$cx)+19}] [expr {int($by)+19}]; paint met1
         drop_via1 $cx $by; route_v_m2 $cx $by 60; drop_via2 $cx 60
     }
-    foreach {bx by cx} [list $i1b_x $i1b_y 110 $i2b_x $i2b_y 940] {
+    foreach {bx by cx} [list $i1b_x $i1b_y 110 $i2b_x $i2b_y 1290] {
         drop_viali $bx $by
         box [expr {min(int($bx),$cx)-19}] [expr {int($by)-19}] [expr {max(int($bx),$cx)+19}] [expr {int($by)+19}]; paint met1
         drop_via1 $cx $by; drop_via2 $cx $by; drop_via3 $cx $by
         box [expr {$cx-20}] 60 [expr {$cx+20}] [expr {int($by)+20}]; paint met4
         drop_via3 $cx 60; drop_via2 $cx 60
     }
-    # R_z body tap -> vssa via met4 riser at x=1660 (clear of M_outn/M_in2/M_ld2)
+    # R_z body tap -> vssa via met4 riser at x=2500 (clear of n_cz@2440 and out@2600!)
     drop_viali $rzb_x $rzb_y
-    box [expr {int($rzb_x)-19}] [expr {int($rzb_y)-19}] 1679 [expr {int($rzb_y)+19}]; paint met1
-    drop_via1 1660 $rzb_y; drop_via2 1660 $rzb_y; drop_via3 1660 $rzb_y
-    box 1640 60 1680 [expr {int($rzb_y)+20}]; paint met4
-    drop_via3 1660 60; drop_via2 1660 60
+    box [expr {int($rzb_x)-19}] [expr {int($rzb_y)-19}] 2519 [expr {int($rzb_y)+19}]; paint met1
+    drop_via1 2500 $rzb_y; drop_via2 2500 $rzb_y; drop_via3 2500 $rzb_y
+    box 2480 60 2520 [expr {int($rzb_y)+20}]; paint met4
+    drop_via3 2500 60; drop_via2 2500 60
 
-    # 2. VDDA rail (y=7050, clear above C_c 12x12 @ y=5550..6790)
-    route_h_m3 0 1800 7050 120
+    # 2. VDDA rail (y=7600, clear above C_c 16x16 @ y=5700..7340)
+    route_h_m3 0 2640 7600 120
     label vdda FreeSans 0.3 0 0 0 c met3; port make 2
-    # Single shared met4 riser at x=240 for M_ld1.S + M_ld2.S + M_outp.S (clear of C_c @ x=350..1766)
-    drop_via2 296 [expr {int($l1s_y)+80}]
-    drop_via2 1176 [expr {int($l2s_y)+80}]
-    route_h_m3 240 1176 [expr {int($l1s_y)+80}] 44
+    # Shared met4 riser at x=240 for M_ld1.S + M_ld2.S + M_outp.S (clear of C_c @ x=400..2216)
+    drop_via2 [expr {int($l1s_x)}] [expr {int($l1s_y)+80}]
+    drop_via2 [expr {int($l2s_x)}] [expr {int($l2s_y)+80}]
+    route_h_m3 240 [expr {int($l2s_x)}] [expr {int($l1s_y)+80}] 44
     drop_via3 240 [expr {int($l1s_y)+80}]
-    drop_via2 300 [expr {int($ops_y)+80}]
-    route_h_m3 240 300 [expr {int($ops_y)+80}] 44
+    drop_via2 [expr {int($ops_x)}] [expr {int($ops_y)+80}]
+    route_h_m3 240 [expr {int($ops_x)}] [expr {int($ops_y)+80}] 44
     drop_via3 240 [expr {int($ops_y)+80}]
-    box 220 [expr {int($l1s_y)+60}] 260 7070; paint met4
-    drop_via3 240 7050; drop_via2 240 7050
-    # Single shared met4 riser at x=20 for all 3 PMOS body taps (M_ld1.B, M_ld2.B, M_outp.B)
+    box 220 [expr {int($l1s_y)+60}] 260 7620; paint met4
+    drop_via3 240 7600; drop_via2 240 7600
+    # Shared met4 riser at x=20 for all 3 PMOS body taps (M_ld1.B, M_ld2.B, M_outp.B)
     foreach {bx by} [list $l1b_x $l1b_y $l2b_x $l2b_y $opb_x $opb_y] {
         drop_viali $bx $by
         box 1 [expr {int($by)-19}] [expr {int($bx)+19}] [expr {int($by)+19}]; paint met1
         drop_via1 20 $by; drop_via2 20 $by; drop_via3 20 $by
     }
-    box 0 2580 40 7070; paint met4
-    drop_via3 20 7050; drop_via2 20 7050
+    box 0 2580 40 7620; paint met4
+    drop_via3 20 7600; drop_via2 20 7600
 
-    # 3. n_tail bus (y=1100): M_tail.D (y=576) -> M_in1.S (y=1616), M_in2.S (y=1616)
-    route_h_m3 297 1177 1100
-    route_v_m2 406 [expr {int($td_y)+80}] 1100; drop_via2 406 1100
-    route_v_m2 297 [expr {int($i1s_y)-80}] 1100; drop_via2 297 1100
-    route_v_m2 1177 [expr {int($i2s_y)-80}] 1100; drop_via2 1177 1100
+    # 3. n_tail bus (y=1150): M_tail.D -> M_in1.S, M_in2.S
+    route_h_m3 [expr {int($i1s_x)}] [expr {int($i2s_x)}] 1150
+    route_v_m2 [expr {int($td_x)}] [expr {int($td_y)+80}] 1150; drop_via2 [expr {int($td_x)}] 1150
+    route_v_m2 [expr {int($i1s_x)}] [expr {int($i1s_y)-80}] 1150; drop_via2 [expr {int($i1s_x)}] 1150
+    route_v_m2 [expr {int($i2s_x)}] [expr {int($i2s_y)-80}] 1150; drop_via2 [expr {int($i2s_x)}] 1150
 
-    # 4. n_d1 bus (y=2350): M_in1.D (y=1776) -> M_ld1.D (y=2821), M_ld1.G (y=3133), M_ld2.G (y=3133)
-    route_h_m3 160 960 2350
-    route_v_m2 406 [expr {int($i1d_y)+80}] 2350; drop_via2 406 2350
-    route_v_m2 405 [expr {int($l1d_y)-80}] 2350; drop_via2 405 2350
-    # M_ld1.G -> left to x=160 on met2, down to y=2350
+    # 4. n_d1 bus (y=2380): M_in1.D -> M_ld1.D, M_ld1.G, M_ld2.G
+    route_h_m3 180 1320 2380
+    route_v_m2 [expr {int($i1d_x)}] [expr {int($i1d_y)+80}] 2380; drop_via2 [expr {int($i1d_x)}] 2380
+    route_v_m2 [expr {int($l1d_x)}] [expr {int($l1d_y)-80}] 2380; drop_via2 [expr {int($l1d_x)}] 2380
     drop_via1 $l1g_x $l1g_y
-    box 145 [expr {int($l1g_y)-15}] [expr {int($l1g_x)+15}] [expr {int($l1g_y)+15}]; paint met2
-    route_v_m2 160 $l1g_y 2350; drop_via2 160 2350
-    # M_ld2.G -> left to x=960 on met2, down to y=2350
+    box 165 [expr {int($l1g_y)-15}] [expr {int($l1g_x)+15}] [expr {int($l1g_y)+15}]; paint met2
+    route_v_m2 180 $l1g_y 2380; drop_via2 180 2380
     drop_via1 $l2g_x $l2g_y
-    box 945 [expr {int($l2g_y)-15}] [expr {int($l2g_x)+15}] [expr {int($l2g_y)+15}]; paint met2
-    route_v_m2 960 $l2g_y 2350; drop_via2 960 2350
+    box 1305 [expr {int($l2g_y)-15}] [expr {int($l2g_x)+15}] [expr {int($l2g_y)+15}]; paint met2
+    route_v_m2 1320 $l2g_y 2380; drop_via2 1320 2380
 
-    # 5. n_s1 bus (y=3500): M_in2.D (y=1776) -> M_ld2.D (y=2821), M_outp.G (y=5033), R_z.R1 (met1/m2)
-    route_h_m3 1020 1600 3500 50
-    # M_in2.D (x=1286..1504, y=1776) -> right to x=1600, up to y=3500
-    box 1500 [expr {int($i2d_y)+80-15}] 1615 [expr {int($i2d_y)+80+15}]; paint met2
-    route_v_m2 1600 [expr {int($i2d_y)+80}] 3500; drop_via2 1600 3500
-    # M_ld2.D (x=1067..1503, y=2821) -> right to x=1600 (joins n_s1 riser!)
-    box 1500 [expr {int($l2d_y)-80-15}] 1615 [expr {int($l2d_y)-80+15}]; paint met2
-    # M_outp.G (y=5033) -> met3 right to x=1020 (jumps over M_outp.S met4@x=300), down on met2 to y=3500
+    # 5. n_s1 bus (y=3560): M_in2.D + M_ld2.D -> M_outp.G + R_z.R1
+    set ld2_dr [expr {int($l2d_x) + 3*218}]
+    set in2_dr [expr {int($i2d_x) + 3*218}]
+    route_h_m3 2140 2440 3560 50
+    box $in2_dr [expr {int($i2d_y)+80-15}] 2455 [expr {int($i2d_y)+80+15}]; paint met2
+    route_v_m2 2440 [expr {int($i2d_y)+80}] 3560; drop_via2 2440 3560
+    box $ld2_dr [expr {int($l2d_y)-80-15}] 2455 [expr {int($l2d_y)-80+15}]; paint met2
+    # M_outp.G -> met3 right to x=2140 (clears entire M_outp body & straps!), joins R_z.R1 met2 down to y=3560
     drop_via1 $opg_x $opg_y; drop_via2 $opg_x $opg_y
-    route_h_m3 $opg_x 1020 $opg_y
-    drop_via2 1020 $opg_y; route_v_m2 1020 $opg_y 3500; drop_via2 1020 3500
-    # R_z.R1 -> jog LEFT to x=1090 (clear of R_z body & R2@x=1450!), DOWN on met2 to n_s1 bus at y=3500
+    route_h_m3 $opg_x 2140 $opg_y
+    drop_via2 2140 $opg_y; route_v_m2 2140 $opg_y 3560; drop_via2 2140 3560
+    # R_z.R1 -> jog LEFT to x=2140 (joins M_outp.G riser in clear gap between M_outp@2085 & R_z@2173!)
     drop_via1 $rz1_x $rz1_y
-    box 1075 [expr {int($rz1_y)-15}] [expr {int($rz1_x)+15}] [expr {int($rz1_y)+15}]; paint met2
-    route_v_m2 1090 3500 $rz1_y; drop_via2 1090 3500
+    box 2125 [expr {int($rz1_y)-15}] [expr {int($rz1_x)+15}] [expr {int($rz1_y)+15}]; paint met2
 
-    # 5b. n_cz: R_z.R2 -> C_c.C1 (top plate met4) via met2@x=1450 up to y=5380 (clear of R_z 1p41 & C_c capm.2b_a), met4 left to cc1_x, up to C_c bottom edge
+    # 5b. n_cz: R_z.R2 -> met2 right to x=2440, up to y=5500, met4 left to cc1_x, up to C_c.C1
     drop_via1 $rz2_x $rz2_y
-    box [expr {int($rz2_x)-15}] [expr {int($rz2_y)-15}] 1465 [expr {int($rz2_y)+15}]; paint met2
-    route_v_m2 1450 $rz2_y 5380; drop_via2 1450 5380; drop_via3 1450 5380
-    route_h_m4 $cc1_x 1450 5380
-    box [expr {int($cc1_x)-20}] 5360 [expr {int($cc1_x)+20}] [expr {int($cc1_y)+20}]; paint met4
+    box [expr {int($rz2_x)-15}] [expr {int($rz2_y)-15}] 2455 [expr {int($rz2_y)+15}]; paint met2
+    route_v_m2 2440 $rz2_y 5500; drop_via2 2440 5500; drop_via3 2440 5500
+    route_h_m4 $cc1_x 2440 5500
+    box [expr {int($cc1_x)-20}] 5480 [expr {int($cc1_x)+20}] [expr {int($cc1_y)+20}]; paint met4
 
-    # 6. out bus (y=3920): M_outp.D (y=4621) + M_outn.D (y=576) + C_c.C2 -> port out (1800, 3920)
-    route_h_m3 405 1800 3920
-    route_v_m2 405 [expr {int($opd_y)-80}] 3920; drop_via2 405 3920
-    # M_outn.D (x=1068..1504, y=576) -> right to x=1760, up to y=3920
-    box 1500 [expr {int($ond_y)+80-15}] 1775 [expr {int($ond_y)+80+15}]; paint met2
-    route_v_m2 1760 [expr {int($ond_y)+80}] 3920; drop_via2 1760 3920
-    # C_c.C2 (met3 at x=1740, y=5970) -> drop via2, down on met2 to y=3920 (joins out bus!)
-    drop_via2 $cc2_x $cc2_y; route_v_m2 $cc2_x $cc2_y 3920; drop_via2 $cc2_x 3920
-    box 1680 3860 1800 3980; paint met3
+    # 6. out bus (y=3980): M_outp.D + M_outn.D + C_c.C2 -> port out (2520..2640, 3980)
+    #    Use dedicated met2 column x=2600 (clear of n_s1/n_cz@2440 and inp@2520; passes under inp met3 port)
+    set outn_dr [expr {int($ond_x) + 3*218}]
+    route_h_m3 [expr {int($opd_x)}] 2640 3980
+    route_v_m2 [expr {int($opd_x)}] [expr {int($opd_y)-80}] 3980; drop_via2 [expr {int($opd_x)}] 3980
+    box $outn_dr [expr {int($ond_y)+80-15}] 2615 [expr {int($ond_y)+80+15}]; paint met2
+    route_v_m2 2600 [expr {int($ond_y)+80}] 3980; drop_via2 2600 3980
+    # C_c.C2 (met3 at x=2190, y=6520) -> met3 right to x=2600, down on met2 to y=3980 (clears R_z!)
+    route_h_m3 $cc2_x 2600 $cc2_y
+    drop_via2 2600 $cc2_y; route_v_m2 2600 $cc2_y 3980; drop_via2 2600 3980
+    box 2520 3920 2640 4040; paint met3
     label out FreeSans 0.25 0 0 0 c met3; port make 6
 
-    # 7. Signal ports: inn (0,3720) -> M_in1.G, inp (1800,3720) -> M_in2.G, vbias (0,1900) -> M_tail.G + M_outn.G
-    # inn -> x=100 met2 down to M_in1.G (avoids m2.2 spacing to M_in1 met2)
+    # 7. Signal ports: inn (0,3720), inp (2640,3720), vbias (0,1900)
     box 0 3660 120 3780; paint met3
     label inn FreeSans 0.25 0 0 0 c met3; port make 3
     drop_via2 100 3720; route_v_m2 100 3720 $i1g_y
     drop_via1 $i1g_x $i1g_y
     box 85 [expr {int($i1g_y)-15}] [expr {int($i1g_x)+15}] [expr {int($i1g_y)+15}]; paint met2
 
-    # inp -> x=1700 met2 down to M_in2.G (1122.5, 1924) via met3 jump over x=1600
-    box 1680 3660 1800 3780; paint met3
+    box 2520 3660 2640 3780; paint met3
     label inp FreeSans 0.25 0 0 0 c met3; port make 4
-    drop_via2 1700 3720; route_v_m2 1700 3720 $i2g_y; drop_via2 1700 $i2g_y
-    route_h_m3 $i2g_x 1700 $i2g_y
+    drop_via2 2520 3720; route_v_m2 2520 3720 $i2g_y; drop_via2 2520 $i2g_y
+    route_h_m3 $i2g_x 2520 $i2g_y
     drop_via2 $i2g_x $i2g_y; drop_via1 $i2g_x $i2g_y
 
-    # vbias -> x=40 met2 down to y=724, met3 right to M_tail.G + M_outn.G (jumps over M_tail.D met2@x=406)
     box 0 1840 120 1960; paint met3
     label vbias FreeSans 0.25 0 0 0 c met3; port make 5
     drop_via2 40 1900; route_v_m2 40 1900 $tg_y; drop_via2 40 $tg_y

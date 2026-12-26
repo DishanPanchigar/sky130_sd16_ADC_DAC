@@ -1,9 +1,9 @@
 # Datasheet: `sky130_sd16_adcdac`
 ## 16-Bit 160 MHz Mixed-Signal Sigma-Delta ADC + DAC Hard Macro (SKY130A)
 
-**Document Version**: 1.2  
+**Document Version**: 1.3  
 **Technology**: SkyWater 130 nm (`sky130A`: `sky130_fd_sc_hd` 1.8 V + `g5v0d10v5` 3.3 V)  
-**Macro Dimensions**: `409.610 um x 196.700 um` (`80,570.3 um^2 = 0.08057 mm^2`)  
+**Macro Dimensions**: `432.410 um x 202.700 um` (`87,649.5 um^2 = 0.08765 mm^2`)  
 
 ---
 
@@ -58,15 +58,15 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | `dac_data[0]` | 1 | Input | Signal | `1.8 V` | `met3` | Bottom edge | 16-bit unsigned PCM DAC input (LSB) |
 | `adc_data[15:0]` | 16 | Output | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | 16-bit decimated PCM ADC output |
 | `adc_valid` | 1 | Output | Signal | `1.8 V` | `met3` | Top edge (`5.30 um` pitch) | Single-cycle strobe (`625 kHz`) when `adc_data` updates |
-| `vin` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 216.57 um`) | Analog ADC input signal |
-| `vcm` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 217.57 um`) | Analog common-mode reference (`1.65 V`) |
-| `vrefp` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 218.57 um`) | ADC positive feedback reference (`3.3 V`) |
-| `vrefn` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 219.57 um`) | ADC negative feedback reference (`0 V`) |
-| `dac_vout_3v3` | 1 | Output | Analog | `3.3 V` | `met3` | Right edge (`y = 148.44 um`) | Filtered `3.3 V` analog DAC output |
-| `vccd` | 1 | Inout | Power | `1.8 V` | `met4` | Top edge (`5` stripes, `1.2 um` wide) | Digital core power supply |
-| `vssd` | 1 | Inout | Ground | `0 V` | `met4` | Bottom edge (`6` stripes, `1.2 um` wide) | Digital core ground |
-| `vdda` | 1 | Inout | Power | `3.3 V` | `met4` | Top edge (`x = 211.07 um`) | Analog power & outer `nwell` guard ring |
-| `vssa` | 1 | Inout | Ground | `0 V` | `met3` | Bottom edge (`x = 215.57 um`) | Analog ground & outer `p+` guard ring |
+| `vin` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 220.15 um`) | Analog ADC input signal |
+| `vcm` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 221.15 um`) | Analog common-mode reference (`1.65 V`) |
+| `vrefp` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 222.15 um`) | ADC positive feedback reference (`3.3 V`) |
+| `vrefn` | 1 | Input | Analog | `3.3 V` | `met4` | Bottom edge (`x = 223.15 um`) | ADC negative feedback reference (`0 V`) |
+| `dac_vout_3v3` | 1 | Output | Analog | `3.3 V` | `met3` | Right edge (`y = 190.30 um`) | Filtered `3.3 V` analog DAC output |
+| `vccd` | 1 | Inout | Power | `1.8 V` | `met4` | Top edge (`9` stripes, `1.2 um` wide) | Digital core power supply |
+| `vssd` | 1 | Inout | Ground | `0 V` | `met4` | Bottom edge (`10` stripes, `1.2 um` wide) | Digital core ground |
+| `vdda` | 1 | Inout | Power | `3.3 V` | `met4` | Top edge (`x = 214.00 um`) | Analog power & outer `nwell` guard ring |
+| `vssa` | 1 | Inout | Ground | `0 V` | `met3` | Bottom edge (`x = 218.50 um`) | Analog ground & outer `p+` guard ring |
 
 ---
 
@@ -78,13 +78,14 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 | **Digital Setup Slack (WNS)** | Post-route STA (`160 MHz`, `0.15 ns` uncert.) | `+0.44 ns` (`WNS = 0.00 ns`) | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
 | **Digital Core Power** | `160 MHz` (`2.84 mW` int. + `1.00 mW` sw.) | `3.84 mW` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
 | **Digital-Only Loopback Dynamic Perf.** | `adc_dac_dig_core_pnr.v` (`dac_dsm2 -> adc_decim_sinc3`, 1024-pt FFT) | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` | [`docs/DESIGN_SUMMARY.md`](DESIGN_SUMMARY.md) |
-| **Non-Overlapping Clock (`nonov_clk_3v3`)** | Post-layout @ `160 MHz` (`20 fF` load) | `DEAD_12 = +534.4 ps`, `DEAD_21 = +533.7 ps` (`tt`); `+358.7..+883.6 ps` PVT; MC `N=20` min `+527.0 ps` | [`magic/build_adc_dsm2.tcl`](../magic/build_adc_dsm2.tcl) |
-| **OTA Post-Layout DC Gain / UGBW / PM** | `ota_3v3_mag.spice`, real `1p41` bias `1.048 V`, `200 fF` | `65.87 dB` / `281.4 MHz` / **`+63.49°`** (`230.2 uA`); MC `N=20` `66.03 ± 0.11 dB`, `Vos = +0.03 ± 4.22 mV` | [`ngspice/tb_ota_postlayout.spice`](../ngspice/tb_ota_postlayout.spice) |
-| **ADC Internal Integrator Swing (`C_f1=14x14`)** | Post-layout `0.70–2.60 V` DC + `0.85–2.45 V` sine | `int1 ∈ [+0.145, +3.091] V`, `int2 ∈ [+0.229, +2.518] V` (no clipping/undershoot) | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
-| **ADC Coherent Sine FFT (`N=4096`)** | `160 MHz`, `f_in=117.19 kHz`, `0.85–2.45 V` | `OSR=64`: `SNDR=23.29 dB`, `SFDR=27.09 dB`, `SNR(no HD2-5)=36.26 dB`, `ENOB=3.58 b`; `OSR=256`: `SNDR=28.43 dB` (`4.43 b`) | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
-| **DAC Post-Layout Output** | `dac_1b_3v3_mag.spice`, `160 MHz` 50% duty (`800..1000 ns`) | `vout_avg = 1.729 V`, `vout_pp = 4.42 mV` (`54.2 pA` static) | [`ngspice/tb_dac_postlayout.spice`](../ngspice/tb_dac_postlayout.spice) |
-| **ADC Post-Layout DC Sweep** | `adc_dsm2_3v3_mag.spice`, `160 MHz` (`50..400 ns`) | `0.825 V -> 26.0%`, `1.65 V -> 54.5%`, `2.475 V -> 72.9%` duty | [`ngspice/tb_adc_postlayout.spice`](../ngspice/tb_adc_postlayout.spice) |
-| **Full-Chain Mixed-Signal Co-Sim (PWL)** | P&R `dac_dsm2` -> `dac_1b_3v3(t)` -> `adc_dsm2_3v3` -> P&R `Sinc3` | 5-pt sweep `R² = 0.9952`, slope `0.6923` (ideal `0.7500`), max fit err `2.34% FS` | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **Non-Overlapping Clock (`nonov_clk_3v3`)** | Post-layout @ `160 MHz` (`20 fF` load) | `DEAD_12 = +537.4 ps`, `DEAD_21 = +536.7 ps` (`tt`, 0 overlaps) | [`magic/build_adc_dsm2.tcl`](../magic/build_adc_dsm2.tcl) |
+| **OTA Post-Layout DC Gain / UGBW / PM** | `W2_cc16_rz0.5`, real `1p41` bias `1.058 V`, `200 fF` | LVS: `65.79 dB` / `344.8 MHz` / **`+55.46°`** (`759.1 uA`); **R+C PEX (`443R+216C`)**: `314.4 MHz` / **`+50.81°`**; **all 7 PVT `PM >= +47.7°`** (`ff/-40°C = +55.51°`); MC `N=20` `65.71 ± 0.07 dB`, `Vos = +1.73 ± 2.82 mV` | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **ADC Internal Integrator Swing (`C_f1=14x14`)** | Post-layout `0.70–2.60 V` DC + `0.85–2.45 V` sine | `int1 ∈ [+0.23, +2.99] V`, `int2 ∈ [+0.62, +2.70] V` (zero clipping) | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **ADC Coherent Sine FFT (`N=4096`)** | `160 MHz`, `f_in=117.19 kHz`, `0.85–2.45 V` | **`OSR=64`: `SNDR=48.25 dB` (`7.72 b`)**, **`OSR=256`: `SNDR=54.13 dB` (`8.70 b`)**, `HD2=-56.6 dBc`, `HD3=-50.5 dBc` | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **DAC Coherent Sine FFT (`N=4096`)** | `160 MHz`, `ls_lv2hv 7.0/3.5 nf=2`, `.9e` PWL | LVS: **`65.44 dB` (`10.58 b`, `HD2=-65.5 dBc`)**; **R+C PEX (`158R+132C`)**: **`60.12 dB` (`9.69 b`, `HD2=-60.1 dBc`)** | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **DAC Post-Layout Mid-Scale & Ripple** | `160 MHz` 50% duty (`800..1000 ns`) | LVS: `1.6485 V` (`-1.5 mV`), `4.30 mVpp`; PEX: `1.6454 V`, `4.87 mVpp` (`54.2 pA` static) | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **ADC Post-Layout DC Sweep** | `adc_dsm2_3v3_mag.spice` (`160 MHz`) / `507 C` PEX (`80 MHz`) | LVS: `0.825 V -> 22.7%`, `1.65 V -> 48.4%`, `2.475 V -> 74.2%`; **`507 C` @ `80 MHz`: `21.9% / 46.9% / 66.4%`** | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **Full-Chain Mixed-Signal Co-Sim (PWL)** | `dac_dsm2` -> `dac_1b_3v3(t)` -> `adc_dsm2_3v3` -> P&R `Sinc3` | 5-pt sweep **`R² = 0.99986`**, slope **`0.7680`** (ideal `0.7500`), **max dev `0.36% FS`** | [`OUTPUT_CHARACTERISTICS_REPORT.md`](OUTPUT_CHARACTERISTICS_REPORT.md) |
 
 ---
 
@@ -94,9 +95,9 @@ All pins are exposed on the outer macro perimeter outside the guard rings. Inter
 |---|---|
 | **Macro Name** | `sky130_sd16_adcdac` |
 | **LEF Class / Symmetry** | `CLASS BLOCK` / `SYMMETRY X Y R90` |
-| **Origin & Outline** | `(0.000, 0.000)` to `(409.610, 196.700) um` |
+| **Origin & Outline** | `(0.000, 0.000)` to `(432.410, 202.700) um` |
 | **Digital Core Footprint** | `195.20 um x 109.16 um` (`16,525 um^2` cell area, `87%` util.) |
-| **ADC Analog Macro Footprint** | `171.78 um x 97.94 um` |
-| **DAC Analog Macro Footprint** | `92.70 um x 30.20 um` |
+| **ADC Analog Macro Footprint** | `199.61 um x 113.50 um` |
+| **DAC Analog Macro Footprint** | `100.70 um x 53.60 um` |
 | **Obstructions (`OBS`)** | `li1`, `met1`, `met2`, `met5` full macro; `met3`, `met4` inset `1.600 um` from perimeter |
 | **Signoff DRC** | **`0`** default `sky130A_mr.drc`, **`0`** full `feol/beol/offgrid` items on both die & macro |

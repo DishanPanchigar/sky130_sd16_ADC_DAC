@@ -2,7 +2,7 @@ SKY130_PDK ?= /home/PDKs/sky130A
 MAGIC_RC = $(SKY130_PDK)/libs.tech/magic/sky130A.magicrc
 KLAYOUT_DRC = $(SKY130_PDK)/libs.tech/klayout/drc/sky130A_mr.drc
 
-.PHONY: all sim-rtl sim-analog synth pnr def2gds analog-layout sim-postlayout assemble drc drc-full macro clean
+.PHONY: all sim-rtl sim-analog synth pnr def2gds analog-layout pex sim-postlayout assemble drc drc-full macro clean
 
 all: assemble drc macro
 
@@ -23,9 +23,18 @@ def2gds:
 	klayout -b -r klayout/def2gds.py
 
 analog-layout:
+	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/build_adc_dsm2.tcl
 	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/build_analog_macros.tcl
 	magic -dnull -noconsole -rcfile $(MAGIC_RC) < magic/build_adc_dsm2.tcl
 	rm -f *.ext magic/*.ext
+
+pex:
+	@for cell in ota_3v3 dac_1b_3v3 adc_dsm2_3v3; do \
+		IGNORE=""; [ "$$cell" = "dac_1b_3v3" ] && IGNORE="extresist ignore vssa"; \
+		printf "addpath $(CURDIR)/magic\ncd $(CURDIR)/magic\nload $$cell -force\nselect top cell\nexpand\nflatten $${cell}_flat\nload $${cell}_flat\nselect top cell\nextract do local\nextract all\next2sim labels on\next2sim\nextresist tolerance 10\n$$IGNORE\nextresist\next2spice lvs\next2spice cthresh 0.01\next2spice rthresh 1\next2spice extresist on\next2spice -o $(CURDIR)/build/$${cell}_pex.spice\nquit -noprompt\n" | magic -dnull -noconsole -rcfile $(MAGIC_RC); \
+		sed -i "s/\.subckt $${cell}_flat /\.subckt $$cell /" $(CURDIR)/build/$${cell}_pex.spice; \
+	done
+	rm -f *.ext *.sim *.nodes *.res.ext magic/*.ext magic/*.sim magic/*.nodes magic/*.res.ext
 
 sim-postlayout:
 	ngspice -b ngspice/tb_ota_postlayout.spice
