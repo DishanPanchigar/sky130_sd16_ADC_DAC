@@ -27,23 +27,23 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 |---|---|---|
 | **Digital-Only Loopback (`dac_dsm2 -> adc_decim_sinc3`)** | `SNDR = 94.27 dB`, `SFDR = 104.18 dB`, `ENOB = 15.37 bits` (digital core only) | [`rtl/tb_dig.v`](rtl/tb_dig.v) |
 | **Digital P&R (`160 MHz`)** | `195.20 um x 109.16 um` (die), `WNS = 0.00 ns`, `0` OpenROAD route DRC, Sinc3 saturated at `65535` | [`openroad/pnr.tcl`](openroad/pnr.tcl) |
-| **Non-Overlapping Clock (`nonov_clk_3v3`)** | Post-layout @ `160 MHz` (`20 fF`): **`DEAD_12 = +534.4 ps`**, **`DEAD_21 = +533.7 ps`** (`tt`); **`+358.7..+883.6 ps`** across PVT; MC `N=20` min **`+527.0 ps`** (0 overlaps) | [`magic/build_adc_dsm2.tcl`](magic/build_adc_dsm2.tcl) |
-| **OTA Post-Layout (`ngspice`, real `1p41` bias)** | `vbias = 1.048 V`, **`DC gain = 65.87 dB`**, **`UGBW = 281.4 MHz`**, **`PM = +63.49°`**, `I_tot = 230.2 uA` (`200 fF`); PVT `62.4–68.2 dB`, `PM +35.6°..+69.5°`; MC `N=20` `66.03 ± 0.11 dB`, `Vos = +0.03 ± 4.22 mV`, `PM = +64.47 ± 0.95°` | [`ngspice/tb_ota_postlayout.spice`](ngspice/tb_ota_postlayout.spice) |
-| **DAC Post-Layout (`ngspice`, `1p41` LPF)** | `vout_avg = 1.729 V`, **`vout_pp = 4.45 mV`** (`tt`); PVT `1.627–1.842 V`, `3.17–6.62 mVpp`; DC `0->0.000 V`, `1.8->3.300 V` (`54.2 pA` static) | [`ngspice/tb_dac_postlayout.spice`](ngspice/tb_dac_postlayout.spice) |
+| **Non-Overlapping Clock (`nonov_clk_3v3`)** | Post-layout @ `160 MHz` (`20 fF`): **`DEAD_12 = +537.4 ps`**, **`DEAD_21 = +536.7 ps`** (`tt`, 0 overlaps) | [`magic/build_adc_dsm2.tcl`](magic/build_adc_dsm2.tcl) |
+| **OTA Post-Layout (`W2_cc16_rz0.5`, real bias)** | LVS: **`65.79 dB`**, **`344.84 MHz`**, **`PM = +55.46°`** (`759.1 uA`); **R+C PEX (`443R+216C`)**: **`314.35 MHz` (`-8.8%`)**, **`+50.81°`**; **all 7 PVT corners `PM ≥ +47.7°`** (`ff/-40°C = +55.51°`, up from `+35.64°`); MC `N=20` `65.71 ± 0.07 dB`, `Vos = +1.73 ± 2.82 mV` | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **DAC Post-Layout (`ls 7.0/3.5 nf=2`, `1p41` LPF)** | LVS: **`vavg = 1.6485 V` (`-1.5 mV`)**, **`4.30 mVpp`**; **R+C PEX (`158R+132C`)**: **`1.6454 V`**, **`4.87 mVpp`**; **`4,096`-cycle FFT**: **`OSR=256` `65.44 dB` (`10.58 b`) LVS / `60.12 dB` (`9.69 b`) R+C PEX** (`HD2 = -65.5 / -60.1 dBc`) | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
 | **Comparator Post-Layout (`ngspice`)** | `inp=2.0 V > 1.65 V -> q=3.300 V`, `inp=1.3 V < 1.65 V -> q=0.000 V` | [`magic/build_adc_dsm2.tcl`](magic/build_adc_dsm2.tcl) |
-| **ADC Post-Layout DC Sweep (`C_f1 = 14x14 um`)** | `0.70 V -> 24.0%`, `0.825 V -> 28.6%`, `1.65 V -> 52.7%`, `2.475 V -> 72.9%`, `2.60 V -> 77.0%`; **`int1 ∈ [+0.145, +3.091] V`**, **`int2 ∈ [+0.229, +2.518] V`** (0 clipping/undershoot) | [`ngspice/tb_adc_postlayout.spice`](ngspice/tb_adc_postlayout.spice) |
-| **ADC Post-Layout Coherent Sine FFT (`N=4096`)** | `f_clk=160 MHz`, `f_in=117.19 kHz`, `0.85–2.45 V`: `OSR=64` `SNDR=23.29 dB`, `SFDR=27.09 dB`, `SNR(no HD2-5)=36.26 dB`, `ENOB=3.58 b`; `OSR=256` `SNDR=28.43 dB` (`ENOB=4.43 b`, HD3-limited at `-25.3 dBc`); noise shaping `~+25 dB/dec` | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
-| **Full-Chain Mixed-Signal Co-Sim (PWL)** | P&R `dac_dsm2 -> dac_1b_3v3(t) -> adc_dsm2_3v3 ->` P&R `Sinc3`: `R² = 0.9952`, slope `0.6923` (ideal `0.7500`), max fit err `2.34% FS` | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
-| **Analog LVS (`Netgen`)** | **10 / 10** cells match uniquely (`0` property errors) | [`build/adc_dsm2_3v3_lvs.out`](build/adc_dsm2_3v3_lvs.out) |
-| **Top-Level Die & KLayout Full DRC** | `409.61 um x 196.70 um` (`0.08057 mm²`), **real `sky130_fd_sc_hd.gds` silicon**, **6 distinct `met5` nets** (`0` shorts), **`0` default DRC**, **`0` full `feol/beol/offgrid` DRC** (down from `4,431`) | [`build/klayout_drc_full.lyrdb`](build/klayout_drc_full.lyrdb) |
-| **Hard Macro & BEOL Check** | `46` unique pins (`63/63` pin shapes contacting metal), **0** shorts, **`0` default DRC**, **`0` full `feol/beol/offgrid` DRC** | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
+| **ADC Post-Layout DC Sweep (`W2`, `C_f1 = 14x14`)** | `0.70 V -> 19.1%`, `0.825 V -> 22.7%`, `1.65 V -> 48.4%`, `2.475 V -> 74.2%`, `2.60 V -> 78.1%`; **`int1 ∈ [+0.23, +2.99] V`**, **`int2 ∈ [+0.62, +2.70] V`**; **C-PEX `507 C` @ `80 MHz`: `21.9% / 46.9% / 66.4%`** *(see §2d for `160 MHz` clk/comp findings)* | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **ADC Post-Layout Coherent Sine FFT (`N=4096`)** | `160 MHz`, `f_in=117.19 kHz`, `0.85–2.45 V`: **`OSR=64` `SNDR=48.25 dB` (`7.72 b`, `+4.14 b`)**, **`OSR=256` `SNDR=54.13 dB` (`8.70 b`, `+4.27 b`)**; `HD2 = -56.6 dBc` (`↓26.3 dB`), `HD3 = -50.5 dBc` (`↓25.2 dB`) | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **Full-Chain Mixed-Signal Co-Sim (PWL)** | `dac_dsm2 -> dac_1b_3v3(t) -> adc_dsm2_3v3 ->` P&R `Sinc3`: **`R² = 0.99986`**, slope **`0.7680`** (ideal `0.7500`), **max dev `0.36% FS`** (`6.5×` better!), **`int1 >= +0.23 V`** | [`docs/OUTPUT_CHARACTERISTICS_REPORT.md`](docs/OUTPUT_CHARACTERISTICS_REPORT.md) |
+| **Analog LVS (`Netgen`)** | **10 / 10** cells match uniquely (`prop_err=0`) | [`build/adc_dsm2_3v3_lvs.rpt`](build/adc_dsm2_3v3_lvs.rpt) |
+| **Top-Level Die & KLayout Full DRC** | `432.41 um x 202.70 um` (`0.08765 mm²`), **real `sky130_fd_sc_hd.gds` silicon**, **6 distinct `met5` nets** (`0` shorts), **`0` default DRC**, **`0` full `feol/beol/offgrid` DRC** | `make drc-full` |
+| **Hard Macro & BEOL Check** | `46` unique pins (**`63/63`** top-level / `314/314` recursive contacts), **0** shorts, **`0` default DRC**, **`0` full `feol/beol/offgrid` DRC** | [`macro/sky130_sd16_adcdac/README.md`](macro/sky130_sd16_adcdac/README.md) |
 
 ---
 
 ## Physical Layout & Output Characteristics
 
-### Full Macro Layout (`409.610 um x 196.700 um`)
-*1.8V digital core (left, full `sky130_fd_sc_hd.gds` silicon), 18 um 3-stripe isolation moat (center), 3.3V DAC & ADC analog macros (right, `1p41` resistors & `14x14 um` `C_f1`), outer double guard rings, 6 non-overlapping `met5` inter-block nets, all 9 `VPWR` / 10 `VGND` stripes, and 46 perimeter-exposed pins — **0 full-signoff DRC, 10/10 LVS**:*
+### Full Macro Layout (`432.410 um x 202.700 um`)
+*1.8V digital core (left, full `sky130_fd_sc_hd.gds` silicon), 18 um 3-stripe isolation moat (center), 3.3V DAC & ADC analog macros (right, `W2_cc16_rz0.5` OTAs, `7.0/3.5 nf=2` `ls_lv2hv`, `1p41` resistors & `14x14 um` `C_f1`), outer double guard rings, 6 non-overlapping `met5` inter-block nets, all 9 `VPWR` / 10 `VGND` stripes, and 46 perimeter-exposed pins — **0 full-signoff DRC, 10/10 LVS**:*
 
 ![Full Macro Physical Layout](docs/images/macro_layout.png)
 
@@ -85,11 +85,13 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 
 ![Post-Layout StrongARM Comparator Polarity Check](docs/images/comp_postlayout_tran.png)
 
-### Dynamic Coherent Sine-Wave FFT & PVT / Monte Carlo Summary
+### Dynamic Coherent Sine-Wave FFTs (ADC & DAC) & PVT Summary
 
-![Post-Layout ADC Coherent Sine-Wave FFT and Sinc3 Output](docs/images/dynamic_adc_fft.png)
+![Post-Layout ADC Coherent Sine-Wave FFT](docs/images/dynamic_adc_fft.png)
 
-![Post-Layout PVT Corners and tt_mm Monte Carlo Summary](docs/images/pvt_mc_summary.png)
+![Post-Layout DAC Coherent Sine-Wave FFT (LVS vs Real R+C PEX)](docs/images/dynamic_dac_fft.png)
+
+![Post-Layout PVT Summary](docs/images/pvt_mc_summary.png)
 
 ---
 
@@ -127,8 +129,8 @@ make sim-analog
 # 3. Synthesize & P&R digital core, then export GDS
 make pnr def2gds
 
-# 4. Build analog Magic layouts, extract SPICE, and run Netgen LVS
-make analog-layout
+# 4. Build analog Magic layouts, extract R+C PEX, and run Netgen LVS
+make analog-layout pex
 
 # 5. Run post-layout ngspice simulations (OTA, DAC, ADC)
 make sim-postlayout

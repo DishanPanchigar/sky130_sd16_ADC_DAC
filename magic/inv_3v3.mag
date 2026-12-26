@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1798229040
+timestamp 1798257532
 << error_s >>
 rect 40 2900 80 2916
 rect 480 2900 520 2916
@@ -212,11 +212,11 @@ rect 246 100 434 140
 rect 474 100 800 140
 rect -80 40 800 100
 use sky130_fd_pr__nfet_g5v0d10v5_KWF89R  XM_n
-timestamp 1798229039
+timestamp 1798257532
 transform 1 0 375 0 1 743
 box -280 -408 280 408
 use sky130_fd_pr__pfet_g5v0d10v5_T6LV8J  XM_p
-timestamp 1798229040
+timestamp 1798257532
 transform 1 0 373 0 1 2002
 box -308 -597 308 597
 << labels >>
