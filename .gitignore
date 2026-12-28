@@ -1,3 +1,7 @@
+# Local / user-specific tool configs
+.spiceinit
+xschemrc
+
 # Magic / ngspice transient extraction & simulation outputs
 *.ext
 bsim4v5.out

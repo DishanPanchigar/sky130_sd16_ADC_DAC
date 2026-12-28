@@ -101,7 +101,6 @@ A complete open-source mixed-signal IC design implementing a **16-bit 160 MHz (O
 ADC_DAC/
 ├── Makefile                 # End-to-end reproducible build & verification targets
 ├── README.md                # Top-level overview & quick start
-├── .spiceinit               # ngspice SKY130A initialization (copied from PDK spinit)
 ├── rtl/                     # 1.8V Digital RTL (Sinc3 decimator, EFM2 DAC, testbench)
 ├── openroad/                # Yosys synthesis, SDC constraints, OpenROAD P&R Tcl
 ├── ngspice/                 # Schematic & post-layout SPICE testbenches + FFT analyzer

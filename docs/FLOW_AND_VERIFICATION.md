@@ -8,7 +8,7 @@
   - `openroad` (floorplan, CTS, P&R, STA, route DRC)
   - `magic` >= 8.3 (custom analog layout, GDS export, SPICE extraction)
   - `netgen` (LVS)
-  - `ngspice` >= 42 (schematic & post-layout SPICE simulation, with `.spiceinit` in repo root)
+  - `ngspice` >= 42 (schematic & post-layout SPICE simulation; copy `$PDK_ROOT/sky130A/libs.tech/ngspice/spinit` to `.spiceinit` locally if needed)
   - `klayout` (top-level Python `pya` assembly & `sky130A_mr.drc` signoff)
 
 ---
