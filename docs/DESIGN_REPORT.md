@@ -36,7 +36,7 @@ Both analog macros use `g5v0d10v5` thick-oxide `3.3 V` devices, `cap_mim_m3_1` M
   - Timing (`160 MHz`, `0.15 ns` clock uncertainty): **MET** (`WNS = 0.00 ns`, `TNS = 0.00 ns`, `+0.44 ns` worst post-route slack).
   - Power: `3.84 mW` total (`2.84 mW` internal, `1.00 mW` switching).
   - Route DRC: `0` violations (`build/dig_route_drc.rpt`).
-- **GDS Export (`magic/def2gds.tcl`)**: Exported with `gds readonly true` and `gds rescale false` to preserve standard-cell implants/vias verbatim (`0` KLayout DRC violations).
+- **GDS Export (`klayout/def2gds.py`)**: Exported with `macro_resolution_mode = 2` to embed real `sky130_fd_sc_hd.gds` standard-cell silicon verbatim (`0` KLayout full-DRC violations).
 
 ---
 
